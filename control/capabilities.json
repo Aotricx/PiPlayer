@@ -1,0 +1,8 @@
+{
+  "cast": {"prev": true, "next": true},
+  "spotify": {"prev": true, "next": true},
+  "browser": {"prev": true, "next": true},
+  "bluetooth": {"prev": true, "next": true},
+  "airplay": {"prev": true, "next": true},
+  "upnp": {"prev": false, "next": false}
+}

@@ -9,6 +9,7 @@ import { NowPlaying, runtimeDir } from './nowplaying.js';
 import { StateStore } from './state.js';
 import { Mpv } from './mpv.js';
 import { MpvPlayer } from './player.js';
+import { startControl } from './control.js';
 
 const NAME = (process.env.PIPLAYER_NAME || 'PiPlayer').trim() || 'PiPlayer';
 const DATA_DIR = process.env.PIPLAYER_CAST_DATA || path.join(process.env.HOME || os.homedir(), '.local/share/piplayer/cast');
@@ -23,6 +24,7 @@ let shuttingDown = false;
 let mpv;
 let player;
 let receiver;
+let control;
 
 process.on('unhandledRejection', (e) => log.error('unhandledRejection:', e));
 process.on('uncaughtException', (e) => log.error('uncaughtException:', e));
@@ -107,6 +109,7 @@ async function supervise() {
 async function shutdown(sig) {
   if (shuttingDown) return;
   shuttingDown = true;
+  control?.close();
   log.info(`[main] ${sig}, shutting down`);
   np.stopped();
   await Promise.race([stopReceiver(), sleep(3000)]);
@@ -122,6 +125,8 @@ async function main() {
   const st = stateStore.load();
   mpv = new Mpv({ sockPath: path.join(runtimeDir(), 'mpv-cast.sock'), volume: st.volume, mute: st.muted });
   await mpv.start();
+  if (shuttingDown) return;
+  control = await startControl(path.join(runtimeDir(), 'cast-control.sock'), () => player);
   await supervise();
 }
 

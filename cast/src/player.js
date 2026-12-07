@@ -60,6 +60,28 @@ export class MpvPlayer extends Player {
     this.#mpv.off('prop', this.#onProp);
   }
 
+  get controlTrack() {
+    return this.#gen;
+  }
+
+  async controlStatus() {
+    const track = this.controlTrack;
+    const time = this.#loaded ? await this.#mpv.get('time-pos', 200).catch(() => null) : null;
+    if (track !== this.controlTrack) throw new Error('Cast track changed');
+    const position = Number.isFinite(time) && time >= 0 ? time : null;
+    const duration = this.#loaded ? this.#cur?.info?.duration || this.#mpv.props.duration : null;
+    const queue = this.queue.getState();
+    return { track, position, duration: duration > 0 ? duration : null,
+      can_prev: position > 2 || !!queue.previous,
+      can_next: !!(queue.next || (this.autoplayMode === Constants.AUTOPLAY_MODES.ENABLED && queue.autoplay)) };
+  }
+
+  async controlSeek(position) {
+    if (!this.#loaded || !await this.doSeek(position, 'absolute+exact')) return false;
+    await this.notifyExternalStateChange();
+    return true;
+  }
+
   // ---- Player abstract API -------------------------------------------------
 
   async doPlay(video, position) {
@@ -120,9 +142,9 @@ export class MpvPlayer extends Player {
     return true;
   }
 
-  async doSeek(position) {
+  async doSeek(position, mode = 'absolute') {
     try {
-      await this.#mpv.command('seek', position, 'absolute');
+      await this.#mpv.command('seek', position, mode);
       this.#lastPos = position;
       return true;
     } catch (e) {

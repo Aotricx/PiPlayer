@@ -1,0 +1,367 @@
+#!/usr/bin/python3
+"""Control the active PiPlayer source. Status times are seconds, or null."""
+import argparse
+import http.client
+import json
+import math
+import os
+from pathlib import Path
+import shlex
+import signal
+import socket
+import stat
+import subprocess
+import sys
+import time
+
+SOURCES = {"cast", "spotify", "browser", "bluetooth", "airplay", "upnp"}
+RESTART_AFTER = 2
+LIMIT = 0.9
+READ_TIMEOUT = 0.3
+MAX_REPLY = 65536
+PROPERTIES = "org.freedesktop.DBus.Properties"
+MPRIS = "org.mpris.MediaPlayer2.Player"
+MPRIS_PATH = "/org/mpris/MediaPlayer2"
+BLUEZ_PLAYER = "org.bluez.MediaPlayer1"
+BLUEZ_TRANSPORT = "org.bluez.MediaTransport1"
+SHAIRPORT = "org.gnome.ShairportSync"
+SHAIRPORT_PATH = "/org/gnome/ShairportSync"
+SHAIRPORT_REMOTE = SHAIRPORT + ".RemoteControl"
+SPOTIFY_PORT_KEY = "PIPLAYER_SPOTIFY_API_PORT"
+
+
+class Unsupported(Exception):
+    pass
+
+
+class DeadlineExpired(Exception):
+    pass
+
+
+def seconds(value, scale=1):
+    if type(value) not in (int, float) or value < 0:
+        return None
+    try:
+        result = value / scale
+    except OverflowError:
+        return None
+    return result if math.isfinite(result) else None
+
+
+def select_source(directory):
+    best = None
+    best_rank = (0, 0)
+    for path in directory.glob("nowplaying-*.json"):
+        source = path.name[11:-5]
+        if source not in SOURCES:
+            continue
+        try:
+            fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
+            with os.fdopen(fd, "rb") as file:
+                info = os.fstat(file.fileno())
+                if not stat.S_ISREG(info.st_mode):
+                    continue
+                data = file.read(MAX_REPLY + 1)
+            document = json.loads(data) if len(data) <= MAX_REPLY else None
+        except (OSError, ValueError, RecursionError):
+            continue
+        if not isinstance(document, dict) or document.get("source", source) != source:
+            continue
+        state = document.get("state")
+        rank = (2 if state == "playing" else 1 if state == "paused" else 0,
+                seconds(document.get("updated")) or info.st_mtime)
+        if rank[0] and rank > best_rank:
+            best_rank = rank
+            best = {**document, "source": source}
+    return best
+
+
+def bus_call(bus, operation, *args, timeout=READ_TIMEOUT):
+    command = ["busctl", bus, "--json=short", "--auto-start=no",
+               "--timeout=0.5s", operation, *args]
+    result = subprocess.run(command, capture_output=True, text=True, timeout=timeout)
+    if result.returncode:
+        raise OSError(result.stderr.strip() or "D-Bus call failed")
+    return json.loads(result.stdout)["data"] if result.stdout.strip() else None
+
+
+def variants(properties):
+    return {key: value["data"] for key, value in properties.items()}
+
+
+def status(position=None, duration=None, can_prev=False, can_next=False):
+    return dict(position=position, duration=duration, can_prev=bool(can_prev),
+                can_next=bool(can_next))
+
+
+class Cast:
+    def __init__(self, directory):
+        self.path = directory / "cast-control.sock"
+        self.track = None
+
+    def request(self, command, timeout=0.5, **kwargs):
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as conn:
+            conn.settimeout(timeout)
+            conn.connect(str(self.path))
+            conn.sendall(json.dumps(dict(command=command, **kwargs)).encode() + b"\n")
+            with conn.makefile("rb") as reply:
+                data = json.loads(reply.readline(MAX_REPLY))
+        if not data.get("ok"):
+            raise OSError(data.get("error", "Cast control failed"))
+        return data
+
+    def status(self):
+        data = self.request("status", timeout=0.45)
+        self.track = data.get("track")
+        return status(seconds(data.get("position")), seconds(data.get("duration")),
+                      data.get("can_prev"), data.get("can_next"))
+
+    def seek(self):
+        self.request("seek", position=0, track=self.track)
+
+    def command(self, action):
+        if action == "prev" and self.track is not None:
+            self.request(action, track=self.track)
+        else:
+            self.request(action)
+
+
+class Spotify:
+    def __init__(self):
+        value = os.environ.get(SPOTIFY_PORT_KEY)
+        if not value:
+            # Interactive SSH callers may not inherit the units' EnvironmentFile.
+            try:
+                with open("/etc/piplayer/piplayer.env", encoding="utf-8") as config:
+                    for line in config:
+                        key, _, setting = line.partition("=")
+                        if key.strip() == SPOTIFY_PORT_KEY:
+                            fields = shlex.split(setting, comments=True)
+                            if fields:
+                                value, = fields
+            except FileNotFoundError:
+                pass
+        self.port = int(value or 3678)
+
+    def request(self, path, body=None):
+        conn = http.client.HTTPConnection("127.0.0.1", self.port,
+                                          timeout=READ_TIMEOUT if body is None else 0.65)
+        try:
+            if body is None:
+                conn.request("GET", path)
+            else:
+                conn.request("POST", path, json.dumps(body), {"Content-Type": "application/json"})
+            reply = conn.getresponse()
+            if reply.status == 204:
+                raise Unsupported("Spotify has no active session")
+            if not 200 <= reply.status < 300:
+                raise OSError(f"Spotify API returned HTTP {reply.status}")
+            if body is None:
+                return json.loads(reply.read(MAX_REPLY))
+        finally:
+            conn.close()
+
+    def status(self):
+        track = self.request("/status").get("track") or {}
+        return status(seconds(track.get("position"), 1000),
+                      seconds(track.get("duration"), 1000), bool(track), bool(track))
+
+    def seek(self):
+        self.request("/player/seek", {"position": 0})
+
+    def command(self, action):
+        path = {"prev": "prev", "next": "next", "toggle": "playpause"}[action]
+        self.request("/player/" + path, {"allow_seeking": False} if action == "prev" else {})
+
+
+class Browser:
+    def __init__(self, document, run):
+        self.run = run
+        names, = run("--user", "call", "org.freedesktop.DBus", "/org/freedesktop/DBus",
+                     "org.freedesktop.DBus", "ListNames")
+        candidates = []
+        for name in names:
+            if not name.startswith("org.mpris.MediaPlayer2.chromium"):
+                continue
+            try:
+                raw, = run("--user", "call", name, MPRIS_PATH, PROPERTIES, "GetAll", "s", MPRIS)
+            except OSError:
+                continue
+            props = variants(raw)
+            state = props.get("PlaybackStatus")
+            meta = variants(props.get("Metadata", {}))
+            if state in ("Playing", "Paused") and (meta.get("xesam:title") or meta.get("xesam:artist")):
+                rank = (state == "Playing", meta.get("xesam:title", "").strip() == document.get("title"),
+                        meta.get("xesam:album", "").strip() == document.get("album"))
+                candidates.append((rank, name, props, meta))
+        if not candidates:
+            raise Unsupported("No active Chromium MPRIS player")
+        _, self.name, self.props, self.meta = max(candidates, key=lambda candidate: candidate[0])
+
+    def status(self):
+        position = seconds(self.props.get("Position"), 1000000)
+        if position is None:
+            try:
+                raw = self.run("--user", "get-property", self.name, MPRIS_PATH, MPRIS, "Position")
+                position = seconds(raw, 1000000)
+            except (OSError, subprocess.TimeoutExpired):
+                pass
+        can_restart = self.can_seek and position is not None and position > RESTART_AFTER
+        can_control = self.props.get("CanControl", True)
+        return status(position, seconds(self.meta.get("mpris:length"), 1000000),
+                      can_control and (self.props.get("CanGoPrevious") or can_restart),
+                      can_control and self.props.get("CanGoNext"))
+
+    @property
+    def can_seek(self):
+        track = self.meta.get("mpris:trackid")
+        return (self.props.get("CanControl", True) and self.props.get("CanSeek") and
+                isinstance(track, str) and track.startswith("/") and
+                track != MPRIS_PATH + "/TrackList/NoTrack")
+
+    def seek(self):
+        self.call("SetPosition", "ox", self.meta["mpris:trackid"], "0")
+
+    def call(self, method, *args):
+        self.run("--user", "call", self.name, MPRIS_PATH, MPRIS, method, *args)
+
+    def command(self, action):
+        method, capability = {"prev": ("Previous", "CanGoPrevious"),
+                              "next": ("Next", "CanGoNext"),
+                              "toggle": ("PlayPause", "CanPause" if self.props["PlaybackStatus"] == "Playing"
+                                         else "CanPlay")}[action]
+        if not self.props.get("CanControl", True) or not self.props.get(capability, True):
+            raise Unsupported(f"Chromium cannot {method}")
+        self.call(method)
+
+
+class Bluetooth:
+    def __init__(self, document, run):
+        self.run = run
+        objects, = run("--system", "call", "org.bluez", "/",
+                       "org.freedesktop.DBus.ObjectManager", "GetManagedObjects")
+        streaming = set()
+        for path, interfaces in objects.items():
+            transport = variants(interfaces.get(BLUEZ_TRANSPORT, {}))
+            if transport.get("State") == "active":
+                streaming.add(transport.get("Device", path.rsplit("/", 1)[0]))
+        candidates = []
+        for path, interfaces in objects.items():
+            if BLUEZ_PLAYER not in interfaces:
+                continue
+            props = variants(interfaces[BLUEZ_PLAYER])
+            device = props.get("Device", path.rsplit("/", 1)[0])
+            device_props = variants(objects.get(device, {}).get("org.bluez.Device1", {}))
+            state = props.get("Status")
+            if not device_props.get("Connected", True):
+                continue
+            playing = state in ("playing", "forward-seek", "reverse-seek")
+            if not playing and state != "paused" and device not in streaming:
+                continue
+            track = variants(props.get("Track", {}))
+            rank = (playing, device in streaming, track.get("Title") == document.get("title"),
+                    track.get("Artist") == document.get("artist"))
+            candidates.append((rank, path, props, track))
+        if not candidates:
+            raise Unsupported("No active BlueZ AVRCP player")
+        _, self.path, self.props, self.track = max(candidates, key=lambda candidate: candidate[0])
+
+    def status(self):
+        position = self.props.get("Position")
+        return status(seconds(position, 1000) if position != 0xffffffff else None,
+                      seconds(self.track.get("Duration"), 1000), True, True)
+
+    def command(self, action):
+        toggle = "Play" if self.props.get("Status") == "paused" else "Pause"
+        method = {"prev": "Previous", "next": "Next", "toggle": toggle}[action]
+        self.run("--system", "call", "org.bluez", self.path, BLUEZ_PLAYER, method)
+
+
+class AirPlay:
+    def __init__(self, run):
+        self.run = run
+        available = run("--user", "get-property", SHAIRPORT, SHAIRPORT_PATH,
+                        SHAIRPORT_REMOTE, "Available")
+        if not available:
+            raise Unsupported("The AirPlay sender has no DACP remote control")
+
+    def status(self):
+        return status(can_prev=True, can_next=True)
+
+    def command(self, action):
+        method = {"prev": "Previous", "next": "Next", "toggle": "PlayPause"}[action]
+        self.run("--user", "call", SHAIRPORT, SHAIRPORT_PATH, SHAIRPORT_REMOTE, method,
+                 timeout=0.65)
+
+
+def control(directory, action, run=bus_call):
+    document = select_source(directory)
+    source = document["source"] if document else None
+    result = status()
+    try:
+        if source == "cast":
+            backend = Cast(directory)
+        elif source == "spotify":
+            backend = Spotify()
+        elif source == "browser":
+            backend = Browser(document, run)
+        elif source == "bluetooth":
+            backend = Bluetooth(document, run)
+        elif source == "airplay":
+            backend = AirPlay(run)
+        else:
+            raise Unsupported(f"Source {source or 'idle'} has no transport control")
+        if action == "status":
+            result = backend.status()
+        elif action == "prev":
+            try:
+                position = backend.status()["position"]
+            except (OSError, subprocess.TimeoutExpired, ValueError, http.client.HTTPException):
+                position = None
+            if (position is not None and position > RESTART_AFTER and hasattr(backend, "seek")
+                    and getattr(backend, "can_seek", True)):
+                backend.seek()
+            else:
+                backend.command("prev")
+        else:
+            backend.command(action)
+        return 0
+    except Unsupported as error:
+        if action != "status":
+            print(f"piplayer-control: {error}", file=sys.stderr)
+        return 3
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError,
+            http.client.HTTPException, subprocess.TimeoutExpired, DeadlineExpired) as error:
+        print(f"piplayer-control: {error}", file=sys.stderr)
+        return 1
+    finally:
+        if action == "status":
+            print(json.dumps({"source": source, **result}))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=("prev", "next", "toggle", "status"))
+    args = parser.parse_args()
+    runtime = Path(os.environ.get("XDG_RUNTIME_DIR") or "/run/user/1000")
+    directory = Path(os.environ.get("PIPLAYER_NP_DIR") or
+                     os.environ.get("PIPLAYER_RUNTIME_DIR") or runtime / "piplayer")
+    if not os.environ.get("DBUS_SESSION_BUS_ADDRESS"):
+        os.environ["DBUS_SESSION_BUS_ADDRESS"] = f"unix:path={runtime / 'bus'}"
+
+    def expired(_signal, _frame):
+        raise DeadlineExpired("transport command timed out")
+
+    signal.signal(signal.SIGALRM, expired)
+    signal.setitimer(signal.ITIMER_REAL, LIMIT)
+    try:
+        return control(directory, args.action)
+    except DeadlineExpired as error:
+        print(f"piplayer-control: {error}", file=sys.stderr)
+        return 1
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

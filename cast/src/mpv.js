@@ -152,11 +152,11 @@ export class Mpv extends EventEmitter {
     }
   }
 
-  #send(command) {
+  #send(command, timeout = 10000) {
     return new Promise((resolve, reject) => {
       if (!this.sock) return reject(new Error('mpv not connected'));
       const id = ++this.reqId;
-      const t = setTimeout(() => { this.pending.delete(id); reject(new Error('mpv command timeout')); }, 10000);
+      const t = setTimeout(() => { this.pending.delete(id); reject(new Error('mpv command timeout')); }, timeout);
       this.pending.set(id, {
         resolve: (v) => { clearTimeout(t); resolve(v); },
         reject: (e) => { clearTimeout(t); reject(e); },
@@ -166,7 +166,7 @@ export class Mpv extends EventEmitter {
   }
 
   command(...args) { return this.#send(args); }
-  get(name) { return this.#send(['get_property', name]); }
+  get(name, timeout) { return this.#send(['get_property', name], timeout); }
   set(name, value) { return this.#send(['set_property', name, value]); }
 
   async stop() { await this.command('stop'); }
