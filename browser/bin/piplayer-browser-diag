@@ -1,0 +1,172 @@
+#!/usr/bin/python3
+"""Print PiPlayer's live resource state and probe Chromium with a throwaway profile."""
+import json
+import os
+from pathlib import Path
+import select
+import shlex
+import signal
+import subprocess
+import tempfile
+import time
+
+RUN = Path("/run/piplayer-browser")
+
+
+def section(title):
+    print(f"\n== {title} ==", flush=True)
+
+
+def show(command):
+    try:
+        subprocess.run(command, check=False, timeout=10)
+    except (OSError, subprocess.SubprocessError) as error:
+        print(error)
+
+
+def read(path):
+    try:
+        return path.read_text().strip()
+    except OSError:
+        return ""
+
+
+def gpu_engines():
+    engines = {}
+    for process in Path("/proc").glob("[0-9]*"):
+        if read(process / "comm") not in ("chromium", "labwc", "piplayer-orb"):
+            continue
+        for fd in (process / "fdinfo").glob("[0-9]*"):
+            fields = dict(line.split(":", 1) for line in read(fd).splitlines() if ":" in line)
+            client = fields.get("drm-client-id")
+            driver = fields.get("drm-driver", "").strip()
+            if not client or not driver:
+                continue
+            for engine, value in fields.items():
+                tokens = value.split()
+                if engine.startswith("drm-engine-") and len(tokens) == 2 and tokens[1] == "ns":
+                    engines[(driver, client.strip(), engine)] = int(tokens[0])
+    return engines
+
+
+def receive(fd, deadline):
+    data = b""
+    while time.monotonic() < deadline:
+        if not select.select([fd], [], [], max(0, deadline - time.monotonic()))[0]:
+            break
+        chunk = os.read(fd, 65536)
+        if not chunk:
+            break
+        data += chunk
+        while b"\0" in data:
+            packet, data = data.split(b"\0", 1)
+            message = json.loads(packet)
+            if message.get("id") == 1:
+                return message
+    raise TimeoutError("Chromium did not return SystemInfo.getInfo")
+
+
+def probe():
+    env = dict(os.environ)
+    env.setdefault("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")
+    display = read(RUN / "wayland-display") or env.get("WAYLAND_DISPLAY")
+    if not display:
+        print("Start browser mode before running the GPU probe.")
+        return
+    env["WAYLAND_DISPLAY"] = display
+    config = Path("/etc/piplayer/piplayer.env")
+    flags = env.get("PIPLAYER_BROWSER_FLAGS")
+    if flags is None:
+        for line in read(config).splitlines():
+            if line.startswith("PIPLAYER_BROWSER_FLAGS="):
+                flags = " ".join(shlex.split(line.split("=", 1)[1]))
+    # The diagnostic owns its profile and debugging transport. Keep the live
+    # session's GPU switches and avoid options that send the probe elsewhere.
+    overrides = (arg for arg in (flags or "").split() if arg.startswith((
+        "--use-gl=", "--use-angle=", "--enable-features=", "--disable-features=",
+        "--enable-gpu", "--disable-gpu", "--ignore-gpu-blocklist", "--ozone-platform=",
+        "--disable-software-rasterizer")))
+    with tempfile.TemporaryDirectory(prefix="piplayer-gpu-") as profile, tempfile.TemporaryFile() as log:
+        chrome_in, client_out = os.pipe()
+        client_in, chrome_out = os.pipe()
+        try:
+            args = ["/usr/bin/chromium", "--headless", "--no-first-run", "--no-default-browser-check",
+                    "--disable-background-networking", "--ozone-platform=wayland",
+                    "--enable-logging=stderr", "--remote-debugging-pipe", f"--user-data-dir={profile}",
+                    *overrides, "about:blank"]
+            with subprocess.Popen(
+                ["/bin/sh", "-c", 'exec 3<&"$1" 4>&"$2"; shift 2; exec "$@"',
+                 "piplayer-gpu", str(chrome_in), str(chrome_out), *args], stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL, stderr=log, env=env, start_new_session=True,
+                pass_fds=(chrome_in, chrome_out),
+            ) as proc:
+                try:
+                    os.write(client_out, b'{"id":1,"method":"SystemInfo.getInfo"}\0')
+                    reply = receive(client_in, time.monotonic() + 15)
+                    result = reply.get("result", {})
+                    print(json.dumps(result.get("gpu", reply), indent=2), flush=True)
+                    os.write(client_out, b'{"id":2,"method":"Browser.close"}\0')
+                    proc.wait(timeout=3)
+                finally:
+                    if proc.poll() is None:
+                        try:
+                            os.killpg(proc.pid, signal.SIGKILL)
+                        except ProcessLookupError:
+                            pass
+        finally:
+            for fd in (chrome_in, client_out, client_in, chrome_out):
+                os.close(fd)
+            log.seek(0)
+            for line in log.read().decode(errors="replace").splitlines():
+                if any(word in line.lower() for word in ("gpu", "angle", "egl", "drm", "wayland", "mesa")):
+                    print(line)
+
+
+def main():
+    section("Services, browser version and Chromium wrapper flags")
+    show(["systemctl", "--no-pager", "show", "-p", "Id,ActiveState,SubState,MainPID",
+          "piplayer-orb.service", "piplayer-browser.service", "piplayer-input.service", "seatd.service"])
+    show(["/usr/bin/chromium", "--version"])
+    for file in sorted(Path("/etc/chromium.d").glob("*")):
+        for line in read(file).splitlines():
+            if "CHROMIUM_FLAGS" in line and not line.lstrip().startswith("#"):
+                print(f"{file.name}: {line}")
+    section("Live CPU, memory, display and GPU counters (before the probe)")
+    show(["uptime"])
+    show(["vmstat", "1", "2"])
+    show(["ps", "-C", "chromium,labwc,piplayer-orb,swayidle", "-o", "pid,comm,pcpu,rss", "--sort=-pcpu"])
+    for policy in Path("/sys/devices/system/cpu/cpufreq").glob("policy*"):
+        print(policy.name, *(f"{name}={read(policy / name)}" for name in
+              ("scaling_governor", "scaling_cur_freq", "scaling_min_freq", "scaling_max_freq")))
+    for device in Path("/sys/class/devfreq").glob("*"):
+        print(device.name, *(f"{name}={read(device / name)}" for name in ("governor", "cur_freq", "load")))
+    if Path("/usr/bin/vcgencmd").exists():
+        show(["vcgencmd", "get_throttled"])
+        show(["vcgencmd", "measure_temp"])
+        show(["vcgencmd", "measure_clock", "v3d"])
+    display = read(RUN / "wayland-display")
+    if display:
+        show(["env", f"WAYLAND_DISPLAY={display}", f"XDG_RUNTIME_DIR=/run/user/{os.getuid()}", "wlr-randr"])
+    started = time.monotonic_ns()
+    before = gpu_engines()
+    time.sleep(1)
+    after = gpu_engines()
+    elapsed = time.monotonic_ns() - started
+    shared = before.keys() & after.keys()
+    if shared:
+        for driver, client, engine in sorted(shared):
+            key = (driver, client, engine)
+            print(f"{driver} client {client} {engine}: {(after[key] - before[key]) / elapsed:.1%} busy")
+    else:
+        print("No DRM engine counters readable for these processes.")
+    section("Chromium GPU feature status and GL renderer (temporary headless profile)")
+    try:
+        probe()
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
+        print(f"Probe failed: {error}")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

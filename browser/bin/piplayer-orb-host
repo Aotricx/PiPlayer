@@ -1,22 +1,25 @@
 #!/usr/bin/python3
-"""Chromium native messaging host for the "Orb" button extension (com.piplayer.orb).
+"""Chromium native messaging host for the Menu extension (com.piplayer.orb).
 
 Chromium starts this per request, in the browser's own session, passing the caller's origin
 (chrome-extension://<id>/) as argv[1]. Wire format: a 4-byte native-endian length, then JSON.
-The only command is {"cmd": "show"}: run `piplayer-orb-overlay show` (never toggle: if the overlay
-is already up, a second click must not hide it). Reply {"ok": true} or {"ok": false, "error": ...}.
+The Menu extension can show the native menu and receive queued Listen URLs.
 """
 import json
 import os
+from pathlib import Path
+import select
 import struct
 import subprocess
 import sys
 
+from browser_urls import BROWSER_RUN, pending_urls, validate_url, write_url
+
 EXTENSION_ID = "kckafbaeffkpobofheokajphiaplkfof"   # fixed by the "key" in extension/manifest.json
 OVERLAY = os.environ.get("PIPLAYER_OVERLAY_BIN", "/opt/piplayer/browser/bin/piplayer-orb-overlay")
-MAX_MESSAGE = 4096
-# The hand that just clicked the button is still moving: don't let that dismiss the orb at once.
-GRACE_SECONDS = "1.5"
+MAX_REQUEST = 16 * 1024
+MAX_REPLY = 1_000_000 - 4  # including the 4-byte frame prefix, always under 1 MB
+MODE = Path(__file__).with_name("piplayer-mode")
 
 
 def read_message(stream):
@@ -25,7 +28,7 @@ def read_message(stream):
     if len(head) < 4:
         return None
     (n,) = struct.unpack("=I", head)
-    if n > MAX_MESSAGE:
+    if n > MAX_REQUEST:
         raise ValueError("message too large")
     body = stream.read(n)
     if len(body) < n:
@@ -38,6 +41,8 @@ def read_message(stream):
 
 def write_message(stream, obj):
     data = json.dumps(obj, separators=(",", ":")).encode("utf-8")
+    if len(data) >= MAX_REPLY:
+        data = b'{"ok":false,"error":"reply too large"}'
     stream.write(struct.pack("=I", len(data)) + data)
     stream.flush()
 
@@ -52,27 +57,52 @@ def session_env(environ):
                 env["WAYLAND_DISPLAY"] = f.read().strip()
         except OSError:
             pass
-    env["PIPLAYER_OVERLAY_GRACE"] = GRACE_SECONDS
     return env
 
 
 def run_show(environ=None):
     # DEVNULL on all three: the orb outlives us and must not keep Chromium's pipe open.
-    r = subprocess.run([OVERLAY, "show"], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+    r = subprocess.run([OVERLAY, "menu"], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                        stderr=subprocess.DEVNULL, env=session_env(os.environ if environ is None else environ),
                        timeout=10, check=False)
     return r.returncode
 
 
-def handle(msg, runner=run_show):
+def run_open(url):
+    return subprocess.run([MODE, "browser", url], stdin=subprocess.DEVNULL,
+                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                          timeout=15, check=False).returncode
+
+
+def send_urls(stdin, stdout):
+    """Deliver Listen requests through a private native messaging port."""
+    # The port's input pipe becomes readable when Chromium closes it. Use that
+    # as the wait so the host exits promptly even during an idle browser session.
+    while not select.select([stdin], [], [], 0.25)[0]:
+        for request, url in pending_urls(BROWSER_RUN):
+            write_message(stdout, {"id": request.name, "url": url})
+            if not select.select([stdin], [], [], 5)[0]:
+                return   # reconnect and retry if the browser stopped responding
+            response = read_message(stdin)
+            if not response or response.get("id") != request.name:
+                return
+            if request.exists():
+                write_url(request.with_suffix(".done"), "ok" if response.get("ok") is True else "error")
+                request.unlink(missing_ok=True)
+
+
+def handle(msg, runner=run_show, opener=run_open):
     cmd = msg.get("cmd")
-    if cmd != "show":
-        return {"ok": False, "error": "unknown command"}
     try:
-        rc = runner()
-    except (OSError, subprocess.SubprocessError) as e:
-        return {"ok": False, "error": "overlay failed: %s" % e}
-    return {"ok": True} if rc == 0 else {"ok": False, "error": "overlay exited %s" % rc}
+        if cmd == "show":
+            rc = runner()
+            return {"ok": True} if rc == 0 else {"ok": False, "error": "overlay exited %s" % rc}
+        if cmd == "open":
+            rc = opener(validate_url(msg.get("url")))
+            return {"ok": True} if rc == 0 else {"ok": False, "error": "browser launcher exited %s" % rc}
+        return {"ok": False, "error": "unknown command"}
+    except (OSError, ValueError, subprocess.SubprocessError) as e:
+        return {"ok": False, "error": str(e)}
 
 
 def main(argv, stdin, stdout, runner=run_show):
@@ -86,6 +116,12 @@ def main(argv, stdin, stdout, runner=run_show):
         write_message(stdout, {"ok": False, "error": str(e)})
         return 1
     if msg is None:
+        return 0
+    if msg == {"cmd": "open", "listen": True}:
+        try:
+            send_urls(stdin, stdout)
+        except (OSError, ValueError):
+            pass
         return 0
     write_message(stdout, handle(msg, runner))
     return 0

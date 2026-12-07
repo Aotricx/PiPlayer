@@ -1,10 +1,7 @@
 {
   "HomepageLocation": "https://music.youtube.com",
   "HomepageIsNewTabPage": false,
-  "RestoreOnStartup": 4,
-  "RestoreOnStartupURLs": [
-    "https://music.youtube.com"
-  ],
+  "RestoreOnStartup": 5,
   "ShowHomeButton": true,
   "BookmarkBarEnabled": false,
   "PasswordManagerEnabled": false,

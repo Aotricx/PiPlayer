@@ -1,4 +1,4 @@
-"""Unit tests for piplayer-orb-host (native messaging host of the Orb button) and for the
+"""Unit tests for piplayer-orb-host (native messaging host of the Menu button) and for the
 consistency of the extension manifest, host manifest and extension ID.
 Run:  python3 -m unittest -v test_orb_host"""
 import base64
@@ -55,17 +55,31 @@ class FramingTests(unittest.TestCase):
         self.assertEqual(unframe(out.getvalue()), {"ok": True})
 
 
+    def test_large_reply_becomes_error(self):
+        out = io.BytesIO()
+        M.write_message(out, {"frag": "x" * M.MAX_REPLY})
+        self.assertEqual(unframe(out.getvalue()), {"ok": False, "error": "reply too large"})
+
+
 class HandleTests(unittest.TestCase):
     def test_show_runs_overlay_once(self):
         calls = []
         self.assertEqual(M.handle({"cmd": "show"}, lambda: calls.append(1) or 0), {"ok": True})
         self.assertEqual(len(calls), 1)
 
-    def test_only_show_is_accepted(self):
+    def test_unknown_commands_are_rejected(self):
         for cmd in ("toggle", "hide", "", None, "show; rm -rf /"):
             calls = []
             r = M.handle({"cmd": cmd}, lambda: calls.append(1) or 0)
             self.assertFalse(r["ok"]); self.assertEqual(calls, [])
+
+    def test_open_validates_url_before_calling_launcher(self):
+        calls = []
+        opener = lambda url: calls.append(url) or 0
+        self.assertTrue(M.handle({"cmd": "open", "url": "https://example.test/music"}, opener=opener)["ok"])
+        for value in (None, 3, "http://example.test", "https://", "https://a.test\n--bad"):
+            self.assertFalse(M.handle({"cmd": "open", "url": value}, opener=opener)["ok"])
+        self.assertEqual(calls, ["https://example.test/music"])
 
     def test_failures_reported(self):
         self.assertFalse(M.handle({"cmd": "show"}, lambda: 3)["ok"])
@@ -94,27 +108,26 @@ class MainTests(unittest.TestCase):
 
 
 class SessionEnvTests(unittest.TestCase):
-    def test_grace_and_runtime_dir(self):
+    def test_wayland_and_runtime_dir(self):
         env = M.session_env({"WAYLAND_DISPLAY": "wayland-1", "PATH": "/bin"})
         self.assertEqual(env["WAYLAND_DISPLAY"], "wayland-1")
-        self.assertEqual(env["PIPLAYER_OVERLAY_GRACE"], M.GRACE_SECONDS)
         self.assertIn("XDG_RUNTIME_DIR", env)
 
 
 class SubprocessTests(unittest.TestCase):
     """Run the real script over real pipes, against a stub overlay that records its arguments."""
-    def test_stub_overlay_gets_show(self):
+    def test_stub_overlay_gets_menu(self):
         with tempfile.TemporaryDirectory() as d:
             log = os.path.join(d, "log"); stub = os.path.join(d, "overlay")
             with open(stub, "w") as f:
-                f.write('#!/bin/sh\necho "$1 grace=$PIPLAYER_OVERLAY_GRACE" >> "%s"\n' % log)
+                f.write('#!/bin/sh\necho "$1" >> "%s"\n' % log)
             os.chmod(stub, os.stat(stub).st_mode | stat.S_IXUSR)
             env = dict(os.environ, PIPLAYER_OVERLAY_BIN=stub, WAYLAND_DISPLAY="wayland-0")
             p = subprocess.run([sys.executable, HOST_BIN, ORIGIN], input=frame({"cmd": "show"}),
                                capture_output=True, env=env, timeout=20)
             self.assertEqual(unframe(p.stdout), {"ok": True})
             with open(log) as f:
-                self.assertEqual(f.read().strip(), "show grace=" + M.GRACE_SECONDS)
+                self.assertEqual(f.read().strip(), "menu")
 
 
 class ManifestTests(unittest.TestCase):
@@ -133,7 +146,7 @@ class ManifestTests(unittest.TestCase):
 
     def test_extension_uses_that_host_and_permission(self):
         self.assertIn("nativeMessaging", self.ext["permissions"])
-        with open(os.path.join(BROWSER, "extension", "background.js")) as f:
+        with open(os.path.join(BROWSER, "extension", self.ext["background"]["service_worker"])) as f:
             self.assertIn("'%s'" % self.host["name"], f.read())
 
     def test_extension_files_exist(self):

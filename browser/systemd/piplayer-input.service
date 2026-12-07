@@ -1,5 +1,5 @@
 [Unit]
-Description=PiPlayer input listener (keyboard/mouse: orb -> browser mode, emergency exit back)
+Description=PiPlayer input listener (keyboard/mouse detection and emergency browser exit)
 After=local-fs.target systemd-udevd.service
 StartLimitIntervalSec=0
 

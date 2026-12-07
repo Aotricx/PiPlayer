@@ -10,9 +10,12 @@
   </focus>
   <desktops number="1" />
   <keyboard>
-    <!-- F9: show / hide the orb over the browser (music keeps playing). -->
+    <!-- F9 and the keyboard Menu key open the native menu, including from the screensaver. -->
     <keybind key="F9">
-      <action name="Execute" command="/opt/piplayer/browser/bin/piplayer-orb-overlay toggle" />
+      <action name="Execute" command="/opt/piplayer/browser/bin/piplayer-orb-overlay menu" />
+    </keybind>
+    <keybind key="Menu">
+      <action name="Execute" command="/opt/piplayer/browser/bin/piplayer-orb-overlay menu" />
     </keybind>
     <!-- Ctrl+F9, or Ctrl+Alt+Backspace: leave browser mode (back to the plain orb). -->
     <keybind key="C-F9">
@@ -35,7 +38,6 @@
     </windowRule>
     <windowRule identifier="piplayer-orb">
       <serverDecoration>no</serverDecoration>
-      <skipTaskbar>yes</skipTaskbar>
     </windowRule>
   </windowRules>
 </labwc_config>

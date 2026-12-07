@@ -48,13 +48,14 @@ apt-get install -y --no-install-recommends \
 
 # --- code ---------------------------------------------------------------------------------------
 install -d -m 0755 /opt/piplayer "$DEST" "$DEST/bin" "$DEST/labwc" "$DEST/tests"
-# the "Orb" button extension (loaded by piplayer-session-apps with --load-extension); replaced wholesale
+# The Menu extension (loaded by piplayer-session-apps with --load-extension); replaced wholesale
 # so a file dropped in a newer version does not linger
 rm -rf "$DEST/extension"; install -d -m 0755 "$DEST/extension" "$DEST/extension/icons"
 install -m 0644 "$SRC"/extension/*.js "$SRC"/extension/manifest.json "$DEST/extension/"
 install -m 0644 "$SRC"/extension/icons/*.png "$DEST/extension/icons/"
 python3 -c 'import json,sys; json.load(open(sys.argv[1]))' "$DEST/extension/manifest.json"
-for f in "$SRC"/bin/*; do [ -f "$f" ] || continue; install -m 0755 "$f" "$DEST/bin/$(basename "$f")"; done
+for f in "$SRC"/bin/piplayer-*; do install -m 0755 "$f" "$DEST/bin/$(basename "$f")"; done
+install -m 0644 "$SRC/bin/browser_urls.py" "$DEST/bin/"
 install -m 0644 "$SRC"/config/labwc/* "$DEST/labwc/"
 install -m 0644 "$SRC"/tests/*.py "$DEST/tests/" 2>/dev/null || true
 python3 -m py_compile "$DEST/bin/piplayer-input" "$DEST/bin/piplayer-mpris-bridge" 2>/dev/null || true
@@ -65,7 +66,7 @@ install -d -m 0755 /etc/chromium/policies/managed
 install -m 0644 "$SRC/config/chromium-policy.json" /etc/chromium/policies/managed/piplayer.json
 python3 -c 'import json,sys; json.load(open(sys.argv[1]))' /etc/chromium/policies/managed/piplayer.json
 
-# --- native messaging host for the Orb button: where Debian/Raspberry Pi OS Chromium looks ------------
+# --- native messaging host for the Menu extension: where Debian/Raspberry Pi OS Chromium looks ------------
 install -d -m 0755 /etc/chromium/native-messaging-hosts
 install -m 0644 "$SRC/config/com.piplayer.orb.json" /etc/chromium/native-messaging-hosts/com.piplayer.orb.json
 python3 -c 'import json,sys; json.load(open(sys.argv[1]))' /etc/chromium/native-messaging-hosts/com.piplayer.orb.json
@@ -79,7 +80,7 @@ visudo -cf /etc/sudoers.d/020_piplayer-browser
 
 # --- systemd: system units ----------------------------------------------------------------------------
 install -m 0644 "$SRC"/systemd/piplayer-browser.service "$SRC"/systemd/piplayer-input.service /etc/systemd/system/
-# piplayer-browser is started on demand (key press / ./piplayer browser), never at boot. The input
-# listener runs always: any key -> browser mode from the orb; Ctrl+Alt+Backspace -> orb from the browser.
+# Browser mode starts on demand from the orb menu or the CLI. The input listener always publishes
+# attached devices and provides Ctrl+Alt+Backspace as the emergency exit from browser mode.
 systemctl enable piplayer-input.service seatd.service
 echo "piplayer-browser installed"

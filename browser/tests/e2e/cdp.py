@@ -16,8 +16,8 @@ def targets():
 
 
 class Session:
-    def __init__(self, sub):
-        t = next((t for t in targets() if sub in t["url"] and t["type"] in ("page", "service_worker")), None)
+    def __init__(self, sub, kind):
+        t = next((t for t in targets() if sub in t["url"] and t["type"] == kind), None)
         if not t:
             raise SystemExit("no target matching %r" % sub)
         self.ws = connect(t["webSocketDebuggerUrl"], max_size=None)
@@ -43,10 +43,12 @@ class Session:
 if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "sw":
+        kind = "service_worker"
         sub, js, cmd = "chrome-extension://", sys.argv[2], "eval"
     else:
+        kind = "page"
         sub, js = sys.argv[2:4]
-    s = Session(sub)
+    s = Session(sub, kind)
     if cmd == "eval":
         print(json.dumps(s.eval(js)))
     elif cmd == "click":

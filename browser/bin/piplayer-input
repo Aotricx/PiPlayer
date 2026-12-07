@@ -4,11 +4,11 @@
 There is no compositor while the direct (KMSDRM) orb owns the screen, so this watches the raw
 keyboards/mice in /dev/input:
 
-  * orb mode      any key press or mouse click  -> start browser mode
+  * orb mode      SDL in the orb owns key presses and clicks for its menu
   * browser mode  Ctrl+Alt+Backspace            -> back to the direct orb (emergency exit; labwc
                                                     normally handles Ctrl+F9 itself)
   * always        publishes $XDG_RUNTIME_DIR/piplayer/input.json {"keyboard":..,"pointer":..} so the
-                  orb only advertises "Press any key for the browser" when a keyboard is attached.
+                  orb knows whether a keyboard or mouse is attached.
 
 Mode = does /run/piplayer-browser exist (RuntimeDirectory= of piplayer-browser.service)?
 Only devices that look like a real keyboard (letter keys) or mouse (REL_X/Y + buttons) count, so a
@@ -55,7 +55,7 @@ def current_mode():
 
 
 class Decider:
-    """Pure decision logic: feed it key/click events, it returns "browser", "orb" or None."""
+    """Detect the emergency exit chord in browser mode."""
 
     def __init__(self, mode_fn=current_mode, clock=time.monotonic, holdoff=HOLDOFF, min_gap=MIN_GAP):
         self.mode_fn, self.clock = mode_fn, clock
@@ -73,7 +73,7 @@ class Decider:
 
     def poll(self):
         """Notice a mode change when it happens (not at the next key press), so the quiet period
-        after leaving browser mode starts at the switch and never swallows a later key."""
+        after entering browser mode starts at the switch."""
         self._refresh(self.clock())
 
     def forget_held_keys(self):
@@ -83,7 +83,7 @@ class Decider:
         m = self.mode_fn()
         if m != self.mode:
             self.mode = m
-            self.quiet_until = now + self.holdoff   # keys still held from the hotkey must not bounce us back
+            self.quiet_until = now + self.holdoff   # ignore transitions while the session starts
         return m
 
     def key(self, code, value):
@@ -93,20 +93,11 @@ class Decider:
         else:
             self.down.discard(code)
         mode = self._refresh(now)
-        if value != 1 or now < self.quiet_until:
+        if mode != "browser" or value != 1 or now < self.quiet_until:
             return None
-        if mode == "orb":
-            return self._act("browser", now)
         if code == KEY_BACKSPACE and self.down & set(CTRL) and self.down & set(ALT):
             return self._act("orb", now)
         return None
-
-    def click(self, code, value):
-        now = self.clock()
-        mode = self._refresh(now)
-        if value != 1 or code not in (BTN_LEFT, BTN_RIGHT, BTN_MIDDLE) or now < self.quiet_until:
-            return None
-        return self._act("browser", now) if mode == "orb" else None
 
 
 def np_dir():
@@ -201,7 +192,7 @@ class Listener:
             publish(*state)
 
     def handle(self, path):
-        dev, kb, ptr = self.devs[path]
+        dev, kb, _ = self.devs[path]
         try:
             events = list(dev.read())
         except BlockingIOError:
@@ -210,17 +201,12 @@ class Listener:
             if e.errno in (errno.ENODEV, errno.EBADF, errno.EIO):
                 self.drop(path)
             return
-        for ev in events:
-            if ev.type != EV_KEY:
-                continue
-            if kb:
-                act = self.dec.key(ev.code, ev.value)
-            else:
-                act = None
-            if act is None and ptr:
-                act = self.dec.click(ev.code, ev.value)
-            if act:
-                self.spawn(act)
+        if kb:
+            for ev in events:
+                if ev.type == EV_KEY:
+                    act = self.dec.key(ev.code, ev.value)
+                    if act:
+                        self.spawn(act)
 
     def step(self, timeout):
         """One loop iteration: check the mode, wait up to `timeout` for input and handle it."""

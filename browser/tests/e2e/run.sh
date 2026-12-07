@@ -19,15 +19,15 @@ nproc_of()     { pgrep -c -x "$1" 2>/dev/null; }
 shot()  { wl grim "/tmp/$1.png" && cp "/tmp/$1.png" "$SHOTS/$1.png"; }
 # ONLY="D E" runs just those sections
 want() { [ -z "${ONLY:-}" ] || [[ " $ONLY " == *" $1 "* ]]; }
-WWW_PID=""; WWW2_PID=""
-trap '[ -n "$WWW_PID" ] && kill "$WWW_PID" 2>/dev/null; [ -n "$WWW2_PID" ] && kill "$WWW2_PID" 2>/dev/null' EXIT
-# --- Orb button extension helpers (Chrome DevTools Protocol on :9222, see cdp.py)
+WWW_PID=""; WWW2_PID=""; TLS_PID=""
+trap '[ -n "$WWW_PID" ] && kill "$WWW_PID" 2>/dev/null; [ -n "$WWW2_PID" ] && kill "$WWW2_PID" 2>/dev/null; [ -n "$TLS_PID" ] && kill "$TLS_PID" 2>/dev/null' EXIT
+# --- Menu button extension helpers (Chrome DevTools Protocol on :9222, see cdp.py)
 cdp() { python3 "$E2E/cdp.py" "$@"; }
 BTN='document.getElementById("piplayer-orb-button")'
 # the button's centre in screen pixels (maximised window at 0,0; everything above the page counts as offset)
 BTN_XY='(()=>{const r='"$BTN"'.shadowRoot.querySelector("button").getBoundingClientRect(); return Math.round(screenX+r.x+r.width/2)+" "+Math.round(screenY+outerHeight-innerHeight+r.y+r.height/2)})()'
 BTN_GEOM='(()=>{const r='"$BTN"'.shadowRoot.querySelector("button").getBoundingClientRect(); return [Math.round(r.left),Math.round(r.top),Math.round(r.right),Math.round(r.bottom),innerWidth,innerHeight].join(" ")})()'
-btn_present() { [ "$(cdp eval "$1" "!!$BTN && $BTN.shadowRoot.querySelector('button').textContent.trim() === 'Orb'")" = true ]; }
+btn_present() { [ "$(cdp eval "$1" "!!$BTN && $BTN.shadowRoot.querySelector('button').textContent.trim() === 'Menu'")" = true ]; }
 # move the pointer to absolute screen coordinates and left-click (a real wlroots pointer, like a mouse)
 click_at() { wl wlrctl pointer move -6000 -6000; wl wlrctl pointer move "$1" "$2"; sleep 0.6; wl wlrctl pointer click left; }
 # the pinned toolbar icon: the orb-coloured pixels in the toolbar strip of a screenshot -> "x y"
@@ -41,7 +41,8 @@ for l in sys.stdin:
         if b > 140 and g < 85 and r > 60 and b - r > 30: pts.append((x, y))
 if len(pts) < 10: sys.exit(1)
 print(1180 + sum(p[0] for p in pts) // len(pts), 46 + sum(p[1] for p in pts) // len(pts))'; }
-overlay_env()  { tr "\0" "\n" < "/proc/$(pgrep -o -f "^/opt/piplayer/orb/piplayer-orb --overlay")/environ"; }
+menu_up() { pgrep -x piplayer-orb -a | grep -q -- "--overlay --menu"; }
+menu_active() { menu_up && wl wlrctl toplevel find app_id:piplayer-orb state:active; }
 has_cookie() { python3 - "$1" <<'PY'
 import sqlite3, shutil, sys, os
 db = '/home/player/.config/piplayer-chromium/Default/Cookies'
@@ -66,23 +67,29 @@ wait_for "orb unit stopped while browser runs (Conflicts=)" 10 inactive piplayer
 size
 wait_for "chromium window running" 30 pgrep -x chromium
 sleep 15; shot 01-browser-youtube-music
-wait_for "Orb button is on the real music.youtube.com page" 30 btn_present music.youtube.com
+wait_for "Menu button is on the real music.youtube.com page" 30 btn_present music.youtube.com
 read -r l t r b w h < <(cdp eval music.youtube.com "$BTN_GEOM" | tr -d '"')
 {
   # YouTube Music: player bar = bottom 72 px, cast/avatar = top-right, sidebar = left
   if [ "$((h - b))" -ge 72 ] && [ "$t" -gt "$((h / 2))" ] && [ "$((w - r))" -ge 12 ]; then pass "button sits above the player bar and clear of the top-right (rect $l,$t-$r,$b in ${w}x${h})"; else fail "button placement ($l,$t,$r,$b in ${w}x${h})"; fi; }
 shot 01b-youtube-music-orb-button
+wl wtype -s 600000 -k Shift_L >/dev/null 2>&1 &
+keyboard_pid=$!
 key -k F9
-wait_for "F9 -> orb overlay appears (Wayland client)" 15 overlay_up
+wait_for "F9 opens the native menu (Wayland client)" 25 menu_active
 sleep 3; shot 02-orb-overlay-over-browser
 [ "$(pgrep -x piplayer-orb | wc -l)" = 1 ] && pass "exactly one overlay orb" || fail "overlay count"
 pgrep -x chromium >/dev/null && pass "chromium still running under the overlay" || fail "chromium died under overlay"
 key -k a
-wait_for "any key dismisses the overlay" 10 overlay_down
-sleep 2; shot 03-back-to-browser
-key -k F9; wait_for "F9 shows overlay" 15 overlay_up
-sleep 2
-key -k F9; wait_for "F9 again hides overlay (toggle)" 10 overlay_down
+wl wlrctl pointer move 60 40
+menu_up && pass "ordinary input keeps the menu open" || fail "menu dismissed on input"
+key -k Escape
+wait_for "Escape returns to Chromium" 10 overlay_down
+shot 03-back-to-browser
+key -k Menu; wait_for "Menu key opens the overlay" 25 menu_active
+click_at 15 15
+wait_for "clicking outside returns to Chromium" 10 overlay_down
+kill "$keyboard_pid" 2>/dev/null
 
 fi
 if want B; then
@@ -140,6 +147,11 @@ sleep 3; shot 05-orb-screensaver
 key -k a
 wait_for "a key dismisses the screensaver" 10 overlay_down
 wait_for "...and it comes back after another idle period" 40 overlay_up
+key -k F9
+wait_for "F9 opens the menu from the screensaver" 25 menu_active
+key -k Escape
+wait_for "Escape returns to the browser from the menu" 10 overlay_down
+wait_for "screensaver returns after a further idle period" 40 overlay_up
 sleep 3
 for _ in 1 2 3 4 5 6; do wl wlrctl pointer move 60 40 >/dev/null 2>&1; sleep 0.3; wl wlrctl pointer move -60 -40 >/dev/null 2>&1; sleep 0.3; overlay_down && break; done
 wait_for "mouse movement dismisses the screensaver" 5 overlay_down
@@ -181,8 +193,8 @@ d = json.load(open('/run/user/1000/piplayer/nowplaying-browser.json'))
 b = open(d['art'], 'rb').read(16)
 assert d['art'] and (b[:3] == b'\xff\xd8\xff' or b[:8] == b'\x89PNG\r\n\x1a\n'), (d['art'], b)
 PY
-key -k F9; wait_for "overlay up while tone plays" 15 overlay_up; sleep 8; shot 06-overlay-with-browser-nowplaying
-key -k a; wait_for "overlay down" 10 overlay_down
+key -k F9; wait_for "overlay up while tone plays" 25 menu_active; sleep 8; shot 06-overlay-with-browser-nowplaying
+key -k Escape; wait_for "overlay down" 10 overlay_down
 sleep 5; shot 07-browser-test-page
 # leave within the 30 s before Chromium's periodic cookie flush: only a graceful quit keeps this one
 key -k k; sleep 1
@@ -198,10 +210,10 @@ reset
 fi
 
 if want F; then
-echo "=== F. Orb button extension (toolbar icon, page button, native host -> overlay)"
+echo "=== F. Menu button extension (toolbar icon, page button, native host -> overlay)"
 mkdir -p /tmp/wwwf && cat > /tmp/wwwf/index.html <<'HTML'
-<!doctype html><meta charset=utf-8><title>Orb button test page</title>
-<body style="background:#123;color:#fff;font:32px sans-serif"><h1>Orb button test page</h1><p>bottom right: the Orb button</p></body>
+<!doctype html><meta charset=utf-8><title>Menu button test page</title>
+<body style="background:#123;color:#fff;font:32px sans-serif"><h1>Menu button test page</h1><p>bottom right: the Menu button</p></body>
 HTML
 ( cd /tmp/wwwf && exec python3 -m http.server 8766 --bind 127.0.0.1 >/tmp/wwwf.log 2>&1 ) &
 WWW2_PID=$!; sleep 1
@@ -210,9 +222,9 @@ reset; start_browser; size
 # like section D: a real Pi has its keyboard attached from the start; a headless seat has none until a
 # tool creates one, and the first key after that is lost. Pointer-only steps come first here.
 wl wtype -s 600000 -k Shift_L >/dev/null 2>&1 &
-wait_for "extension service worker is running (loaded by --load-extension, fixed ID)" 40 bash -c "curl -s localhost:9222/json | grep -q 'chrome-extension://kckafbaeffkpobofheokajphiaplkfof/background.js'"
+wait_for "extension service worker is running (loaded by --load-extension, fixed ID)" 40 bash -c "curl -s localhost:9222/json | grep -q 'chrome-extension://kckafbaeffkpobofheokajphiaplkfof/service-worker.js'"
 pgrep -a chromium | head -1 | grep -q -- '--load-extension=/opt/piplayer/browser/extension' && pass "chromium really runs with --load-extension (no policy route needed on this build)" || fail "--load-extension missing from the command line"
-wait_for "Orb button present on the test page (first tab, loaded at launch)" 30 btn_present 127.0.0.1:8766
+wait_for "Menu button present on the test page (first tab, loaded at launch)" 30 btn_present 127.0.0.1:8766
 read -r l t r b w h < <(cdp eval 127.0.0.1:8766 "$BTN_GEOM" | tr -d '"')
 {
   if [ "$((w - r))" -ge 12 ] && [ "$((h - b))" -ge 12 ] && [ "$t" -gt "$((h / 2))" ] && [ "$l" -gt "$((w / 2))" ]; then pass "button is in the bottom-right corner (rect $l,$t-$r,$b in ${w}x${h})"; else fail "button geometry ($l,$t,$r,$b in ${w}x${h})"; fi; }
@@ -225,26 +237,25 @@ sleep 1
 overlay_down && pass "overlay is down before the click" || fail "overlay already up"
 read -r X Y < <(cdp eval 127.0.0.1:8766 "$BTN_XY" | tr -d '"'); echo "button at $X,$Y"
 click_at "$X" "$Y"
-wait_for "clicking the Orb button shows the orb overlay (extension -> native host -> piplayer-orb-overlay show)" 15 overlay_up
+wait_for "clicking the Menu button shows the orb overlay (extension -> native host -> piplayer-orb-overlay menu)" 15 menu_up
 sleep 3; shot 10-orb-after-button-click
-overlay_env | grep -q '^PIPLAYER_OVERLAY_GRACE=1.5$' && pass "overlay was started by the native host (grace period env present, not F9)" || fail "overlay not started via the host"
 [ "$(pgrep -x piplayer-orb | wc -l)" = 1 ] && pass "exactly one overlay orb" || fail "overlay count"
 # the extension's own call, from its service worker: with the overlay already up, "show" must keep it up
 [ "$(cdp sw "new Promise(res => chrome.runtime.sendNativeMessage('com.piplayer.orb', {cmd: 'show'}, r => res(JSON.stringify(r || chrome.runtime.lastError.message))))" | tr -d '\\')" = '"{"ok":true}"' ] \
   && pass "native host replies {ok:true} to the extension's sendNativeMessage" || fail "native host reply"
 sleep 2
 overlay_up && [ "$(pgrep -x piplayer-orb | wc -l)" = 1 ] && pass "show while the overlay is up keeps it up (does not toggle it off)" || fail "show toggled the overlay"
-[ "$(cdp sw "new Promise(res => chrome.runtime.sendNativeMessage('com.piplayer.orb', {cmd: 'hide'}, r => res(r.ok)))")" = false ] && pass "host rejects commands other than show" || fail "host accepted a bogus command"
-sleep 1; key -k a
-wait_for "any key dismisses it again" 15 overlay_down
+[ "$(cdp sw "new Promise(res => chrome.runtime.sendNativeMessage('com.piplayer.orb', {cmd: 'hide'}, r => res(r.ok)))")" = false ] && pass "host rejects unknown commands" || fail "host accepted a bogus command"
+sleep 1; key -k Escape
+wait_for "Escape dismisses the menu" 15 overlay_down
 sleep 2
 # 2. the toolbar icon (pinned by policy): real click on it
 shot 11-toolbar-pinned
 if read -r TX TY < <(toolbar_icon_xy /tmp/11-toolbar-pinned.png); then
   pass "extension icon is pinned in the toolbar (at $TX,$TY)"
   click_at "$TX" "$TY"
-  wait_for "clicking the toolbar icon shows the orb overlay" 15 overlay_up
-  sleep 2; key -k a; wait_for "dismissed again" 15 overlay_down
+  wait_for "clicking the toolbar icon shows the orb overlay" 25 menu_active
+  sleep 2; key -k Escape; wait_for "dismissed again" 15 overlay_down
 else
   fail "extension icon not found pinned in the toolbar"
 fi
@@ -253,6 +264,63 @@ cdp eval 127.0.0.1:8766 "location.href = 'http://127.0.0.1:8766/?second'" >/dev/
 wait_for "button present again after navigating to another page" 15 btn_present 127.0.0.1:8766
 pkill -f "wtype -s 600000" 2>/dev/null
 kill "$WWW2_PID" 2>/dev/null; WWW2_PID=""
+reset
+fi
+
+if want G; then
+echo "=== G. URL launch and active tab reuse"
+"$E2E/browser-env.sh" 0
+reset
+dir="$(mktemp -d)"
+openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=localhost' \
+  -keyout "$dir/key.pem" -out "$dir/cert.pem" >/dev/null 2>&1
+printf '<title>URL launch test</title><h1>PiPlayer URL launch</h1>\n' > "$dir/index.html"
+(
+  cd "$dir" || exit
+  exec python3 - <<'PYTLS'
+from http.server import HTTPServer, SimpleHTTPRequestHandler
+import ssl
+server = HTTPServer(('127.0.0.1', 8767), SimpleHTTPRequestHandler)
+ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+ctx.load_cert_chain('cert.pem', 'key.pem')
+server.socket = ctx.wrap_socket(server.socket, server_side=True)
+server.serve_forever()
+PYTLS
+) >/tmp/url-launch-server.log 2>&1 &
+TLS_PID=$!
+wait_for "local HTTPS test page up" 5 curl -kfsS https://127.0.0.1:8767/
+player_mode() { runuser -u player -- /opt/piplayer/browser/bin/piplayer-mode "$@"; }
+tab_state() {
+  local sub="$1" state="$2"
+  [ "$(cdp eval "$sub" "document.visibilityState")" = "\"$state\"" ]
+}
+if player_mode browser 'http://127.0.0.1:8767/'; then
+  fail "non-HTTPS URL accepted"
+else
+  inactive piplayer-browser && pass "non-HTTPS URL rejected without starting Chromium" || fail "invalid URL started browser"
+fi
+player_mode browser 'https://127.0.0.1:8767/?launch=first' || fail "player cannot start browser"
+wait_for "cold launch opens selected HTTPS site in foreground" 40 tab_state 'launch=first' visible
+tab_count() {
+  [ "$(cdp sw "chrome.tabs.query({lastFocusedWindow:true}).then(t => t.length)")" = "$1" ]
+}
+wait_for "cold launch has one site tab" 10 tab_count 1
+[ ! -e /run/user/1000/piplayer/browser-url ] && pass "one-shot URL was consumed" || fail "stale browser-url"
+primary="$(pgrep -o -x chromium)"
+player_mode browser 'https://127.0.0.1:8767/?launch=second' || fail "player cannot open URL in current session"
+wait_for "live request navigates the current tab" 20 tab_state 'launch=second' visible
+tab_count 1 && pass "live request did not add a tab" || fail "live request added a tab"
+[ "$primary" = "$(pgrep -o -x chromium)" ] && pass "same Chromium primary and profile" || fail "Chromium restarted"
+cdp sw "chrome.tabs.create({url:'https://127.0.0.1:8767/?launch=existing',active:false}).then(t => t.id)" >/dev/null
+wait_for "existing site is in a background tab" 10 tab_state 'launch=existing' hidden
+if [ "$(cdp sw "chrome.runtime.sendNativeMessage('com.piplayer.orb', {cmd:'open', url:'https://127.0.0.1:8767/?launch=existing'}).then(r => r.ok)")" = true ]; then
+  wait_for "native open focuses the existing site tab" 15 tab_state 'launch=existing' visible
+  tab_count 2 && pass "existing-site navigation did not add a tab" || fail "existing-site navigation added a tab"
+else
+  fail "native messaging could not open HTTPS URL"
+fi
+kill "$TLS_PID" 2>/dev/null; TLS_PID=""
+rm -rf "$dir"
 reset
 fi
 

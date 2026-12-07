@@ -4,9 +4,9 @@ import json
 import os
 import shutil
 import tempfile
-import threading
 import time
 import unittest
+from unittest.mock import patch
 
 from _load import load
 
@@ -27,37 +27,30 @@ class DeciderTests(unittest.TestCase):
         self.d = M.Decider(mode_fn=lambda: self.mode, clock=self.clk, holdoff=1.5, min_gap=3.0)
         self.clk.adv(5)   # past the start-up quiet period
 
-    def test_any_key_in_orb_mode_starts_browser(self):
-        self.assertEqual(self.d.key(M.KEY_A, 1), "browser")
+    def test_orb_mode_ignores_keys_and_emergency_chord(self):
+        for code in (M.KEY_A, M.KEY_LEFTCTRL, M.KEY_LEFTALT, M.KEY_BACKSPACE):
+            self.assertIsNone(self.d.key(code, 1))
 
-    def test_key_release_and_repeat_do_not_trigger(self):
-        self.assertIsNone(self.d.key(M.KEY_A, 0))
-        self.assertIsNone(self.d.key(M.KEY_A, 2))
-
-    def test_click_starts_browser_but_wheel_or_other_buttons_do_not(self):
-        self.assertEqual(self.d.click(M.BTN_LEFT, 1), "browser")
-        self.clk.adv(10)
-        self.assertIsNone(self.d.click(0x113, 1))     # BTN_SIDE
-        self.assertIsNone(self.d.click(M.BTN_LEFT, 0))
-
-    def test_quiet_period_after_start(self):
-        d = M.Decider(mode_fn=lambda: "orb", clock=self.clk, holdoff=1.5)
-        self.assertIsNone(d.key(M.KEY_A, 1))          # only just started: ignore
+    def test_emergency_chord_honors_holdoff_and_rate_limit(self):
+        self.mode = "browser"
+        self.d.poll()
+        self.d.key(M.KEY_LEFTCTRL, 1)
+        self.d.key(M.KEY_LEFTALT, 1)
+        self.assertIsNone(self.d.key(M.KEY_BACKSPACE, 1))
         self.clk.adv(2)
-        self.assertEqual(d.key(M.KEY_A, 1), "browser")
-
-    def test_rate_limit(self):
-        self.assertEqual(self.d.key(M.KEY_A, 1), "browser")
+        self.assertEqual(self.d.key(M.KEY_BACKSPACE, 1), "orb")
         self.clk.adv(1)
-        self.assertIsNone(self.d.key(M.KEY_A, 1))     # mashing keys while systemd switches
+        self.assertIsNone(self.d.key(M.KEY_BACKSPACE, 1))
         self.clk.adv(3)
-        self.assertEqual(self.d.key(M.KEY_A, 1), "browser")
+        self.assertEqual(self.d.key(M.KEY_BACKSPACE, 1), "orb")
+        self.assertIsNone(self.d.key(M.KEY_BACKSPACE, 0))
+        self.assertIsNone(self.d.key(M.KEY_BACKSPACE, 2))
 
     def test_browser_mode_ignores_ordinary_keys(self):
         self.mode = "browser"
+        self.d.poll()
         self.clk.adv(5)
         self.assertIsNone(self.d.key(M.KEY_A, 1))
-        self.assertIsNone(self.d.click(M.BTN_LEFT, 1))
 
     def test_emergency_chord_in_browser_mode(self):
         self.mode = "browser"
@@ -74,13 +67,6 @@ class DeciderTests(unittest.TestCase):
         self.d.key(M.KEY_LEFTCTRL, 1)
         self.assertIsNone(self.d.key(M.KEY_BACKSPACE, 1))
 
-    def test_no_bounce_back_after_leaving_browser_mode(self):
-        # Ctrl+F9 pressed in the browser -> orb mode; a key still held / released must not re-enter.
-        self.mode = "browser"; self.d.key(M.KEY_A, 0); self.clk.adv(5)
-        self.mode = "orb"
-        self.assertIsNone(self.d.key(M.KEY_LEFTCTRL, 1))      # inside holdoff right after the flip
-        self.clk.adv(2)
-        self.assertEqual(self.d.key(M.KEY_A, 1), "browser")
 
 
 class ClassifyTests(unittest.TestCase):
@@ -151,35 +137,14 @@ class ListenerTests(unittest.TestCase):
         for key, _ in self.lst.sel.select(timeout=0.2):
             self.lst.handle(key.data)
 
-    def test_keyboard_press_switches_and_mouse_motion_is_ignored(self):
+    def test_keyboard_press_and_mouse_input_in_orb_mode_are_ignored(self):
         kb = FakeDev("kbd", {M.EV_KEY: KEYS_KB}); ms = FakeDev("mouse", {M.EV_KEY: [M.BTN_LEFT], M.EV_REL: [0, 1]})
         self.add(kb, True, False); self.add(ms, False, True)
         ms.push(Ev(M.EV_REL, 0, 5), Ev(M.EV_SYN, 0, 0)); self.pump()
         self.assertEqual(self.calls, [])
         kb.push(Ev(M.EV_KEY, M.KEY_A, 1)); self.pump()
-        self.assertEqual(self.calls, ["browser"])
+        self.assertEqual(self.calls, [])
         ms.push(Ev(M.EV_KEY, M.BTN_LEFT, 1)); self.pump()
-        self.assertEqual(self.calls, ["browser", "browser"])
-
-    def test_first_key_long_after_leaving_browser_mode_is_not_swallowed(self):
-        self.lst.dec = M.Decider(mode_fn=lambda: self.mode, holdoff=0.2, min_gap=0.0)
-        kb = FakeDev("kbd", {M.EV_KEY: KEYS_KB}); self.add(kb, True, False)
-        self.mode = "browser"
-        kb.push(Ev(M.EV_KEY, M.KEY_A, 1), Ev(M.EV_KEY, M.KEY_A, 0)); self.lst.step(0.2)   # typing in the browser
-        self.mode = "orb"                                  # browser closed; nobody touches anything
-        end = time.monotonic() + 0.6
-        while time.monotonic() < end:
-            self.lst.step(0.05)
-        kb.push(Ev(M.EV_KEY, M.KEY_A, 1)); self.lst.step(0.2)
-        self.assertEqual(self.calls, ["browser"])
-
-    def test_key_right_after_leaving_browser_mode_is_ignored(self):
-        self.lst.dec = M.Decider(mode_fn=lambda: self.mode, holdoff=5.0, min_gap=0.0)
-        self.lst.dec.quiet_until = 0
-        kb = FakeDev("kbd", {M.EV_KEY: KEYS_KB}); self.add(kb, True, False)
-        self.mode = "browser"; self.lst.step(0.01)
-        self.mode = "orb"; self.lst.step(0.01)
-        kb.push(Ev(M.EV_KEY, M.KEY_A, 1)); self.lst.step(0.2)
         self.assertEqual(self.calls, [])
 
     def test_unplugged_keyboard_does_not_leave_modifiers_held(self):
@@ -196,11 +161,13 @@ class ListenerTests(unittest.TestCase):
     def test_publish_state_writes_input_json(self):
         self.add(FakeDev("kbd", {M.EV_KEY: KEYS_KB}), True, False)
         self.lst.publish_state()
-        doc = json.load(open(os.path.join(self.tmp, "input.json")))
+        with open(os.path.join(self.tmp, "input.json")) as file:
+            doc = json.load(file)
         self.assertEqual((doc["keyboard"], doc["pointer"]), (True, False))
         self.lst.drop("/fake/kbd")
         self.lst.publish_state()
-        doc = json.load(open(os.path.join(self.tmp, "input.json")))
+        with open(os.path.join(self.tmp, "input.json")) as file:
+            doc = json.load(file)
         self.assertEqual((doc["keyboard"], doc["pointer"]), (False, False))
 
     def test_unplugged_device_is_dropped_not_fatal(self):
@@ -210,8 +177,9 @@ class ListenerTests(unittest.TestCase):
         self.assertNotIn("/fake/kbd", self.lst.devs)
 
     def test_rescan_with_empty_or_missing_dev_dir(self):
-        M.DEV_DIR = os.path.join(self.tmp, "nope")
-        self.lst.rescan()
+        with patch.object(M, "DEV_DIR", os.path.join(self.tmp, "nope")), patch.dict(
+                "sys.modules", {"evdev": __import__("types").SimpleNamespace(InputDevice=None)}):
+            self.lst.rescan()
         self.assertEqual(self.lst.devs, {})
 
 
@@ -273,24 +241,22 @@ class UinputTests(unittest.TestCase):
             d = json.load(f)
         return d["keyboard"], d["pointer"]
 
-    def test_detects_devices_publishes_input_json_and_switches(self):
+    def test_detects_devices_and_only_exits_browser_on_chord(self):
         e = self.e
         self.lst.rescan()
         self.assertEqual({d[0].name for d in self.lst.devs.values()}, {"pp-test-kbd", "pp-test-mouse"})
         self.assertEqual(self.state(), (True, True))
-        # key press -> "browser"
+        # Keyboard, pointer motion and clicks remain available to the orb.
         self.kb.write(e.EV_KEY, e.KEY_A, 1); self.kb.write(e.EV_KEY, e.KEY_A, 0); self.kb.syn()
         self.pump()
-        self.assertEqual(self.calls, ["browser"])
-        # mouse motion never triggers; a click does
-        self.calls.clear(); time.sleep(0.4)
+        self.assertEqual(self.calls, [])
         for _ in range(50):
             self.ms.write(e.EV_REL, e.REL_X, 3); self.ms.syn()
         self.pump(0.3)
         self.assertEqual(self.calls, [])
         self.ms.write(e.EV_KEY, e.BTN_LEFT, 1); self.ms.syn(); self.ms.write(e.EV_KEY, e.BTN_LEFT, 0); self.ms.syn()
         self.pump()
-        self.assertEqual(self.calls, ["browser"])
+        self.assertEqual(self.calls, [])
         # browser mode: plain keys do nothing, Ctrl+Alt+Backspace -> orb
         os.makedirs(self.mode_dir); self.calls.clear(); time.sleep(0.4)
         self.kb.write(e.EV_KEY, e.KEY_A, 1); self.kb.syn(); self.pump(0.3)

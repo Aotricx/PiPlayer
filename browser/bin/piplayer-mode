@@ -1,10 +1,23 @@
 #!/bin/bash
-# piplayer-mode browser|orb   switch between the direct orb and browser mode (hands the display over)
+# piplayer-mode browser [url]|orb   switch between the direct orb and browser mode (hands the display over)
 set -u
 case "${1:-}" in
-  browser) unit=piplayer-browser.service ;;
+  browser)
+    unit=piplayer-browser.service
+    case "$#" in
+      1) ;;
+      2)
+        helper="$(dirname "$0")/browser_urls.py"
+        if [ "$(id -u)" = 0 ]; then
+          exec /usr/sbin/runuser -u player -- /usr/bin/python3 "$helper" launch "$2"
+        fi
+        exec /usr/bin/python3 "$helper" launch "$2"
+        ;;
+      *) echo "usage: $0 browser [url]|orb" >&2; exit 2 ;;
+    esac
+    ;;
   orb)     unit=piplayer-orb.service ;;
-  *) echo "usage: $0 browser|orb" >&2; exit 2 ;;
+  *) echo "usage: $0 browser [url]|orb" >&2; exit 2 ;;
 esac
 if [ "$(id -u)" = 0 ]; then exec /usr/bin/systemctl start --no-block "$unit"; fi
 exec sudo -n /usr/bin/systemctl start --no-block "$unit"

@@ -2,6 +2,7 @@
 import importlib.machinery
 import importlib.util
 import os
+import sys
 
 BIN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bin")
 if not os.path.isdir(BIN):                       # installed layout: /opt/piplayer/browser/{bin,tests}
@@ -13,5 +14,9 @@ def load(name):
     loader = importlib.machinery.SourceFileLoader(name.replace("-", "_"), path)
     spec = importlib.util.spec_from_loader(loader.name, loader)
     mod = importlib.util.module_from_spec(spec)
-    loader.exec_module(mod)
+    sys.path.insert(0, BIN)
+    try:
+        loader.exec_module(mod)
+    finally:
+        sys.path.pop(0)
     return mod
