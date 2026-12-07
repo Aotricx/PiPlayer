@@ -1,0 +1,9 @@
+{
+  "id": "summer",
+  "name": "Summer",
+  "category": "season",
+  "description": "A mirrored LED equalizer glowing against a tropical sunset sea.",
+  "background": "summer-sunset",
+  "object": "equalizer-tower",
+  "priority": 0
+}

@@ -1,0 +1,15 @@
+{
+  "id": "mothers-day",
+  "name": "Mother's Day",
+  "category": "holiday",
+  "description": "A bouquet of soft spring blooms over a morning meadow.",
+  "background": "flower-meadow",
+  "object": "flower-bouquet",
+  "when": [
+    {
+      "from": "nth:2:sun:05",
+      "to": "nth:2:sun:05"
+    }
+  ],
+  "priority": 0
+}

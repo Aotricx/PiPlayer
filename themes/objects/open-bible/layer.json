@@ -1,0 +1,10 @@
+{
+  "id": "open-bible",
+  "kind": "object",
+  "name": "Open Bible",
+  "category": "faith",
+  "tags": ["christian", "bible", "scripture", "word", "light"],
+  "description": "An open Bible with gilded pages and a red ribbon; rays of light rise from its pages with the music.",
+  "accent": "#f2c46d",
+  "cost": "medium"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "spring-blossoms",
+  "kind": "background",
+  "name": "Spring Blossoms",
+  "category": "season",
+  "tags": ["spring", "cherry blossom", "sakura", "petals", "pastel"],
+  "description": "Cherry-blossom branches frame a soft dawn sky while petals drift and flutter with the music.",
+  "accent": "#ff9cc2",
+  "ui": { "text": "#ffffff", "scrim": 0.5 },
+  "cost": "medium"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "all-saints",
+  "name": "All Saints' Day",
+  "category": "faith-holiday",
+  "description": "The great cloud of witnesses: votive candles beneath cathedral light.",
+  "background": "cathedral-light",
+  "object": "votive-candles",
+  "when": [
+    {
+      "from": "11-01",
+      "to": "11-01"
+    }
+  ],
+  "priority": 0
+}

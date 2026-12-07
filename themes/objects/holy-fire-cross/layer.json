@@ -1,0 +1,10 @@
+{
+  "id": "holy-fire-cross",
+  "kind": "object",
+  "name": "Holy Fire Cross",
+  "category": "faith",
+  "tags": ["christian", "cross", "fire", "wood", "flame"],
+  "description": "An aged wooden cross framed by electric red flame that leaps with the music, smouldering softly when idle.",
+  "accent": "#ff3b2f",
+  "cost": "medium"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "solar-flare",
+  "name": "Solar Flare",
+  "category": "space",
+  "description": "A boiling sun throwing prominences into deep space on every beat.",
+  "background": "deep-space",
+  "object": "sun-corona",
+  "priority": 0
+}

@@ -1,0 +1,10 @@
+{
+  "id": "firework-burst",
+  "kind": "object",
+  "name": "Firework Burst",
+  "category": "holiday",
+  "tags": ["fireworks", "celebration", "new-year", "gold", "sparkle"],
+  "description": "A great gold-and-white chrysanthemum firework that blooms, droops into glitter and re-bursts on the beat.",
+  "accent": "#ffd27a",
+  "cost": "medium"
+}

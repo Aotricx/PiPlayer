@@ -1,0 +1,15 @@
+{
+  "id": "advent",
+  "name": "Advent",
+  "category": "faith-holiday",
+  "description": "Watchful hope: the Advent wreath in a candlelit church, one more candle lit each week.",
+  "background": "candlelit-church",
+  "object": "advent-wreath",
+  "when": [
+    {
+      "from": "advent1",
+      "to": "12-23"
+    }
+  ],
+  "priority": 0
+}

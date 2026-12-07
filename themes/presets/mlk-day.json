@@ -1,0 +1,15 @@
+{
+  "id": "mlk-day",
+  "name": "Martin Luther King Jr. Day",
+  "category": "holiday",
+  "description": "A radiant star of hope rising with a new dawn.",
+  "background": "new-dawn",
+  "object": "freedom-star",
+  "when": [
+    {
+      "from": "nth:3:mon:01",
+      "to": "nth:3:mon:01"
+    }
+  ],
+  "priority": 0
+}

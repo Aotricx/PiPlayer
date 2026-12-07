@@ -1,0 +1,10 @@
+{
+  "id": "palm-fronds",
+  "kind": "object",
+  "name": "Palm Fronds",
+  "category": "faith",
+  "tags": ["christian", "palm sunday", "palms", "hosanna"],
+  "description": "Hosanna! Three green palm branches bound with a red ribbon, waving in warm light as the music swells.",
+  "accent": "#8fcf5a",
+  "cost": "medium"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "synthwave-grid",
+  "kind": "background",
+  "name": "Synthwave Grid",
+  "category": "mood",
+  "tags": ["synthwave", "retro", "80s", "neon", "grid", "outrun"],
+  "description": "An 80s neon horizon: striped sun, glowing wireframe mountains and a grid that pulses toward you on the beat.",
+  "accent": "#ff3fb4",
+  "ui": { "text": "#ffffff", "scrim": 0.5 },
+  "cost": "low"
+}

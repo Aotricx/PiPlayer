@@ -1,0 +1,10 @@
+{
+  "id": "particle-galaxy",
+  "kind": "object",
+  "name": "Particle Galaxy",
+  "category": "space",
+  "tags": ["galaxy", "spiral", "particles", "stars", "space"],
+  "description": "A spiral galaxy of glittering particles: the core pulses with the bass and each ring of stars sparkles with its own band.",
+  "accent": "#8fb4ff",
+  "cost": "medium"
+}

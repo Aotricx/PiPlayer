@@ -1,0 +1,9 @@
+{
+  "id": "celtic",
+  "name": "Celtic",
+  "category": "faith",
+  "description": "A Celtic cross beneath the northern lights, over pines and a still lake.",
+  "background": "aurora-night",
+  "object": "celtic-cross",
+  "priority": 0
+}

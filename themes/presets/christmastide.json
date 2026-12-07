@@ -1,0 +1,15 @@
+{
+  "id": "christmastide",
+  "name": "Christmastide",
+  "category": "faith-holiday",
+  "description": "The twelve days of Christmas: the star of Bethlehem over a snowy winter night.",
+  "background": "christmas-snow-night",
+  "object": "star-of-bethlehem",
+  "when": [
+    {
+      "from": "12-27",
+      "to": "01-05"
+    }
+  ],
+  "priority": 0
+}

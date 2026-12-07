@@ -1,0 +1,10 @@
+{
+  "id": "nativity",
+  "kind": "object",
+  "name": "Nativity",
+  "category": "faith",
+  "tags": ["christian", "christmas", "nativity", "manger", "stable", "star"],
+  "description": "The stable at Bethlehem under starlight: its inside glows gold from the Child in the manger, with Mary and Joseph rim-lit in silhouette and the star shining above.",
+  "accent": "#f4c26b",
+  "cost": "medium"
+}

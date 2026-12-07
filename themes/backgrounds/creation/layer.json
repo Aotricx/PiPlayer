@@ -1,0 +1,11 @@
+{
+  "id": "creation",
+  "kind": "background",
+  "name": "Creation",
+  "category": "faith",
+  "tags": ["christian", "genesis", "creation", "light", "sea", "storm"],
+  "description": "Genesis 1:3: dark storm clouds tear open and light breaks over the deep; the path of light glitters on the waves with the music.",
+  "accent": "#ffd98a",
+  "ui": { "text": "#ffffff", "scrim": 0.45 },
+  "cost": "high"
+}

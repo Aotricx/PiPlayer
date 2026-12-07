@@ -1,0 +1,10 @@
+{
+  "id": "annunciation-lily",
+  "kind": "object",
+  "name": "Annunciation Lily",
+  "category": "faith",
+  "tags": ["christian", "annunciation", "mary", "lily", "flower", "light"],
+  "description": "The white Madonna lily of the Annunciation: an open bloom, trumpets and buds on a tall stem in a shaft of golden light; the bloom glows with the bass.",
+  "accent": "#f3e3b0",
+  "cost": "medium"
+}

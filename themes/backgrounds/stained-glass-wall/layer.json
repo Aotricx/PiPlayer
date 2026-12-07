@@ -1,0 +1,11 @@
+{
+  "id": "stained-glass-wall",
+  "kind": "background",
+  "name": "Stained Glass Wall",
+  "category": "faith",
+  "tags": ["christian", "stained glass", "church", "chartres", "colour"],
+  "description": "A wall of leaded glass in Chartres blue, ruby and amber, lit from behind by a drifting sky; the panes brighten with the music's spectrum.",
+  "accent": "#3d6bff",
+  "ui": { "text": "#ffffff", "scrim": 0.55 },
+  "cost": "medium"
+}

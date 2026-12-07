@@ -1,0 +1,9 @@
+{
+  "id": "spring",
+  "name": "Spring",
+  "category": "season",
+  "description": "Cherry blossoms frame a soft dawn while a lotus opens with the music.",
+  "background": "spring-blossoms",
+  "object": "lotus-bloom",
+  "priority": 0
+}

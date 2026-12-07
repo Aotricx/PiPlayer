@@ -1,0 +1,15 @@
+{
+  "id": "fathers-day",
+  "name": "Father's Day",
+  "category": "holiday",
+  "description": "A warm golden star over green summer hills.",
+  "background": "emerald-hills",
+  "object": "freedom-star",
+  "when": [
+    {
+      "from": "nth:3:sun:06",
+      "to": "nth:3:sun:06"
+    }
+  ],
+  "priority": 0
+}

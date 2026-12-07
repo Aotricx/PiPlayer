@@ -1,0 +1,10 @@
+{
+  "id": "paper-lantern",
+  "kind": "object",
+  "name": "Paper Lantern",
+  "category": "holiday",
+  "tags": ["lunar-new-year", "chinese-new-year", "lantern", "red", "gold"],
+  "description": "A glowing red silk lantern with gold caps, a gold medallion and a swaying tassel; its light breathes with the bass and throws sparks on the beat.",
+  "accent": "#ff4630",
+  "cost": "low"
+}

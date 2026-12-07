@@ -1,0 +1,15 @@
+{
+  "id": "labor-day",
+  "name": "Labor Day",
+  "category": "holiday",
+  "description": "A golden torch over late-summer fields of wheat.",
+  "background": "harvest-field",
+  "object": "liberty-torch",
+  "when": [
+    {
+      "from": "nth:1:mon:09",
+      "to": "nth:1:mon:09"
+    }
+  ],
+  "priority": 0
+}

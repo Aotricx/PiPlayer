@@ -1,0 +1,11 @@
+{
+  "id": "heavens-declare",
+  "kind": "background",
+  "name": "The Heavens Declare",
+  "category": "faith",
+  "tags": ["christian", "psalm 19", "milky way", "stars", "night", "chapel"],
+  "description": "Psalm 19: the Milky Way arcs over quiet twilight hills and a small lit chapel; the stars twinkle with the music.",
+  "accent": "#9fb4ff",
+  "ui": { "text": "#ffffff", "scrim": 0.40 },
+  "cost": "medium"
+}

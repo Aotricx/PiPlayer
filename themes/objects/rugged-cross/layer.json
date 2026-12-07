@@ -1,0 +1,10 @@
+{
+  "id": "rugged-cross",
+  "kind": "object",
+  "name": "Old Rugged Cross",
+  "category": "faith",
+  "tags": ["christian", "cross", "good friday", "lent", "solemn"],
+  "description": "The old rugged cross: weathered, hand-hewn timber with iron nails, backlit by a cold rim of light that swells gently with the music.",
+  "accent": "#c9b79c",
+  "cost": "medium"
+}

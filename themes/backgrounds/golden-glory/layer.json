@@ -1,0 +1,11 @@
+{
+  "id": "golden-glory",
+  "kind": "background",
+  "name": "Golden Glory",
+  "category": "faith",
+  "tags": ["christian", "glory", "heaven", "clouds", "light", "rays"],
+  "description": "Golden clouds part beneath a radiant light from above, rays of glory fanning down through the gaps and swelling with the music.",
+  "accent": "#ffbe4d",
+  "ui": { "text": "#ffffff", "scrim": 0.55 },
+  "cost": "high"
+}

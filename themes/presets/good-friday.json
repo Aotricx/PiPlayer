@@ -1,0 +1,10 @@
+{
+  "id": "good-friday",
+  "name": "Good Friday",
+  "category": "faith-holiday",
+  "description": "The old rugged cross against an eclipsed sun as darkness covers the land.",
+  "background": "darkened-sky",
+  "object": "rugged-cross",
+  "when": [ { "from": "easter-2", "to": "easter-2" } ],
+  "priority": 0
+}

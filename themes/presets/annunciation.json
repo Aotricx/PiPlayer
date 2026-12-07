@@ -1,0 +1,15 @@
+{
+  "id": "annunciation",
+  "name": "The Annunciation",
+  "category": "faith-holiday",
+  "description": "Hail, full of grace: a white lily in a shaft of golden light, beneath cathedral windows.",
+  "background": "cathedral-light",
+  "object": "annunciation-lily",
+  "when": [
+    {
+      "from": "03-25",
+      "to": "03-25"
+    }
+  ],
+  "priority": 0
+}

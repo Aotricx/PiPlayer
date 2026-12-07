@@ -1,0 +1,11 @@
+{
+  "id": "ascension-clouds",
+  "kind": "background",
+  "name": "Ascension Clouds",
+  "category": "faith",
+  "tags": ["christian", "ascension", "heaven", "clouds", "light", "trinity"],
+  "description": "A cloud took him out of their sight: billowing clouds part around a radiant opening of heaven above the Mount of Olives, rays and light rising with the music.",
+  "accent": "#cfe3ff",
+  "ui": { "text": "#ffffff", "scrim": 0.5 },
+  "cost": "medium"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "spectrum-ring",
+  "kind": "object",
+  "name": "Spectrum Ring",
+  "category": "abstract",
+  "tags": ["spectrum", "analyser", "ring", "bars", "neon"],
+  "description": "A circular spectrum analyser: mirrored neon bars around a glass disc, with falling peak-hold dots.",
+  "accent": "#b06bff",
+  "cost": "low"
+}

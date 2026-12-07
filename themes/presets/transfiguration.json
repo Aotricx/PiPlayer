@@ -1,0 +1,15 @@
+{
+  "id": "transfiguration",
+  "name": "The Transfiguration",
+  "category": "faith-holiday",
+  "description": "His face shone like the sun: the monogram of Christ in radiant light upon the holy mountain.",
+  "background": "mountain-light",
+  "object": "chi-rho",
+  "when": [
+    {
+      "from": "08-06",
+      "to": "08-06"
+    }
+  ],
+  "priority": 0
+}

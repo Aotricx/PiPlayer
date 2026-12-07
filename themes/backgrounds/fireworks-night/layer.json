@@ -1,0 +1,11 @@
+{
+  "id": "fireworks-night",
+  "kind": "background",
+  "name": "Fireworks Night",
+  "category": "holiday",
+  "tags": ["fireworks", "night", "celebration", "new-year", "independence-day"],
+  "description": "Firework shells bloom over a quiet harbour skyline, landing on the beat; gold and silver at New Year, red, white and blue in summer.",
+  "accent": "#ffcf7a",
+  "ui": { "text": "#ffffff", "scrim": 0.5 },
+  "cost": "medium"
+}

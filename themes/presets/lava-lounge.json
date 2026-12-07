@@ -1,0 +1,9 @@
+{
+  "id": "lava-lounge",
+  "name": "Lava Lounge",
+  "category": "mood",
+  "description": "A chrome droplet floating among glossy lava-lamp wax.",
+  "background": "lava-lamp",
+  "object": "liquid-metal",
+  "priority": 0
+}

@@ -1,0 +1,10 @@
+{
+  "id": "equalizer-tower",
+  "kind": "object",
+  "name": "Equalizer Tower",
+  "category": "abstract",
+  "tags": ["equalizer", "spectrum", "bars", "led", "mirrored"],
+  "description": "A mirrored LED equalizer: bass in the middle, highs at the sides, with peak caps and a glossy floor reflection.",
+  "accent": "#38e1ff",
+  "cost": "low"
+}

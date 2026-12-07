@@ -1,0 +1,10 @@
+{
+  "id": "chalice",
+  "kind": "object",
+  "name": "Chalice and Bread",
+  "category": "faith",
+  "tags": ["christian", "holy thursday", "last supper", "communion", "chalice", "bread", "candles"],
+  "description": "Do this in remembrance of me: a golden chalice of wine and a broken loaf between two candles whose flames dance with the music.",
+  "accent": "#e8b04a",
+  "cost": "medium"
+}

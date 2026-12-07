@@ -26,7 +26,7 @@ fi
 docker build -q -t piplayer-orb-media - >/dev/null <<'DOCKERFILE'
 FROM debian:trixie
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-    build-essential pkg-config libsdl2-dev libsdl2-ttf-dev libsdl2-image-dev libgles-dev libegl-dev \
+    build-essential pkg-config libsdl2-dev libsdl2-ttf-dev libsdl2-image-dev libjson-c-dev libgles-dev libegl-dev \
     libgl1-mesa-dri libegl1 libgles2 libgbm1 fonts-inter fonts-dejavu-core fonts-droid-fallback \
     imagemagick python3 iproute2 && rm -rf /var/lib/apt/lists/*
 DOCKERFILE
@@ -39,8 +39,8 @@ docker run --rm -i --hostname piplayer --network none --cap-add NET_ADMIN -e WHA
 set -euo pipefail
 cd /tmp || exit 1
 read -rd "" -a SDL <<<"$(sdl2-config --cflags --libs)" || true
-gcc -O2 -Wall -Wextra -Werror -o orb /src/orb/orb.c "${SDL[@]}" \
-    -lSDL2_ttf -lSDL2_image -lGLESv2 -lm
+gcc -O2 -Wall -Wextra -Werror -o orb /src/orb/orb.c /src/orb/themes.c /src/orb/holidays.c "${SDL[@]}" \
+    -lSDL2_ttf -lSDL2_image -lGLESv2 -lEGL -ljson-c -lm
 M=/src/docs/media
 mkdir -p /out/raw /tmp/empty
 

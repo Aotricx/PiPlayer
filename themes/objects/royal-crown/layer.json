@@ -1,0 +1,10 @@
+{
+  "id": "royal-crown",
+  "kind": "object",
+  "name": "Royal Crown",
+  "category": "faith",
+  "tags": ["christian", "christ-the-king", "crown", "gold", "jewels"],
+  "description": "Christ the King: a bevelled gold crown with crimson velvet, pearl-lined arches, jewelled band, orb and cross in a soft glory; jewels sparkle with the highs.",
+  "accent": "#e8b84a",
+  "cost": "medium"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "rainy-day",
+  "name": "Rainy Day",
+  "category": "mood",
+  "description": "Rain on the window, city lights blurred behind, and a spectrum ring glowing softly.",
+  "background": "rain-window",
+  "object": "spectrum-ring",
+  "priority": 0
+}

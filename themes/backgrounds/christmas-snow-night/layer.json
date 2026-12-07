@@ -1,0 +1,11 @@
+{
+  "id": "christmas-snow-night",
+  "kind": "background",
+  "name": "Christmas Snow Night",
+  "category": "holiday",
+  "tags": ["christmas", "snow", "winter", "night", "chapel"],
+  "description": "A moonlit winter night: snowy hills, a little chapel and cottages with warm windows, snow-laden pines and soft snow that swirls with the beat.",
+  "accent": "#a8c4ff",
+  "ui": { "text": "#ffffff", "scrim": 0.45 },
+  "cost": "medium"
+}

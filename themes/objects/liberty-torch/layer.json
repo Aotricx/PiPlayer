@@ -1,0 +1,10 @@
+{
+  "id": "liberty-torch",
+  "kind": "object",
+  "name": "Liberty Torch",
+  "category": "holiday",
+  "tags": ["usa", "liberty", "torch", "flame", "patriotic", "independence"],
+  "description": "A gilded torch of liberty held aloft, its living flame leaping with the bass and shedding embers on the beat.",
+  "accent": "#f0b04a",
+  "cost": "medium"
+}

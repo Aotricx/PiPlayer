@@ -1,0 +1,11 @@
+{
+  "id": "ocean-depths",
+  "kind": "background",
+  "name": "Ocean Depths",
+  "category": "nature",
+  "tags": ["ocean", "underwater", "deep sea", "light rays", "bioluminescence"],
+  "description": "Sunbeams fall into the deep blue; marine snow drifts and bioluminescent sparks pulse with the music.",
+  "accent": "#3fc8ff",
+  "ui": { "text": "#ffffff", "scrim": 0.4 },
+  "cost": "medium"
+}

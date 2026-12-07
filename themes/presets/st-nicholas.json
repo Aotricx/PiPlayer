@@ -1,0 +1,15 @@
+{
+  "id": "st-nicholas",
+  "name": "St Nicholas Day",
+  "category": "faith-holiday",
+  "description": "December 6: the Advent wreath glowing on a snowy night, for the generous bishop of Myra.",
+  "background": "christmas-snow-night",
+  "object": "advent-wreath",
+  "when": [
+    {
+      "from": "12-06",
+      "to": "12-06"
+    }
+  ],
+  "priority": 0
+}

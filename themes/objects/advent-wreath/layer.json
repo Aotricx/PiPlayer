@@ -1,0 +1,10 @@
+{
+  "id": "advent-wreath",
+  "kind": "object",
+  "name": "Advent Wreath",
+  "category": "faith",
+  "tags": ["christian", "advent", "candles", "wreath", "christmas"],
+  "description": "An evergreen wreath with three purple candles, one rose and the white Christ candle; one more burns each week of Advent and the flames dance with the music.",
+  "accent": "#9a5cd6",
+  "cost": "medium"
+}

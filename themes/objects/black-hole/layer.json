@@ -1,0 +1,10 @@
+{
+  "id": "black-hole",
+  "kind": "object",
+  "name": "Black Hole",
+  "category": "space",
+  "tags": ["black hole", "accretion disk", "space", "gravity", "interstellar"],
+  "description": "A black hole with a swirling, Doppler-bright accretion disk and a lensed photon ring that flares with the beat.",
+  "accent": "#ff9a3c",
+  "cost": "medium"
+}

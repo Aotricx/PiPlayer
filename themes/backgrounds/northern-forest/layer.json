@@ -1,0 +1,11 @@
+{
+  "id": "northern-forest",
+  "kind": "background",
+  "name": "Northern Forest",
+  "category": "nature",
+  "tags": ["forest", "boreal", "pines", "mist", "aurora", "night"],
+  "description": "Layered spruce ridges fade into drifting mist under a starry sky, with a faint aurora that sways to the mids.",
+  "accent": "#5fe3a8",
+  "ui": { "text": "#ffffff", "scrim": 0.45 },
+  "cost": "medium"
+}

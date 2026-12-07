@@ -1,0 +1,9 @@
+{
+  "id": "first-light",
+  "name": "First Light",
+  "category": "space",
+  "description": "Sunrise over a world seen from orbit, the light swelling with the music.",
+  "background": "cosmic-dawn",
+  "object": "none",
+  "priority": 0
+}

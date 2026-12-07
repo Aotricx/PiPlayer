@@ -1,0 +1,15 @@
+{
+  "id": "christmas",
+  "name": "Christmas",
+  "category": "faith-holiday",
+  "description": "Unto us a Child is born: the manger in the stable under starlight, snow falling softly.",
+  "background": "christmas-snow-night",
+  "object": "nativity",
+  "when": [
+    {
+      "from": "12-25",
+      "to": "12-26"
+    }
+  ],
+  "priority": 0
+}

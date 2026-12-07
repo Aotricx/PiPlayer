@@ -1,0 +1,10 @@
+{
+  "id": "clock-countdown",
+  "kind": "object",
+  "name": "Midnight Countdown",
+  "category": "holiday",
+  "tags": ["new-year", "clock", "midnight", "countdown", "gold"],
+  "description": "A gold and midnight-blue clock sweeping toward twelve; its hour marks chime with light on the beat and it blooms gold at midnight.",
+  "accent": "#f2c46d",
+  "cost": "medium"
+}

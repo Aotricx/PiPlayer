@@ -1,0 +1,10 @@
+{
+  "id": "ascension",
+  "name": "Ascension",
+  "category": "faith-holiday",
+  "description": "A cloud took him out of their sight: a cross of living light rises from the Mount of Olives into the opening heavens.",
+  "background": "ascension-clouds",
+  "object": "cosmic-cross",
+  "when": [ { "from": "easter+39", "to": "easter+39" } ],
+  "priority": 0
+}

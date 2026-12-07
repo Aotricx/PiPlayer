@@ -1,0 +1,10 @@
+{
+  "id": "luther-rose",
+  "kind": "object",
+  "name": "Luther Rose",
+  "category": "faith",
+  "tags": ["christian", "reformation", "luther", "rose", "cross", "heart"],
+  "description": "Luther's seal as an embossed medallion: a black cross in a red heart, a white rose on a sky-blue field and a gold ring that glints with the beat.",
+  "accent": "#4a90e2",
+  "cost": "medium"
+}

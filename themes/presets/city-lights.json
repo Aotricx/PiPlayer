@@ -1,0 +1,9 @@
+{
+  "id": "city-lights",
+  "name": "City Lights",
+  "category": "mood",
+  "description": "A mirrored LED equalizer standing over a glittering night skyline.",
+  "background": "city-night",
+  "object": "equalizer-tower",
+  "priority": 0
+}

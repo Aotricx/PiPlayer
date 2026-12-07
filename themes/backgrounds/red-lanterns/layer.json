@@ -1,0 +1,11 @@
+{
+  "id": "red-lanterns",
+  "kind": "background",
+  "name": "Red Lanterns",
+  "category": "holiday",
+  "tags": ["lunar-new-year", "chinese-new-year", "lanterns", "red", "gold"],
+  "description": "Strings of glowing red paper lanterns with gold tassels swaying in a warm New Year night, faint gold cloud scrolls and drifting sparks.",
+  "accent": "#ff3a2a",
+  "ui": { "text": "#fff4e0", "scrim": 0.5 },
+  "cost": "medium"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "lent",
+  "name": "Lent",
+  "category": "faith-holiday",
+  "description": "Forty days in the wilderness: the crown of thorns beneath a violet dusk.",
+  "background": "desert-wilderness",
+  "object": "crown-of-thorns",
+  "when": [ { "from": "easter-45", "to": "easter-8" } ],
+  "priority": 0
+}

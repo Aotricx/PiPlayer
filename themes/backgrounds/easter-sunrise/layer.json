@@ -1,0 +1,11 @@
+{
+  "id": "easter-sunrise",
+  "kind": "background",
+  "name": "Easter Sunrise",
+  "category": "faith",
+  "tags": ["christian", "easter", "resurrection", "sunrise", "tomb", "garden"],
+  "description": "He is risen: a glorious sunrise over the garden, the tomb open and empty, the stone rolled away.",
+  "accent": "#ffc35a",
+  "ui": { "text": "#fff6e8", "scrim": 0.5 },
+  "cost": "medium"
+}

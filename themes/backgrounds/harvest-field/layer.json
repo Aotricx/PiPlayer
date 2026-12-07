@@ -1,0 +1,11 @@
+{
+  "id": "harvest-field",
+  "kind": "background",
+  "name": "Harvest Field",
+  "category": "holiday",
+  "tags": ["thanksgiving", "labor-day", "autumn", "late-summer", "wheat", "sunset"],
+  "description": "Golden-hour wheat fields under a low sun, round hay bales and drifting pollen, with wind rippling through the grain to the music.",
+  "accent": "#f0a040",
+  "ui": { "text": "#fff3e0", "scrim": 0.5 },
+  "cost": "medium"
+}

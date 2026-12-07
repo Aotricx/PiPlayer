@@ -1,0 +1,11 @@
+{
+  "id": "bethlehem-night",
+  "kind": "background",
+  "name": "Bethlehem Night",
+  "category": "faith",
+  "tags": ["christian", "christmas", "bethlehem", "night", "stars", "shepherds"],
+  "description": "O little town of Bethlehem: a deep starry sky over the hills of Judea, the sleeping town with a few warm windows, and shepherds keeping watch by a small fire.",
+  "accent": "#f2c46d",
+  "ui": { "text": "#ffffff", "scrim": 0.45 },
+  "cost": "medium"
+}

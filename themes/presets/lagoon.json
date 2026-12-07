@@ -1,0 +1,9 @@
+{
+  "id": "lagoon",
+  "name": "Lagoon",
+  "category": "mood",
+  "description": "A lotus floating on a sunlit turquoise lagoon with dancing caustics.",
+  "background": "underwater-caustics",
+  "object": "lotus-bloom",
+  "priority": 0
+}

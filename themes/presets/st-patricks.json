@@ -1,0 +1,15 @@
+{
+  "id": "st-patricks",
+  "name": "St. Patrick's Day",
+  "category": "holiday",
+  "description": "A lush shamrock glowing over rolling emerald hills.",
+  "background": "emerald-hills",
+  "object": "shamrock",
+  "when": [
+    {
+      "from": "03-17",
+      "to": "03-17"
+    }
+  ],
+  "priority": 0
+}

@@ -1,0 +1,10 @@
+{
+  "id": "easter",
+  "name": "Easter",
+  "category": "faith-holiday",
+  "description": "He is risen: Easter lilies before a glorious sunrise over the empty garden tomb.",
+  "background": "easter-sunrise",
+  "object": "easter-lilies",
+  "when": [ { "from": "easter", "to": "easter+6" } ],
+  "priority": 0
+}

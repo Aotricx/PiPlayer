@@ -1,0 +1,11 @@
+{
+  "id": "jerusalem-gate",
+  "kind": "background",
+  "name": "Jerusalem Gate",
+  "category": "faith",
+  "tags": ["christian", "palm sunday", "jerusalem", "gate", "palms", "golden hour"],
+  "description": "The gate of Jerusalem in golden afternoon light, palms beside the walls and branches strewn on the road; warm light pours through the arch with the music.",
+  "accent": "#e8b45c",
+  "ui": { "text": "#fff7ea", "scrim": 0.5 },
+  "cost": "medium"
+}

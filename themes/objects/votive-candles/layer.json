@@ -1,0 +1,10 @@
+{
+  "id": "votive-candles",
+  "kind": "object",
+  "name": "Votive Candles",
+  "category": "faith",
+  "tags": ["christian", "candles", "prayer", "candlelight", "church"],
+  "description": "A cluster of ivory pillar candles and ruby glass votives whose flames sway and rise with the music.",
+  "accent": "#ffb347",
+  "cost": "medium"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "ash-wednesday",
+  "name": "Ash Wednesday",
+  "category": "faith-holiday",
+  "description": "Remember that you are dust: a smouldering cross of ash in the wilderness at dusk.",
+  "background": "desert-wilderness",
+  "object": "ash-cross",
+  "when": [ { "from": "easter-46", "to": "easter-46" } ],
+  "priority": 0
+}

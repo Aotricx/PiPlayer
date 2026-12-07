@@ -1,0 +1,15 @@
+{
+  "id": "reformation-day",
+  "name": "Reformation Day",
+  "category": "faith-holiday",
+  "description": "Grace alone, faith alone: Luther's rose before glowing stained glass.",
+  "background": "stained-glass-wall",
+  "object": "luther-rose",
+  "when": [
+    {
+      "from": "10-31",
+      "to": "10-31"
+    }
+  ],
+  "priority": -1
+}

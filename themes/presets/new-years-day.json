@@ -1,0 +1,15 @@
+{
+  "id": "new-years-day",
+  "name": "New Year's Day",
+  "category": "holiday",
+  "description": "Golden confetti falls around a bright celebratory firework.",
+  "background": "golden-confetti",
+  "object": "firework-burst",
+  "when": [
+    {
+      "from": "01-01",
+      "to": "01-01"
+    }
+  ],
+  "priority": 0
+}

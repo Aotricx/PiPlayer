@@ -1,0 +1,11 @@
+{
+  "id": "fireplace-glow",
+  "kind": "background",
+  "name": "Fireplace Glow",
+  "category": "mood",
+  "tags": ["fire", "cozy", "warm", "embers", "hearth"],
+  "description": "A cozy hearth: soft out-of-focus flames lick upward, the brick wall flickers warm and embers rise with the beat.",
+  "accent": "#ff7a2a",
+  "ui": { "text": "#fff4e8", "scrim": 0.5 },
+  "cost": "medium"
+}

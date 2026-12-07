@@ -1,0 +1,11 @@
+{
+  "id": "mountain-light",
+  "kind": "background",
+  "name": "Mountain Light",
+  "category": "faith",
+  "tags": ["christian", "transfiguration", "mountain", "light", "glory", "cloud"],
+  "description": "The Transfiguration: radiant light pours from the summit of the holy mountain in slow-turning rays, a bright cloud glows around it and ridges fall away into blue shadow.",
+  "accent": "#ffe2a0",
+  "ui": { "text": "#ffffff", "scrim": 0.5 },
+  "cost": "medium"
+}

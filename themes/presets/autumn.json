@@ -1,0 +1,9 @@
+{
+  "id": "autumn",
+  "name": "Autumn",
+  "category": "season",
+  "description": "A spinning record in a golden-hour forest of falling maple leaves.",
+  "background": "autumn-leaves",
+  "object": "vinyl-record",
+  "priority": 0
+}

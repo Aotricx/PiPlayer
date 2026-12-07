@@ -1,0 +1,9 @@
+{
+  "id": "winter",
+  "name": "Winter",
+  "category": "season",
+  "description": "Snow drifting over moonlit pines while a crystal prism scatters rainbow light.",
+  "background": "winter-snow",
+  "object": "crystal-prism",
+  "priority": 0
+}

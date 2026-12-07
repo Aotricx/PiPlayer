@@ -1,0 +1,10 @@
+{
+  "id": "crown-of-thorns",
+  "kind": "object",
+  "name": "Crown of Thorns",
+  "category": "faith",
+  "tags": ["christian", "crown", "thorns", "passion", "lent", "good-friday", "easter"],
+  "description": "A slowly turning crown of braided thorn vines, rim-lit by a warm glory behind it that swells with the music.",
+  "accent": "#e0a84f",
+  "cost": "high"
+}

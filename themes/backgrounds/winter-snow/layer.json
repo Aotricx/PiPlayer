@@ -1,0 +1,11 @@
+{
+  "id": "winter-snow",
+  "kind": "background",
+  "name": "Winter Snow",
+  "category": "season",
+  "tags": ["winter", "snow", "night", "pines", "moon"],
+  "description": "Snow drifting over moonlit hills and pines at blue hour; flakes glitter with the highs.",
+  "accent": "#a9c8ff",
+  "ui": { "text": "#ffffff", "scrim": 0.45 },
+  "cost": "medium"
+}

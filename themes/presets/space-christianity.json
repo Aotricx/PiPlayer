@@ -1,0 +1,9 @@
+{
+  "id": "space-christianity",
+  "name": "Space Christianity",
+  "category": "space",
+  "description": "A cross of starlight with orbiting light, in front of rich nebula clouds and drifting stars.",
+  "background": "deep-space",
+  "object": "cosmic-cross",
+  "priority": 0
+}

@@ -1,0 +1,11 @@
+{
+  "id": "stars-and-stripes",
+  "kind": "background",
+  "name": "Stars and Stripes",
+  "category": "holiday",
+  "tags": ["usa", "flag", "patriotic", "independence", "presidents", "veterans"],
+  "description": "A great silk flag rippling in a slow wind, lit low and warm; the cloth swells with the music.",
+  "accent": "#c8a45a",
+  "ui": { "text": "#f4ecdc", "scrim": 0.55 },
+  "cost": "low"
+}

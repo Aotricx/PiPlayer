@@ -1,0 +1,15 @@
+{
+  "id": "christ-the-king",
+  "name": "Christ the King",
+  "category": "faith-holiday",
+  "description": "The King of kings: a golden crown in glory, the last Sunday before Advent.",
+  "background": "golden-glory",
+  "object": "royal-crown",
+  "when": [
+    {
+      "from": "advent1-7",
+      "to": "advent1-7"
+    }
+  ],
+  "priority": 0
+}

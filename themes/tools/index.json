@@ -1,0 +1,2549 @@
+{
+  "backgrounds": {
+    "ascension-clouds": {
+      "id": "ascension-clouds",
+      "kind": "background",
+      "name": "Ascension Clouds",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "ascension",
+        "heaven",
+        "clouds",
+        "light",
+        "trinity"
+      ],
+      "description": "A cloud took him out of their sight: billowing clouds part around a radiant opening of heaven above the Mount of Olives, rays and light rising with the music.",
+      "accent": "#cfe3ff",
+      "ui": {
+        "text": "#ffffff",
+        "scrim": 0.5
+      },
+      "cost": "medium"
+    },
+    "aurora-night": {
+      "id": "aurora-night",
+      "kind": "background",
+      "name": "Aurora Night",
+      "category": "nature",
+      "tags": [
+        "aurora",
+        "northern lights",
+        "night",
+        "stars",
+        "lake",
+        "pines",
+        "celtic"
+      ],
+      "description": "Green and violet curtains of the northern lights ripple over a starry sky, pine-fringed hills and a still mirroring lake.",
+      "accent": "#3dffa0",
+      "ui": {
+        "text": "#ffffff",
+        "scrim": 0.45
+      },
+      "cost": "medium"
+    },
+    "autumn-leaves": {
+      "id": "autumn-leaves",
+      "kind": "background",
+      "name": "Autumn Leaves",
+      "category": "season",
+      "tags": [
+        "autumn",
+        "fall",
+        "leaves",
+        "maple",
+        "golden hour"
+      ],
+      "description": "Maple leaves tumble through a golden-hour forest of soft bokeh light; gusts follow the bass.",
+      "accent": "#ff8c2a",
+      "ui": {
+        "text": "#ffffff",
+        "scrim": 0.5
+      },
+      "cost": "medium"
+    },
+    "bethlehem-night": {
+      "id": "bethlehem-night",
+      "kind": "background",
+      "name": "Bethlehem Night",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "christmas",
+        "bethlehem",
+        "night",
+        "stars",
+        "shepherds"
+      ],
+      "description": "O little town of Bethlehem: a deep starry sky over the hills of Judea, the sleeping town with a few warm windows, and shepherds keeping watch by a small fire.",
+      "accent": "#f2c46d",
+      "ui": {
+        "text": "#ffffff",
+        "scrim": 0.45
+      },
+      "cost": "medium"
+    },
+    "calvary-dusk": {
+      "id": "calvary-dusk",
+      "kind": "background",
+      "name": "Calvary at Dusk",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "calvary",
+        "golgotha",
+        "three crosses",
+        "sunset",
+        "dusk"
+      ],
+      "description": "Three small crosses on a hill against a crimson dusk, rays fanning up through streaked cloud; the afterglow swells with the music.",
+      "accent": "#ff6a3d",
+      "ui": {
+        "text": "#ffffff",
+        "scrim": 0.45
+      },
+      "cost": "medium"
+    },
+    "candlelit-church": {
+      "id": "candlelit-church",
+      "kind": "background",
+      "name": "Candlelit Church",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "church",
+        "candles",
+        "advent",
+        "night"
+      ],
+      "description": "A quiet nave at night: a golden apse, moonlit stained glass, banks of votive candles blooming into bokeh and a moonbeam full of drifting dust.",
+      "accent": "#e0a050",
+      "ui": {
+        "text": "#fff4e0",
+        "scrim": 0.5
+      },
+      "cost": "medium"
+    },
+    "cathedral-light": {
+      "id": "cathedral-light",
+      "kind": "background",
+      "name": "Cathedral Light",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "cathedral",
+        "church",
+        "god rays",
+        "gothic",
+        "light"
+      ],
+      "description": "Golden shafts of light pour through tall gothic windows into a quiet stone nave; dust motes catch the light on every beat.",
+      "accent": "#ffc874",
+      "ui": {
+        "text": "#fff6e8",
+        "scrim": 0.45
+      },
+      "cost": "medium"
+    },
+    "christmas-snow-night": {
+      "id": "christmas-snow-night",
+      "kind": "background",
+      "name": "Christmas Snow Night",
+      "category": "holiday",
+      "tags": [
+        "christmas",
+        "snow",
+        "winter",
+        "night",
+        "chapel"
+      ],
+      "description": "A moonlit winter night: snowy hills, a little chapel and cottages with warm windows, snow-laden pines and soft snow that swirls with the beat.",
+      "accent": "#a8c4ff",
+      "ui": {
+        "text": "#ffffff",
+        "scrim": 0.45
+      },
+      "cost": "medium"
+    },
+    "city-night": {
+      "id": "city-night",
+      "kind": "background",
+      "name": "City Night",
+      "category": "mood",
+      "tags": [
+        "city",
+        "skyline",
+        "night",
+        "urban",
+        "lights"
+      ],
+      "description": "A skyline at blue hour: windows glow on and off, rooftop beacons blink and crown lights pulse with the spectrum.",
+      "accent": "#ffc35a",
+      "ui": {
+        "text": "#ffffff",
+        "scrim": 0.45
+      },
+      "cost": "medium"
+    },
+    "cosmic-dawn": {
+      "id": "cosmic-dawn",
+      "kind": "background",
+      "name": "Cosmic Dawn",
+      "category": "space",
+      "tags": [
+        "space",
+        "sunrise",
+        "planet",
+        "orbit",
+        "dawn",
+        "light",
+        "christian"
+      ],
+      "description": "Sunrise from orbit: a star breaks over a dark world's limb and ignites its thin atmosphere, beneath a faint nebula; the light swells with the music.",
+      "accent": "#ffb45c",
+      "ui": {
+        "text": "#ffffff",
+        "scrim": 0.45
+      },
+      "cost": "medium"
+    },
+    "creation": {
+      "id": "creation",
+      "kind": "background",
+      "name": "Creation",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "genesis",
+        "creation",
+        "light",
+        "sea",
+        "storm"
+      ],
+      "description": "Genesis 1:3: dark storm clouds tear open and light breaks over the deep; the path of light glitters on the waves with the music.",
+      "accent": "#ffd98a",
+      "ui": {
+        "text": "#ffffff",
+        "scrim": 0.45
+      },
+      "cost": "high"
+    },
+    "darkened-sky": {
+      "id": "darkened-sky",
+      "kind": "background",
+      "name": "Darkened Sky",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "good friday",
+        "storm",
+        "eclipse",
+        "solemn",
+        "lent"
+      ],
+      "description": "Darkness over all the land: a slow storm churns around an eclipsed sun, distant lightning answering the beat.",
+      "accent": "#9aa7c7",
+      "ui": {
+        "text": "#e6e9f2",
+        "scrim": 0.5
+      },
+      "cost": "medium"
+    },
+    "deep-space": {
+      "id": "deep-space",
+      "kind": "background",
+      "name": "Deep Space",
+      "category": "space",
+      "tags": [
+        "space",
+        "nebula",
+        "stars",
+        "christian",
+        "heavens"
+      ],
+      "description": "Rich magenta and teal nebula clouds, drifting parallax stars and a soft light behind the centre; the gas breathes with the music.",
+      "accent": "#c06cff",
+      "ui": {
+        "text": "#ffffff",
+        "scrim": 0.45
+      },
+      "cost": "high"
+    },
+    "desert-wilderness": {
+      "id": "desert-wilderness",
+      "kind": "background",
+      "name": "Desert Wilderness",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "lent",
+        "wilderness",
+        "desert",
+        "dusk",
+        "solemn"
+      ],
+      "description": "Forty days in the wilderness: barren violet ridges at dusk, a pale sinking sun, drifting dust and the first stars.",
+      "accent": "#a48bb8",
+      "ui": {
+        "text": "#efe8f4",
+        "scrim": 0.5
+      },
+      "cost": "medium"
+    },
+    "earth-orbit": {
+      "id": "earth-orbit",
+      "kind": "background",
+      "name": "Earth Orbit",
+      "category": "holiday",
+      "tags": [
+        "earth-day",
+        "space",
+        "moon",
+        "earthrise",
+        "stars"
+      ],
+      "description": "Earthrise from lunar orbit: a cratered lunar horizon under the Milky Way, the sun cresting the limb, stars that twinkle with the music.",
+      "accent": "#6fb6ff",
+      "ui": {
+        "text": "#ffffff",
+        "scrim": 0.5
+      },
+      "cost": "medium"
+    },
+    "easter-sunrise": {
+      "id": "easter-sunrise",
+      "kind": "background",
+      "name": "Easter Sunrise",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "easter",
+        "resurrection",
+        "sunrise",
+        "tomb",
+        "garden"
+      ],
+      "description": "He is risen: a glorious sunrise over the garden, the tomb open and empty, the stone rolled away.",
+      "accent": "#ffc35a",
+      "ui": {
+        "text": "#fff6e8",
+        "scrim": 0.5
+      },
+      "cost": "medium"
+    },
+    "emerald-hills": {
+      "id": "emerald-hills",
+      "kind": "background",
+      "name": "Emerald Hills",
+      "category": "holiday",
+      "tags": [
+        "st-patricks",
+        "irish",
+        "hills",
+        "green",
+        "summer",
+        "landscape"
+      ],
+      "description": "Rolling patchwork hills at golden hour with mist in the valleys and grass that shimmers to the music (a rainbow appears in March).",
+      "accent": "#3fcf6e",
+      "ui": {
+        "text": "#ffffff",
+        "scrim": 0.5
+      },
+      "cost": "medium"
+    },
+    "fireplace-glow": {
+      "id": "fireplace-glow",
+      "kind": "background",
+      "name": "Fireplace Glow",
+      "category": "mood",
+      "tags": [
+        "fire",
+        "cozy",
+        "warm",
+        "embers",
+        "hearth"
+      ],
+      "description": "A cozy hearth: soft out-of-focus flames lick upward, the brick wall flickers warm and embers rise with the beat.",
+      "accent": "#ff7a2a",
+      "ui": {
+        "text": "#fff4e8",
+        "scrim": 0.5
+      },
+      "cost": "medium"
+    },
+    "fireworks-night": {
+      "id": "fireworks-night",
+      "kind": "background",
+      "name": "Fireworks Night",
+      "category": "holiday",
+      "tags": [
+        "fireworks",
+        "night",
+        "celebration",
+        "new-year",
+        "independence-day"
+      ],
+      "description": "Firework shells bloom over a quiet harbour skyline, landing on the beat; gold and silver at New Year, red, white and blue in summer.",
+      "accent": "#ffcf7a",
+      "ui": {
+        "text": "#ffffff",
+        "scrim": 0.5
+      },
+      "cost": "medium"
+    },
+    "flower-meadow": {
+      "id": "flower-meadow",
+      "kind": "background",
+      "name": "Flower Meadow",
+      "category": "holiday",
+      "tags": [
+        "mothers-day",
+        "spring",
+        "flowers",
+        "meadow",
+        "butterflies"
+      ],
+      "description": "A spring meadow in soft morning light: hazy hills, poppies, daisies and cosmos swaying in a breeze that follows the music, with drifting pollen and butterflies.",
+      "accent": "#f08aa8",
+      "ui": {
+        "text": "#ffffff",
+        "scrim": 0.5
+      },
+      "cost": "medium"
+    },
+    "galaxy-spiral": {
+      "id": "galaxy-spiral",
+      "kind": "background",
+      "name": "Spiral Galaxy",
+      "category": "space",
+      "tags": [
+        "space",
+        "galaxy",
+        "spiral",
+        "stars",
+        "cosmos"
+      ],
+      "description": "A grand spiral galaxy turns slowly around the centre: blue arms, pink star-forming nebulae, dark dust lanes and a golden core that pulses with the bass.",
+      "accent": "#8fb0ff",
+      "ui": {
+        "text": "#ffffff",
+        "scrim": 0.45
+      },
+      "cost": "medium"
+    },
+    "golden-confetti": {
+      "id": "golden-confetti",
+      "kind": "background",
+      "name": "Golden Confetti",
+      "category": "holiday",
+      "tags": [
+        "confetti",
+        "gold",
+        "celebration",
+        "new-year",
+        "party",
+        "bokeh"
+      ],
+      "description": "Gold, champagne and silver foil confetti tumbling through warm bokeh light; it flutters faster and glints brighter with the music.",
+      "accent": "#f0c46a",
+      "ui": {
+        "text": "#fff6e6",
+        "scrim": 0.5
+      },
+      "cost": "medium"
+    },
+    "golden-glory": {
+      "id": "golden-glory",
+      "kind": "background",
+      "name": "Golden Glory",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "glory",
+        "heaven",
+        "clouds",
+        "light",
+        "rays"
+      ],
+      "description": "Golden clouds part beneath a radiant light from above, rays of glory fanning down through the gaps and swelling with the music.",
+      "accent": "#ffbe4d",
+      "ui": {
+        "text": "#ffffff",
+        "scrim": 0.55
+      },
+      "cost": "high"
+    },
+    "harvest-field": {
+      "id": "harvest-field",
+      "kind": "background",
+      "name": "Harvest Field",
+      "category": "holiday",
+      "tags": [
+        "thanksgiving",
+        "labor-day",
+        "autumn",
+        "late-summer",
+        "wheat",
+        "sunset"
+      ],
+      "description": "Golden-hour wheat fields under a low sun, round hay bales and drifting pollen, with wind rippling through the grain to the music.",
+      "accent": "#f0a040",
+      "ui": {
+        "text": "#fff3e0",
+        "scrim": 0.5
+      },
+      "cost": "medium"
+    },
+    "haunted-moon": {
+      "id": "haunted-moon",
+      "kind": "background",
+      "name": "Haunted Moon",
+      "category": "holiday",
+      "tags": [
+        "halloween",
+        "moon",
+        "bats",
+        "spooky",
+        "autumn"
+      ],
+      "description": "A huge harvest moon behind drifting clouds, a hilltop haunted house with flickering windows, twisted trees, bats and low violet fog.",
+      "accent": "#ff8a1e",
+      "ui": {
+        "text": "#ffe9d0",
+        "scrim": 0.5
+      },
+      "cost": "medium"
+    },
+    "heavens-declare": {
+      "id": "heavens-declare",
+      "kind": "background",
+      "name": "The Heavens Declare",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "psalm 19",
+        "milky way",
+        "stars",
+        "night",
+        "chapel"
+      ],
+      "description": "Psalm 19: the Milky Way arcs over quiet twilight hills and a small lit chapel; the stars twinkle with the music.",
+      "accent": "#9fb4ff",
+      "ui": {
+        "text": "#ffffff",
+        "scrim": 0.4
+      },
+      "cost": "medium"
+    },
+    "jerusalem-gate": {
+      "id": "jerusalem-gate",
+      "kind": "background",
+      "name": "Jerusalem Gate",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "palm sunday",
+        "jerusalem",
+        "gate",
+        "palms",
+        "golden hour"
+      ],
+      "description": "The gate of Jerusalem in golden afternoon light, palms beside the walls and branches strewn on the road; warm light pours through the arch with the music.",
+      "accent": "#e8b45c",
+      "ui": {
+        "text": "#fff7ea",
+        "scrim": 0.5
+      },
+      "cost": "medium"
+    },
+    "lava-lamp": {
+      "id": "lava-lamp",
+      "kind": "background",
+      "name": "Lava Lamp",
+      "category": "mood",
+      "tags": [
+        "lava lamp",
+        "retro",
+        "blobs",
+        "groovy",
+        "warm"
+      ],
+      "description": "Glossy wax blobs rise, merge and sink through glowing liquid; they swell gently with the bass.",
+      "accent": "#ff5a8a",
+      "ui": {
+        "text": "#ffffff",
+        "scrim": 0.5
+      },
+      "cost": "medium"
+    },
+    "magi-desert": {
+      "id": "magi-desert",
+      "kind": "background",
+      "name": "Magi Desert",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "epiphany",
+        "magi",
+        "desert",
+        "camels",
+        "star"
+      ],
+      "description": "The Wise Men's caravan crossing the dunes at dusk beneath the star, three crowned riders on camels silhouetted against a rose and amber horizon.",
+      "accent": "#f0a868",
+      "ui": {
+        "text": "#fff2e6",
+        "scrim": 0.45
+      },
+      "cost": "medium"
+    },
+    "memorial-dusk": {
+      "id": "memorial-dusk",
+      "kind": "background",
+      "name": "Memorial Dusk",
+      "category": "holiday",
+      "tags": [
+        "memorial",
+        "veterans",
+        "remembrance",
+        "dusk",
+        "solemn"
+      ],
+      "description": "Quiet rows of white headstones catch the last ember light of dusk beneath a flag; the sky breathes gently with the music.",
+      "accent": "#d9a46a",
+      "ui": {
+        "text": "#f2e6da",
+        "scrim": 0.5
+      },
+      "cost": "medium"
+    },
+    "mountain-light": {
+      "id": "mountain-light",
+      "kind": "background",
+      "name": "Mountain Light",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "transfiguration",
+        "mountain",
+        "light",
+        "glory",
+        "cloud"
+      ],
+      "description": "The Transfiguration: radiant light pours from the summit of the holy mountain in slow-turning rays, a bright cloud glows around it and ridges fall away into blue shadow.",
+      "accent": "#ffe2a0",
+      "ui": {
+        "text": "#ffffff",
+        "scrim": 0.5
+      },
+      "cost": "medium"
+    },
+    "new-dawn": {
+      "id": "new-dawn",
+      "kind": "background",
+      "name": "New Dawn",
+      "category": "holiday",
+      "tags": [
+        "dawn",
+        "sunrise",
+        "hope",
+        "mlk",
+        "juneteenth",
+        "light"
+      ],
+      "description": "A hopeful sunrise over layered misty hills; soft rays of light reach upward and shimmer with the music.",
+      "accent": "#ffc46b",
+      "ui": {
+        "text": "#fff4e6",
+        "scrim": 0.5
+      },
+      "cost": "medium"
+    },
+    "northern-forest": {
+      "id": "northern-forest",
+      "kind": "background",
+      "name": "Northern Forest",
+      "category": "nature",
+      "tags": [
+        "forest",
+        "boreal",
+        "pines",
+        "mist",
+        "aurora",
+        "night"
+      ],
+      "description": "Layered spruce ridges fade into drifting mist under a starry sky, with a faint aurora that sways to the mids.",
+      "accent": "#5fe3a8",
+      "ui": {
+        "text": "#ffffff",
+        "scrim": 0.45
+      },
+      "cost": "medium"
+    },
+    "ocean-depths": {
+      "id": "ocean-depths",
+      "kind": "background",
+      "name": "Ocean Depths",
+      "category": "nature",
+      "tags": [
+        "ocean",
+        "underwater",
+        "deep sea",
+        "light rays",
+        "bioluminescence"
+      ],
+      "description": "Sunbeams fall into the deep blue; marine snow drifts and bioluminescent sparks pulse with the music.",
+      "accent": "#3fc8ff",
+      "ui": {
+        "text": "#ffffff",
+        "scrim": 0.4
+      },
+      "cost": "medium"
+    },
+    "rain-window": {
+      "id": "rain-window",
+      "kind": "background",
+      "name": "Rain Window",
+      "category": "mood",
+      "tags": [
+        "rain",
+        "window",
+        "bokeh",
+        "city",
+        "lofi",
+        "night"
+      ],
+      "description": "Raindrops slide down a window over the blurred lights of a city at night; the lights breathe with the music.",
+      "accent": "#ffb36b",
+      "ui": {
+        "text": "#ffffff",
+        "scrim": 0.45
+      },
+      "cost": "medium"
+    },
+    "red-lanterns": {
+      "id": "red-lanterns",
+      "kind": "background",
+      "name": "Red Lanterns",
+      "category": "holiday",
+      "tags": [
+        "lunar-new-year",
+        "chinese-new-year",
+        "lanterns",
+        "red",
+        "gold"
+      ],
+      "description": "Strings of glowing red paper lanterns with gold tassels swaying in a warm New Year night, faint gold cloud scrolls and drifting sparks.",
+      "accent": "#ff3a2a",
+      "ui": {
+        "text": "#fff4e0",
+        "scrim": 0.5
+      },
+      "cost": "medium"
+    },
+    "rose-petals": {
+      "id": "rose-petals",
+      "kind": "background",
+      "name": "Rose Petals",
+      "category": "holiday",
+      "tags": [
+        "valentines",
+        "love",
+        "roses",
+        "romantic"
+      ],
+      "description": "Velvety rose petals tumbling through a candlelit wine-dark haze of soft bokeh hearts.",
+      "accent": "#ff5a7a",
+      "ui": {
+        "text": "#fff1f3",
+        "scrim": 0.5
+      },
+      "cost": "medium"
+    },
+    "rushing-wind": {
+      "id": "rushing-wind",
+      "kind": "background",
+      "name": "Rushing Wind",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "pentecost",
+        "holy spirit",
+        "wind",
+        "fire"
+      ],
+      "description": "A mighty rushing wind from heaven: ribbons of gold and flame-red stream around the centre, carrying embers, gusting with the music.",
+      "accent": "#ff7a2e",
+      "ui": {
+        "text": "#fff1e6",
+        "scrim": 0.5
+      },
+      "cost": "medium"
+    },
+    "sealed-tomb": {
+      "id": "sealed-tomb",
+      "kind": "background",
+      "name": "Sealed Tomb",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "holy saturday",
+        "tomb",
+        "night",
+        "moon",
+        "vigil"
+      ],
+      "description": "Holy Saturday night: the garden tomb sealed with its great stone and a Roman seal, under the Passover moon; a guard's torch flickers in the stillness.",
+      "accent": "#8fa6d6",
+      "ui": {
+        "text": "#e9eef8",
+        "scrim": 0.5
+      },
+      "cost": "medium"
+    },
+    "spring-blossoms": {
+      "id": "spring-blossoms",
+      "kind": "background",
+      "name": "Spring Blossoms",
+      "category": "season",
+      "tags": [
+        "spring",
+        "cherry blossom",
+        "sakura",
+        "petals",
+        "pastel"
+      ],
+      "description": "Cherry-blossom branches frame a soft dawn sky while petals drift and flutter with the music.",
+      "accent": "#ff9cc2",
+      "ui": {
+        "text": "#ffffff",
+        "scrim": 0.5
+      },
+      "cost": "medium"
+    },
+    "stained-glass-wall": {
+      "id": "stained-glass-wall",
+      "kind": "background",
+      "name": "Stained Glass Wall",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "stained glass",
+        "church",
+        "chartres",
+        "colour"
+      ],
+      "description": "A wall of leaded glass in Chartres blue, ruby and amber, lit from behind by a drifting sky; the panes brighten with the music's spectrum.",
+      "accent": "#3d6bff",
+      "ui": {
+        "text": "#ffffff",
+        "scrim": 0.55
+      },
+      "cost": "medium"
+    },
+    "starfield": {
+      "id": "starfield",
+      "kind": "background",
+      "name": "Starfield",
+      "category": "classic",
+      "tags": [
+        "space",
+        "stars"
+      ],
+      "description": "Fine twinkling stars with occasional shooting stars.",
+      "accent": "#91b8ff",
+      "ui": {
+        "text": "#ffffff",
+        "scrim": 0.45
+      },
+      "cost": "low",
+      "builtin": true
+    },
+    "stars-and-stripes": {
+      "id": "stars-and-stripes",
+      "kind": "background",
+      "name": "Stars and Stripes",
+      "category": "holiday",
+      "tags": [
+        "usa",
+        "flag",
+        "patriotic",
+        "independence",
+        "presidents",
+        "veterans"
+      ],
+      "description": "A great silk flag rippling in a slow wind, lit low and warm; the cloth swells with the music.",
+      "accent": "#c8a45a",
+      "ui": {
+        "text": "#f4ecdc",
+        "scrim": 0.55
+      },
+      "cost": "low"
+    },
+    "summer-sunset": {
+      "id": "summer-sunset",
+      "kind": "background",
+      "name": "Summer Sunset",
+      "category": "season",
+      "tags": [
+        "summer",
+        "sunset",
+        "ocean",
+        "palms",
+        "beach"
+      ],
+      "description": "A golden sun melting into the sea between palm silhouettes; the glitter path dances with the music.",
+      "accent": "#ff8a4c",
+      "ui": {
+        "text": "#ffffff",
+        "scrim": 0.45
+      },
+      "cost": "medium"
+    },
+    "synthwave-grid": {
+      "id": "synthwave-grid",
+      "kind": "background",
+      "name": "Synthwave Grid",
+      "category": "mood",
+      "tags": [
+        "synthwave",
+        "retro",
+        "80s",
+        "neon",
+        "grid",
+        "outrun"
+      ],
+      "description": "An 80s neon horizon: striped sun, glowing wireframe mountains and a grid that pulses toward you on the beat.",
+      "accent": "#ff3fb4",
+      "ui": {
+        "text": "#ffffff",
+        "scrim": 0.5
+      },
+      "cost": "low"
+    },
+    "underwater-caustics": {
+      "id": "underwater-caustics",
+      "kind": "background",
+      "name": "Underwater Caustics",
+      "category": "nature",
+      "tags": [
+        "water",
+        "caustics",
+        "lagoon",
+        "tropical",
+        "sand"
+      ],
+      "description": "Looking down into a turquoise lagoon: dancing caustic light over rippled sand, brightening with the bass.",
+      "accent": "#3fe0d0",
+      "ui": {
+        "text": "#ffffff",
+        "scrim": 0.5
+      },
+      "cost": "medium"
+    },
+    "upper-room": {
+      "id": "upper-room",
+      "kind": "background",
+      "name": "Upper Room",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "holy thursday",
+        "last supper",
+        "lamplight",
+        "night"
+      ],
+      "description": "The upper room on the night of the Last Supper: lamplit plaster walls under dark beams, the Passover moon in an arched window, a long table set below.",
+      "accent": "#f0a85a",
+      "ui": {
+        "text": "#fff2e2",
+        "scrim": 0.5
+      },
+      "cost": "medium"
+    },
+    "winter-snow": {
+      "id": "winter-snow",
+      "kind": "background",
+      "name": "Winter Snow",
+      "category": "season",
+      "tags": [
+        "winter",
+        "snow",
+        "night",
+        "pines",
+        "moon"
+      ],
+      "description": "Snow drifting over moonlit hills and pines at blue hour; flakes glitter with the highs.",
+      "accent": "#a9c8ff",
+      "ui": {
+        "text": "#ffffff",
+        "scrim": 0.45
+      },
+      "cost": "medium"
+    }
+  },
+  "objects": {
+    "advent-wreath": {
+      "id": "advent-wreath",
+      "kind": "object",
+      "name": "Advent Wreath",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "advent",
+        "candles",
+        "wreath",
+        "christmas"
+      ],
+      "description": "An evergreen wreath with three purple candles, one rose and the white Christ candle; one more burns each week of Advent and the flames dance with the music.",
+      "accent": "#9a5cd6",
+      "cost": "medium"
+    },
+    "annunciation-lily": {
+      "id": "annunciation-lily",
+      "kind": "object",
+      "name": "Annunciation Lily",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "annunciation",
+        "mary",
+        "lily",
+        "flower",
+        "light"
+      ],
+      "description": "The white Madonna lily of the Annunciation: an open bloom, trumpets and buds on a tall stem in a shaft of golden light; the bloom glows with the bass.",
+      "accent": "#f3e3b0",
+      "cost": "medium"
+    },
+    "ash-cross": {
+      "id": "ash-cross",
+      "kind": "object",
+      "name": "Ash Cross",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "ash wednesday",
+        "lent",
+        "cross",
+        "ashes",
+        "embers"
+      ],
+      "description": "Remember that you are dust: a cross of charred wood and grey ash, its cracks smouldering, embers and ash flakes drifting up with the music.",
+      "accent": "#d0743a",
+      "cost": "medium"
+    },
+    "beating-heart": {
+      "id": "beating-heart",
+      "kind": "object",
+      "name": "Beating Heart",
+      "category": "holiday",
+      "tags": [
+        "valentines",
+        "love",
+        "heart"
+      ],
+      "description": "A glossy ruby heart with clear-coat highlights that beats lub-dub with the kick drum.",
+      "accent": "#ff3b5c",
+      "cost": "low"
+    },
+    "black-hole": {
+      "id": "black-hole",
+      "kind": "object",
+      "name": "Black Hole",
+      "category": "space",
+      "tags": [
+        "black hole",
+        "accretion disk",
+        "space",
+        "gravity",
+        "interstellar"
+      ],
+      "description": "A black hole with a swirling, Doppler-bright accretion disk and a lensed photon ring that flares with the beat.",
+      "accent": "#ff9a3c",
+      "cost": "medium"
+    },
+    "celtic-cross": {
+      "id": "celtic-cross",
+      "kind": "object",
+      "name": "Celtic Cross",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "cross",
+        "celtic",
+        "irish",
+        "knotwork",
+        "gold"
+      ],
+      "description": "A gold Celtic cross with emerald-inlaid interlace knotwork; light runs along the knots to the music.",
+      "accent": "#2fbf71",
+      "cost": "medium"
+    },
+    "chalice": {
+      "id": "chalice",
+      "kind": "object",
+      "name": "Chalice and Bread",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "holy thursday",
+        "last supper",
+        "communion",
+        "chalice",
+        "bread",
+        "candles"
+      ],
+      "description": "Do this in remembrance of me: a golden chalice of wine and a broken loaf between two candles whose flames dance with the music.",
+      "accent": "#e8b04a",
+      "cost": "medium"
+    },
+    "chi-rho": {
+      "id": "chi-rho",
+      "kind": "object",
+      "name": "Chi-Rho",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "chi rho",
+        "alpha omega",
+        "gold",
+        "laurel",
+        "constantine"
+      ],
+      "description": "A burnished gold Chi-Rho with Alpha and Omega on a deep enamel medallion in a laurel wreath; light glints and glows with the music.",
+      "accent": "#e8b84a",
+      "cost": "medium"
+    },
+    "clock-countdown": {
+      "id": "clock-countdown",
+      "kind": "object",
+      "name": "Midnight Countdown",
+      "category": "holiday",
+      "tags": [
+        "new-year",
+        "clock",
+        "midnight",
+        "countdown",
+        "gold"
+      ],
+      "description": "A gold and midnight-blue clock sweeping toward twelve; its hour marks chime with light on the beat and it blooms gold at midnight.",
+      "accent": "#f2c46d",
+      "cost": "medium"
+    },
+    "cosmic-cross": {
+      "id": "cosmic-cross",
+      "kind": "object",
+      "name": "Cosmic Cross",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "cross",
+        "space",
+        "stars",
+        "nebula",
+        "light"
+      ],
+      "description": "A cross of starlight and nebular gas radiating soft rays, circled by orbiting points of light that pulse with the music.",
+      "accent": "#9db8ff",
+      "cost": "medium"
+    },
+    "crown-of-thorns": {
+      "id": "crown-of-thorns",
+      "kind": "object",
+      "name": "Crown of Thorns",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "crown",
+        "thorns",
+        "passion",
+        "lent",
+        "good-friday",
+        "easter"
+      ],
+      "description": "A slowly turning crown of braided thorn vines, rim-lit by a warm glory behind it that swells with the music.",
+      "accent": "#e0a84f",
+      "cost": "high"
+    },
+    "crystal-prism": {
+      "id": "crystal-prism",
+      "kind": "object",
+      "name": "Crystal Prism",
+      "category": "abstract",
+      "tags": [
+        "prism",
+        "rainbow",
+        "light",
+        "crystal",
+        "glass"
+      ],
+      "description": "A glass prism splits a beam of white light into a rainbow whose colours pulse with the spectrum.",
+      "accent": "#9fd8ff",
+      "cost": "low"
+    },
+    "earth-globe": {
+      "id": "earth-globe",
+      "kind": "object",
+      "name": "Earth Globe",
+      "category": "holiday",
+      "tags": [
+        "earth-day",
+        "earth",
+        "planet",
+        "space",
+        "nature"
+      ],
+      "description": "Our blue planet turning slowly in sunlight: oceans that glint, drifting clouds, city lights on the night side and an atmosphere that breathes with the bass.",
+      "accent": "#4fa8ff",
+      "cost": "medium"
+    },
+    "easter-lilies": {
+      "id": "easter-lilies",
+      "kind": "object",
+      "name": "Easter Lilies",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "easter",
+        "lily",
+        "flowers",
+        "resurrection"
+      ],
+      "description": "A bouquet of white trumpet lilies with golden stamens in a warm halo; the blooms breathe with the bass and pollen-light rises with the highs.",
+      "accent": "#ffd27a",
+      "cost": "medium"
+    },
+    "equalizer-tower": {
+      "id": "equalizer-tower",
+      "kind": "object",
+      "name": "Equalizer Tower",
+      "category": "abstract",
+      "tags": [
+        "equalizer",
+        "spectrum",
+        "bars",
+        "led",
+        "mirrored"
+      ],
+      "description": "A mirrored LED equalizer: bass in the middle, highs at the sides, with peak caps and a glossy floor reflection.",
+      "accent": "#38e1ff",
+      "cost": "low"
+    },
+    "firework-burst": {
+      "id": "firework-burst",
+      "kind": "object",
+      "name": "Firework Burst",
+      "category": "holiday",
+      "tags": [
+        "fireworks",
+        "celebration",
+        "new-year",
+        "gold",
+        "sparkle"
+      ],
+      "description": "A great gold-and-white chrysanthemum firework that blooms, droops into glitter and re-bursts on the beat.",
+      "accent": "#ffd27a",
+      "cost": "medium"
+    },
+    "flower-bouquet": {
+      "id": "flower-bouquet",
+      "kind": "object",
+      "name": "Flower Bouquet",
+      "category": "holiday",
+      "tags": [
+        "mothers-day",
+        "flowers",
+        "roses",
+        "spring",
+        "love"
+      ],
+      "description": "A hand-tied bouquet of roses, peonies and tulips with a satin bow; blooms sway and breathe with the music and glow softly on the beat.",
+      "accent": "#f2859e",
+      "cost": "medium"
+    },
+    "freedom-star": {
+      "id": "freedom-star",
+      "kind": "object",
+      "name": "Freedom Star",
+      "category": "holiday",
+      "tags": [
+        "star",
+        "freedom",
+        "juneteenth",
+        "memorial",
+        "mlk",
+        "honor"
+      ],
+      "description": "A faceted white-gold star inside a slowly turning nova burst; its fine rays reach out with the music.",
+      "accent": "#f3d79a",
+      "cost": "low"
+    },
+    "harvest-wreath": {
+      "id": "harvest-wreath",
+      "kind": "object",
+      "name": "Harvest Wreath",
+      "category": "holiday",
+      "tags": [
+        "thanksgiving",
+        "autumn",
+        "leaves",
+        "harvest",
+        "wreath"
+      ],
+      "description": "An autumn wreath of maple, oak and beech leaves with wheat, little gourds and berries; the leaves rustle with the music and a golden glow swells on the beat.",
+      "accent": "#e0782a",
+      "cost": "medium"
+    },
+    "holy-fire-cross": {
+      "id": "holy-fire-cross",
+      "kind": "object",
+      "name": "Holy Fire Cross",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "cross",
+        "fire",
+        "wood",
+        "flame"
+      ],
+      "description": "An aged wooden cross framed by electric red flame that leaps with the music, smouldering softly when idle.",
+      "accent": "#ff3b2f",
+      "cost": "medium"
+    },
+    "holy-spirit-dove": {
+      "id": "holy-spirit-dove",
+      "kind": "object",
+      "name": "Holy Spirit Dove",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "dove",
+        "holy spirit",
+        "pentecost",
+        "light",
+        "glory"
+      ],
+      "description": "The descending dove of the Holy Spirit in white-gold light, wings breathing with the music inside a radiant golden glory.",
+      "accent": "#ffd36b",
+      "cost": "medium"
+    },
+    "ichthys": {
+      "id": "ichthys",
+      "kind": "object",
+      "name": "Ichthys",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "ichthys",
+        "fish",
+        "water",
+        "gold"
+      ],
+      "description": "The ancient sign of the fish drawn in luminous gold, filled with shimmering water caustics and rising bubbles of light; ripples spread on the beat.",
+      "accent": "#3fd0e0",
+      "cost": "medium"
+    },
+    "jack-o-lantern": {
+      "id": "jack-o-lantern",
+      "kind": "object",
+      "name": "Jack-o'-Lantern",
+      "category": "holiday",
+      "tags": [
+        "halloween",
+        "pumpkin",
+        "candle",
+        "autumn"
+      ],
+      "description": "A friendly carved pumpkin lit from inside by a candle that flickers and swells with the bass.",
+      "accent": "#ff8a1e",
+      "cost": "medium"
+    },
+    "liberty-torch": {
+      "id": "liberty-torch",
+      "kind": "object",
+      "name": "Liberty Torch",
+      "category": "holiday",
+      "tags": [
+        "usa",
+        "liberty",
+        "torch",
+        "flame",
+        "patriotic",
+        "independence"
+      ],
+      "description": "A gilded torch of liberty held aloft, its living flame leaping with the bass and shedding embers on the beat.",
+      "accent": "#f0b04a",
+      "cost": "medium"
+    },
+    "liquid-metal": {
+      "id": "liquid-metal",
+      "kind": "object",
+      "name": "Liquid Metal",
+      "category": "abstract",
+      "tags": [
+        "chrome",
+        "metal",
+        "liquid",
+        "blob",
+        "3d"
+      ],
+      "description": "A floating chrome droplet that ripples and bulges with the bass, reflecting a softly lit studio.",
+      "accent": "#c8d6ff",
+      "cost": "high"
+    },
+    "lotus-bloom": {
+      "id": "lotus-bloom",
+      "kind": "object",
+      "name": "Lotus Bloom",
+      "category": "abstract",
+      "tags": [
+        "lotus",
+        "flower",
+        "bloom",
+        "calm",
+        "zen"
+      ],
+      "description": "A glowing lotus floating on still water; its petals open with the music and ripples spread on the beat.",
+      "accent": "#ff7fb0",
+      "cost": "medium"
+    },
+    "luther-rose": {
+      "id": "luther-rose",
+      "kind": "object",
+      "name": "Luther Rose",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "reformation",
+        "luther",
+        "rose",
+        "cross",
+        "heart"
+      ],
+      "description": "Luther's seal as an embossed medallion: a black cross in a red heart, a white rose on a sky-blue field and a gold ring that glints with the beat.",
+      "accent": "#4a90e2",
+      "cost": "medium"
+    },
+    "nativity": {
+      "id": "nativity",
+      "kind": "object",
+      "name": "Nativity",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "christmas",
+        "nativity",
+        "manger",
+        "stable",
+        "star"
+      ],
+      "description": "The stable at Bethlehem under starlight: its inside glows gold from the Child in the manger, with Mary and Joseph rim-lit in silhouette and the star shining above.",
+      "accent": "#f4c26b",
+      "cost": "medium"
+    },
+    "nebula-orb": {
+      "id": "nebula-orb",
+      "kind": "object",
+      "name": "Nebula Orb",
+      "category": "classic",
+      "tags": [
+        "space",
+        "nebula"
+      ],
+      "description": "A violet and blue nebula that swells with the music.",
+      "accent": "#8866ff",
+      "cost": "medium",
+      "builtin": true
+    },
+    "open-bible": {
+      "id": "open-bible",
+      "kind": "object",
+      "name": "Open Bible",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "bible",
+        "scripture",
+        "word",
+        "light"
+      ],
+      "description": "An open Bible with gilded pages and a red ribbon; rays of light rise from its pages with the music.",
+      "accent": "#f2c46d",
+      "cost": "medium"
+    },
+    "palm-fronds": {
+      "id": "palm-fronds",
+      "kind": "object",
+      "name": "Palm Fronds",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "palm sunday",
+        "palms",
+        "hosanna"
+      ],
+      "description": "Hosanna! Three green palm branches bound with a red ribbon, waving in warm light as the music swells.",
+      "accent": "#8fcf5a",
+      "cost": "medium"
+    },
+    "paper-lantern": {
+      "id": "paper-lantern",
+      "kind": "object",
+      "name": "Paper Lantern",
+      "category": "holiday",
+      "tags": [
+        "lunar-new-year",
+        "chinese-new-year",
+        "lantern",
+        "red",
+        "gold"
+      ],
+      "description": "A glowing red silk lantern with gold caps, a gold medallion and a swaying tassel; its light breathes with the bass and throws sparks on the beat.",
+      "accent": "#ff4630",
+      "cost": "low"
+    },
+    "particle-galaxy": {
+      "id": "particle-galaxy",
+      "kind": "object",
+      "name": "Particle Galaxy",
+      "category": "space",
+      "tags": [
+        "galaxy",
+        "spiral",
+        "particles",
+        "stars",
+        "space"
+      ],
+      "description": "A spiral galaxy of glittering particles: the core pulses with the bass and each ring of stars sparkles with its own band.",
+      "accent": "#8fb4ff",
+      "cost": "medium"
+    },
+    "pentecost-flames": {
+      "id": "pentecost-flames",
+      "kind": "object",
+      "name": "Pentecost Flames",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "pentecost",
+        "holy spirit",
+        "dove",
+        "fire"
+      ],
+      "description": "The Holy Spirit descends as a radiant dove; seven tongues of fire dance beneath it, each leaping with its own band of the music.",
+      "accent": "#ff6a2a",
+      "cost": "medium"
+    },
+    "plasma-sphere": {
+      "id": "plasma-sphere",
+      "kind": "object",
+      "name": "Plasma Sphere",
+      "category": "abstract",
+      "tags": [
+        "plasma",
+        "lightning",
+        "electric",
+        "globe",
+        "neon"
+      ],
+      "description": "A glass plasma globe whose electric filaments crackle to the glass with the music.",
+      "accent": "#e05bff",
+      "cost": "medium"
+    },
+    "rose-window": {
+      "id": "rose-window",
+      "kind": "object",
+      "name": "Rose Window",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "cathedral",
+        "stained glass",
+        "rose window",
+        "light"
+      ],
+      "description": "A twelve-fold Gothic rose window of jewel-toned stained glass; its petals and lancets glow with the music.",
+      "accent": "#3d6bff",
+      "cost": "medium"
+    },
+    "royal-crown": {
+      "id": "royal-crown",
+      "kind": "object",
+      "name": "Royal Crown",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "christ-the-king",
+        "crown",
+        "gold",
+        "jewels"
+      ],
+      "description": "Christ the King: a bevelled gold crown with crimson velvet, pearl-lined arches, jewelled band, orb and cross in a soft glory; jewels sparkle with the highs.",
+      "accent": "#e8b84a",
+      "cost": "medium"
+    },
+    "rugged-cross": {
+      "id": "rugged-cross",
+      "kind": "object",
+      "name": "Old Rugged Cross",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "cross",
+        "good friday",
+        "lent",
+        "solemn"
+      ],
+      "description": "The old rugged cross: weathered, hand-hewn timber with iron nails, backlit by a cold rim of light that swells gently with the music.",
+      "accent": "#c9b79c",
+      "cost": "medium"
+    },
+    "shamrock": {
+      "id": "shamrock",
+      "kind": "object",
+      "name": "Shamrock",
+      "category": "holiday",
+      "tags": [
+        "st-patricks",
+        "irish",
+        "clover",
+        "green"
+      ],
+      "description": "A lush three-leaf clover with veined emerald leaflets and a gold sheen, swaying amid gold sparkles.",
+      "accent": "#2fd46b",
+      "cost": "medium"
+    },
+    "spectrum-ring": {
+      "id": "spectrum-ring",
+      "kind": "object",
+      "name": "Spectrum Ring",
+      "category": "abstract",
+      "tags": [
+        "spectrum",
+        "analyser",
+        "ring",
+        "bars",
+        "neon"
+      ],
+      "description": "A circular spectrum analyser: mirrored neon bars around a glass disc, with falling peak-hold dots.",
+      "accent": "#b06bff",
+      "cost": "low"
+    },
+    "star-of-bethlehem": {
+      "id": "star-of-bethlehem",
+      "kind": "object",
+      "name": "Star of Bethlehem",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "christmas",
+        "epiphany",
+        "star",
+        "light"
+      ],
+      "description": "A faceted, radiant eight-pointed star whose long lower ray points down to the manger; rays grow with the bass and glints run along them with the highs.",
+      "accent": "#ffd27a",
+      "cost": "low"
+    },
+    "sun-corona": {
+      "id": "sun-corona",
+      "kind": "object",
+      "name": "Sun Corona",
+      "category": "space",
+      "tags": [
+        "sun",
+        "solar",
+        "corona",
+        "flare",
+        "fire"
+      ],
+      "description": "A boiling sun whose corona streams with the spectrum and throws looping prominences on the beat.",
+      "accent": "#ffb03a",
+      "cost": "medium"
+    },
+    "trinity-knot": {
+      "id": "trinity-knot",
+      "kind": "object",
+      "name": "Trinity Knot",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "trinity",
+        "triquetra",
+        "celtic",
+        "light"
+      ],
+      "description": "Three in one: a triquetra interwoven with a circle, drawn in ribbons of living light that flow and brighten with the music.",
+      "accent": "#ffe08a",
+      "cost": "medium"
+    },
+    "vinyl-record": {
+      "id": "vinyl-record",
+      "kind": "object",
+      "name": "Vinyl Record",
+      "category": "abstract",
+      "tags": [
+        "vinyl",
+        "record",
+        "turntable",
+        "retro",
+        "lofi"
+      ],
+      "description": "A spinning record whose grooves catch the light, a tonearm that drops when music plays, and a label tinted by the album art.",
+      "accent": "#e8b46a",
+      "cost": "medium"
+    },
+    "votive-candles": {
+      "id": "votive-candles",
+      "kind": "object",
+      "name": "Votive Candles",
+      "category": "faith",
+      "tags": [
+        "christian",
+        "candles",
+        "prayer",
+        "candlelight",
+        "church"
+      ],
+      "description": "A cluster of ivory pillar candles and ruby glass votives whose flames sway and rise with the music.",
+      "accent": "#ffb347",
+      "cost": "medium"
+    }
+  },
+  "presets": {
+    "advent": {
+      "id": "advent",
+      "name": "Advent",
+      "category": "faith-holiday",
+      "description": "Watchful hope: the Advent wreath in a candlelit church, one more candle lit each week.",
+      "background": "candlelit-church",
+      "object": "advent-wreath",
+      "when": [
+        {
+          "from": "advent1",
+          "to": "12-23"
+        }
+      ],
+      "priority": 0
+    },
+    "all-saints": {
+      "id": "all-saints",
+      "name": "All Saints' Day",
+      "category": "faith-holiday",
+      "description": "The great cloud of witnesses: votive candles beneath cathedral light.",
+      "background": "cathedral-light",
+      "object": "votive-candles",
+      "when": [
+        {
+          "from": "11-01",
+          "to": "11-01"
+        }
+      ],
+      "priority": 0
+    },
+    "annunciation": {
+      "id": "annunciation",
+      "name": "The Annunciation",
+      "category": "faith-holiday",
+      "description": "Hail, full of grace: a white lily in a shaft of golden light, beneath cathedral windows.",
+      "background": "cathedral-light",
+      "object": "annunciation-lily",
+      "when": [
+        {
+          "from": "03-25",
+          "to": "03-25"
+        }
+      ],
+      "priority": 0
+    },
+    "ascension": {
+      "id": "ascension",
+      "name": "Ascension",
+      "category": "faith-holiday",
+      "description": "A cloud took him out of their sight: a cross of living light rises from the Mount of Olives into the opening heavens.",
+      "background": "ascension-clouds",
+      "object": "cosmic-cross",
+      "when": [
+        {
+          "from": "easter+39",
+          "to": "easter+39"
+        }
+      ],
+      "priority": 0
+    },
+    "ash-wednesday": {
+      "id": "ash-wednesday",
+      "name": "Ash Wednesday",
+      "category": "faith-holiday",
+      "description": "Remember that you are dust: a smouldering cross of ash in the wilderness at dusk.",
+      "background": "desert-wilderness",
+      "object": "ash-cross",
+      "when": [
+        {
+          "from": "easter-46",
+          "to": "easter-46"
+        }
+      ],
+      "priority": 0
+    },
+    "autumn": {
+      "id": "autumn",
+      "name": "Autumn",
+      "category": "season",
+      "description": "A spinning record in a golden-hour forest of falling maple leaves.",
+      "background": "autumn-leaves",
+      "object": "vinyl-record",
+      "priority": 0
+    },
+    "black-hole": {
+      "id": "black-hole",
+      "name": "Black Hole",
+      "category": "space",
+      "description": "A black hole and its blazing accretion disk among the stars.",
+      "background": "deep-space",
+      "object": "black-hole",
+      "priority": 0
+    },
+    "boreal-night": {
+      "id": "boreal-night",
+      "name": "Boreal Night",
+      "category": "space",
+      "description": "A spiral galaxy of particles rising over misty northern pines and a faint aurora.",
+      "background": "northern-forest",
+      "object": "particle-galaxy",
+      "priority": 0
+    },
+    "calvary-fire": {
+      "id": "calvary-fire",
+      "name": "Calvary Fire",
+      "category": "faith",
+      "description": "The flaming cross rising over the hill of Calvary and its three crosses at dusk.",
+      "background": "calvary-dusk",
+      "object": "holy-fire-cross",
+      "priority": 0
+    },
+    "calvary": {
+      "id": "calvary",
+      "name": "Calvary",
+      "category": "faith",
+      "description": "Three crosses on a hill against a crimson dusk.",
+      "background": "calvary-dusk",
+      "object": "none",
+      "priority": 0
+    },
+    "cathedral": {
+      "id": "cathedral",
+      "name": "Cathedral",
+      "category": "faith",
+      "description": "A stained-glass rose window glowing above golden shafts of cathedral light.",
+      "background": "cathedral-light",
+      "object": "rose-window",
+      "priority": 0
+    },
+    "celtic": {
+      "id": "celtic",
+      "name": "Celtic",
+      "category": "faith",
+      "description": "A Celtic cross beneath the northern lights, over pines and a still lake.",
+      "background": "aurora-night",
+      "object": "celtic-cross",
+      "priority": 0
+    },
+    "christ-the-king": {
+      "id": "christ-the-king",
+      "name": "Christ the King",
+      "category": "faith-holiday",
+      "description": "The King of kings: a golden crown in glory, the last Sunday before Advent.",
+      "background": "golden-glory",
+      "object": "royal-crown",
+      "when": [
+        {
+          "from": "advent1-7",
+          "to": "advent1-7"
+        }
+      ],
+      "priority": 0
+    },
+    "christmas-eve": {
+      "id": "christmas-eve",
+      "name": "Christmas Eve",
+      "category": "faith-holiday",
+      "description": "O little town of Bethlehem: the star shines over the sleeping town on the holy night.",
+      "background": "bethlehem-night",
+      "object": "star-of-bethlehem",
+      "when": [
+        {
+          "from": "12-24",
+          "to": "12-24"
+        }
+      ],
+      "priority": 0
+    },
+    "christmas": {
+      "id": "christmas",
+      "name": "Christmas",
+      "category": "faith-holiday",
+      "description": "Unto us a Child is born: the manger in the stable under starlight, snow falling softly.",
+      "background": "christmas-snow-night",
+      "object": "nativity",
+      "when": [
+        {
+          "from": "12-25",
+          "to": "12-26"
+        }
+      ],
+      "priority": 0
+    },
+    "christmastide": {
+      "id": "christmastide",
+      "name": "Christmastide",
+      "category": "faith-holiday",
+      "description": "The twelve days of Christmas: the star of Bethlehem over a snowy winter night.",
+      "background": "christmas-snow-night",
+      "object": "star-of-bethlehem",
+      "when": [
+        {
+          "from": "12-27",
+          "to": "01-05"
+        }
+      ],
+      "priority": 0
+    },
+    "city-lights": {
+      "id": "city-lights",
+      "name": "City Lights",
+      "category": "mood",
+      "description": "A mirrored LED equalizer standing over a glittering night skyline.",
+      "background": "city-night",
+      "object": "equalizer-tower",
+      "priority": 0
+    },
+    "classic": {
+      "id": "classic",
+      "name": "Classic",
+      "category": "classic",
+      "description": "The original PiPlayer nebula orb against a twinkling starfield.",
+      "background": "starfield",
+      "object": "nebula-orb"
+    },
+    "cozy-fire": {
+      "id": "cozy-fire",
+      "name": "Cozy Fire",
+      "category": "mood",
+      "description": "A record spinning by a crackling hearth.",
+      "background": "fireplace-glow",
+      "object": "vinyl-record",
+      "priority": 0
+    },
+    "creation": {
+      "id": "creation",
+      "name": "Creation",
+      "category": "faith",
+      "description": "“Let there be light”: light breaking through the storm over the dark waters.",
+      "background": "creation",
+      "object": "none",
+      "priority": 0
+    },
+    "earth-day": {
+      "id": "earth-day",
+      "name": "Earth Day",
+      "category": "holiday",
+      "description": "Our blue planet turning, seen from orbit.",
+      "background": "earth-orbit",
+      "object": "earth-globe",
+      "when": [
+        {
+          "from": "04-22",
+          "to": "04-22"
+        }
+      ],
+      "priority": 0
+    },
+    "easter": {
+      "id": "easter",
+      "name": "Easter",
+      "category": "faith-holiday",
+      "description": "He is risen: Easter lilies before a glorious sunrise over the empty garden tomb.",
+      "background": "easter-sunrise",
+      "object": "easter-lilies",
+      "when": [
+        {
+          "from": "easter",
+          "to": "easter+6"
+        }
+      ],
+      "priority": 0
+    },
+    "eastertide": {
+      "id": "eastertide",
+      "name": "Eastertide",
+      "category": "faith-holiday",
+      "description": "The fifty days of Easter joy: white lilies in golden glory.",
+      "background": "golden-glory",
+      "object": "easter-lilies",
+      "when": [
+        {
+          "from": "easter+7",
+          "to": "easter+38"
+        }
+      ],
+      "priority": 0
+    },
+    "epiphany": {
+      "id": "epiphany",
+      "name": "Epiphany",
+      "category": "faith-holiday",
+      "description": "The Magi follow the star across the desert to worship the newborn King.",
+      "background": "magi-desert",
+      "object": "star-of-bethlehem",
+      "when": [
+        {
+          "from": "01-06",
+          "to": "01-06"
+        }
+      ],
+      "priority": 0
+    },
+    "fathers-day": {
+      "id": "fathers-day",
+      "name": "Father's Day",
+      "category": "holiday",
+      "description": "A warm golden star over green summer hills.",
+      "background": "emerald-hills",
+      "object": "freedom-star",
+      "when": [
+        {
+          "from": "nth:3:sun:06",
+          "to": "nth:3:sun:06"
+        }
+      ],
+      "priority": 0
+    },
+    "first-light": {
+      "id": "first-light",
+      "name": "First Light",
+      "category": "space",
+      "description": "Sunrise over a world seen from orbit, the light swelling with the music.",
+      "background": "cosmic-dawn",
+      "object": "none",
+      "priority": 0
+    },
+    "galaxy": {
+      "id": "galaxy",
+      "name": "Galaxy",
+      "category": "space",
+      "description": "The classic nebula orb at the heart of a turning spiral galaxy.",
+      "background": "galaxy-spiral",
+      "object": "nebula-orb",
+      "priority": 0
+    },
+    "glory": {
+      "id": "glory",
+      "name": "Glory",
+      "category": "faith",
+      "description": "The dove of the Holy Spirit descending through golden clouds and rays of glory.",
+      "background": "golden-glory",
+      "object": "holy-spirit-dove",
+      "priority": 0
+    },
+    "good-friday": {
+      "id": "good-friday",
+      "name": "Good Friday",
+      "category": "faith-holiday",
+      "description": "The old rugged cross against an eclipsed sun as darkness covers the land.",
+      "background": "darkened-sky",
+      "object": "rugged-cross",
+      "when": [
+        {
+          "from": "easter-2",
+          "to": "easter-2"
+        }
+      ],
+      "priority": 0
+    },
+    "halloween": {
+      "id": "halloween",
+      "name": "Halloween",
+      "category": "holiday",
+      "description": "A grinning jack-o'-lantern beneath a haunted harvest moon.",
+      "background": "haunted-moon",
+      "object": "jack-o-lantern",
+      "when": [
+        {
+          "from": "10-24",
+          "to": "10-30"
+        },
+        {
+          "from": "10-31",
+          "to": "10-31"
+        }
+      ],
+      "priority": 1
+    },
+    "holy-fire": {
+      "id": "holy-fire",
+      "name": "Holy Fire",
+      "category": "faith",
+      "description": "The wooden cross wrapped in leaping red flame, blazing against the darkness of deep space.",
+      "background": "deep-space",
+      "object": "holy-fire-cross",
+      "priority": 0
+    },
+    "holy-saturday": {
+      "id": "holy-saturday",
+      "name": "Holy Saturday",
+      "category": "faith-holiday",
+      "description": "The vigil: candles keep watch before the sealed tomb under the Passover moon.",
+      "background": "sealed-tomb",
+      "object": "votive-candles",
+      "when": [
+        {
+          "from": "easter-1",
+          "to": "easter-1"
+        }
+      ],
+      "priority": 0
+    },
+    "holy-thursday": {
+      "id": "holy-thursday",
+      "name": "Holy Thursday",
+      "category": "faith-holiday",
+      "description": "The Last Supper: the cup and the broken bread by candlelight in the upper room.",
+      "background": "upper-room",
+      "object": "chalice",
+      "when": [
+        {
+          "from": "easter-3",
+          "to": "easter-3"
+        }
+      ],
+      "priority": 0
+    },
+    "independence-day": {
+      "id": "independence-day",
+      "name": "Independence Day",
+      "category": "holiday",
+      "description": "The liberty torch blazing amid red, white and blue fireworks.",
+      "background": "fireworks-night",
+      "object": "liberty-torch",
+      "when": [
+        {
+          "from": "07-03",
+          "to": "07-04"
+        }
+      ],
+      "priority": 0
+    },
+    "juneteenth": {
+      "id": "juneteenth",
+      "name": "Juneteenth",
+      "category": "holiday",
+      "description": "A radiant star of freedom with celebration fireworks.",
+      "background": "fireworks-night",
+      "object": "freedom-star",
+      "when": [
+        {
+          "from": "06-19",
+          "to": "06-19"
+        }
+      ],
+      "priority": 0
+    },
+    "labor-day": {
+      "id": "labor-day",
+      "name": "Labor Day",
+      "category": "holiday",
+      "description": "A golden torch over late-summer fields of wheat.",
+      "background": "harvest-field",
+      "object": "liberty-torch",
+      "when": [
+        {
+          "from": "nth:1:mon:09",
+          "to": "nth:1:mon:09"
+        }
+      ],
+      "priority": 0
+    },
+    "lagoon": {
+      "id": "lagoon",
+      "name": "Lagoon",
+      "category": "mood",
+      "description": "A lotus floating on a sunlit turquoise lagoon with dancing caustics.",
+      "background": "underwater-caustics",
+      "object": "lotus-bloom",
+      "priority": 0
+    },
+    "lava-lounge": {
+      "id": "lava-lounge",
+      "name": "Lava Lounge",
+      "category": "mood",
+      "description": "A chrome droplet floating among glossy lava-lamp wax.",
+      "background": "lava-lamp",
+      "object": "liquid-metal",
+      "priority": 0
+    },
+    "lent": {
+      "id": "lent",
+      "name": "Lent",
+      "category": "faith-holiday",
+      "description": "Forty days in the wilderness: the crown of thorns beneath a violet dusk.",
+      "background": "desert-wilderness",
+      "object": "crown-of-thorns",
+      "when": [
+        {
+          "from": "easter-45",
+          "to": "easter-8"
+        }
+      ],
+      "priority": 0
+    },
+    "lunar-new-year": {
+      "id": "lunar-new-year",
+      "name": "Lunar New Year",
+      "category": "holiday",
+      "description": "A glowing red paper lantern among strings of festival lanterns.",
+      "background": "red-lanterns",
+      "object": "paper-lantern",
+      "when": [
+        {
+          "from": "lunarny",
+          "to": "lunarny+2"
+        }
+      ],
+      "priority": 0
+    },
+    "memorial-day": {
+      "id": "memorial-day",
+      "name": "Memorial Day",
+      "category": "holiday",
+      "description": "A quiet gold star over a field of remembrance at dusk.",
+      "background": "memorial-dusk",
+      "object": "freedom-star",
+      "when": [
+        {
+          "from": "nth:-1:mon:05",
+          "to": "nth:-1:mon:05"
+        }
+      ],
+      "priority": 0
+    },
+    "mlk-day": {
+      "id": "mlk-day",
+      "name": "Martin Luther King Jr. Day",
+      "category": "holiday",
+      "description": "A radiant star of hope rising with a new dawn.",
+      "background": "new-dawn",
+      "object": "freedom-star",
+      "when": [
+        {
+          "from": "nth:3:mon:01",
+          "to": "nth:3:mon:01"
+        }
+      ],
+      "priority": 0
+    },
+    "mothers-day": {
+      "id": "mothers-day",
+      "name": "Mother's Day",
+      "category": "holiday",
+      "description": "A bouquet of soft spring blooms over a morning meadow.",
+      "background": "flower-meadow",
+      "object": "flower-bouquet",
+      "when": [
+        {
+          "from": "nth:2:sun:05",
+          "to": "nth:2:sun:05"
+        }
+      ],
+      "priority": 0
+    },
+    "new-years-day": {
+      "id": "new-years-day",
+      "name": "New Year's Day",
+      "category": "holiday",
+      "description": "Golden confetti falls around a bright celebratory firework.",
+      "background": "golden-confetti",
+      "object": "firework-burst",
+      "when": [
+        {
+          "from": "01-01",
+          "to": "01-01"
+        }
+      ],
+      "priority": 0
+    },
+    "new-years-eve": {
+      "id": "new-years-eve",
+      "name": "New Year's Eve",
+      "category": "holiday",
+      "description": "Fireworks over the city as the clock sweeps toward midnight.",
+      "background": "fireworks-night",
+      "object": "clock-countdown",
+      "when": [
+        {
+          "from": "12-31",
+          "to": "12-31"
+        }
+      ],
+      "priority": 0
+    },
+    "ocean": {
+      "id": "ocean",
+      "name": "Ocean",
+      "category": "mood",
+      "description": "A glowing plasma sphere drifting in the deep blue among sunbeams and bioluminescence.",
+      "background": "ocean-depths",
+      "object": "plasma-sphere",
+      "priority": 0
+    },
+    "palm-sunday": {
+      "id": "palm-sunday",
+      "name": "Palm Sunday",
+      "category": "faith-holiday",
+      "description": "Hosanna! Palm branches before the golden gate of Jerusalem.",
+      "background": "jerusalem-gate",
+      "object": "palm-fronds",
+      "when": [
+        {
+          "from": "easter-7",
+          "to": "easter-7"
+        }
+      ],
+      "priority": 0
+    },
+    "pentecost": {
+      "id": "pentecost",
+      "name": "Pentecost",
+      "category": "faith-holiday",
+      "description": "The Spirit descends as a dove with tongues of fire, in a mighty rushing wind.",
+      "background": "rushing-wind",
+      "object": "pentecost-flames",
+      "when": [
+        {
+          "from": "easter+49",
+          "to": "easter+50"
+        }
+      ],
+      "priority": 0
+    },
+    "presidents-day": {
+      "id": "presidents-day",
+      "name": "Presidents' Day",
+      "category": "holiday",
+      "description": "A gilded liberty torch before a softly waving flag.",
+      "background": "stars-and-stripes",
+      "object": "liberty-torch",
+      "when": [
+        {
+          "from": "nth:3:mon:02",
+          "to": "nth:3:mon:02"
+        }
+      ],
+      "priority": 0
+    },
+    "psalm-19": {
+      "id": "psalm-19",
+      "name": "Psalm 19",
+      "category": "faith",
+      "description": "“The heavens declare the glory of God”: the Milky Way over quiet hills and a lit chapel.",
+      "background": "heavens-declare",
+      "object": "none",
+      "priority": 0
+    },
+    "rainy-day": {
+      "id": "rainy-day",
+      "name": "Rainy Day",
+      "category": "mood",
+      "description": "Rain on the window, city lights blurred behind, and a spectrum ring glowing softly.",
+      "background": "rain-window",
+      "object": "spectrum-ring",
+      "priority": 0
+    },
+    "reformation-day": {
+      "id": "reformation-day",
+      "name": "Reformation Day",
+      "category": "faith-holiday",
+      "description": "Grace alone, faith alone: Luther's rose before glowing stained glass.",
+      "background": "stained-glass-wall",
+      "object": "luther-rose",
+      "when": [
+        {
+          "from": "10-31",
+          "to": "10-31"
+        }
+      ],
+      "priority": -1
+    },
+    "solar-flare": {
+      "id": "solar-flare",
+      "name": "Solar Flare",
+      "category": "space",
+      "description": "A boiling sun throwing prominences into deep space on every beat.",
+      "background": "deep-space",
+      "object": "sun-corona",
+      "priority": 0
+    },
+    "space-christianity": {
+      "id": "space-christianity",
+      "name": "Space Christianity",
+      "category": "space",
+      "description": "A cross of starlight with orbiting light, in front of rich nebula clouds and drifting stars.",
+      "background": "deep-space",
+      "object": "cosmic-cross",
+      "priority": 0
+    },
+    "spring": {
+      "id": "spring",
+      "name": "Spring",
+      "category": "season",
+      "description": "Cherry blossoms frame a soft dawn while a lotus opens with the music.",
+      "background": "spring-blossoms",
+      "object": "lotus-bloom",
+      "priority": 0
+    },
+    "st-nicholas": {
+      "id": "st-nicholas",
+      "name": "St Nicholas Day",
+      "category": "faith-holiday",
+      "description": "December 6: the Advent wreath glowing on a snowy night, for the generous bishop of Myra.",
+      "background": "christmas-snow-night",
+      "object": "advent-wreath",
+      "when": [
+        {
+          "from": "12-06",
+          "to": "12-06"
+        }
+      ],
+      "priority": 0
+    },
+    "st-patricks": {
+      "id": "st-patricks",
+      "name": "St. Patrick's Day",
+      "category": "holiday",
+      "description": "A lush shamrock glowing over rolling emerald hills.",
+      "background": "emerald-hills",
+      "object": "shamrock",
+      "when": [
+        {
+          "from": "03-17",
+          "to": "03-17"
+        }
+      ],
+      "priority": 0
+    },
+    "stained-glass": {
+      "id": "stained-glass",
+      "name": "Stained Glass",
+      "category": "faith",
+      "description": "The Chi-Rho before a wall of jewel-coloured stained glass that brightens with the music.",
+      "background": "stained-glass-wall",
+      "object": "chi-rho",
+      "priority": 0
+    },
+    "summer": {
+      "id": "summer",
+      "name": "Summer",
+      "category": "season",
+      "description": "A mirrored LED equalizer glowing against a tropical sunset sea.",
+      "background": "summer-sunset",
+      "object": "equalizer-tower",
+      "priority": 0
+    },
+    "synthwave": {
+      "id": "synthwave",
+      "name": "Synthwave",
+      "category": "mood",
+      "description": "A neon spectrum ring rising over an 80s grid and striped sun.",
+      "background": "synthwave-grid",
+      "object": "spectrum-ring",
+      "priority": 0
+    },
+    "thanksgiving": {
+      "id": "thanksgiving",
+      "name": "Thanksgiving",
+      "category": "holiday",
+      "description": "An autumn harvest wreath over golden fields at sunset.",
+      "background": "harvest-field",
+      "object": "harvest-wreath",
+      "when": [
+        {
+          "from": "nth:4:thu:11",
+          "to": "nth:4:thu:11+1"
+        }
+      ],
+      "priority": 0
+    },
+    "transfiguration": {
+      "id": "transfiguration",
+      "name": "The Transfiguration",
+      "category": "faith-holiday",
+      "description": "His face shone like the sun: the monogram of Christ in radiant light upon the holy mountain.",
+      "background": "mountain-light",
+      "object": "chi-rho",
+      "when": [
+        {
+          "from": "08-06",
+          "to": "08-06"
+        }
+      ],
+      "priority": 0
+    },
+    "trinity-sunday": {
+      "id": "trinity-sunday",
+      "name": "Trinity Sunday",
+      "category": "faith-holiday",
+      "description": "Three in one: the trinity knot in light among the clouds of heaven.",
+      "background": "ascension-clouds",
+      "object": "trinity-knot",
+      "when": [
+        {
+          "from": "easter+56",
+          "to": "easter+56"
+        }
+      ],
+      "priority": 0
+    },
+    "valentines": {
+      "id": "valentines",
+      "name": "Valentine's Day",
+      "category": "holiday",
+      "description": "A glossy beating heart amid drifting rose petals.",
+      "background": "rose-petals",
+      "object": "beating-heart",
+      "when": [
+        {
+          "from": "02-14",
+          "to": "02-14"
+        }
+      ],
+      "priority": 0
+    },
+    "veterans-day": {
+      "id": "veterans-day",
+      "name": "Veterans Day",
+      "category": "holiday",
+      "description": "The liberty torch held high over a solemn dusk of remembrance.",
+      "background": "memorial-dusk",
+      "object": "liberty-torch",
+      "when": [
+        {
+          "from": "11-11",
+          "to": "11-11"
+        }
+      ],
+      "priority": 0
+    },
+    "winter": {
+      "id": "winter",
+      "name": "Winter",
+      "category": "season",
+      "description": "Snow drifting over moonlit pines while a crystal prism scatters rainbow light.",
+      "background": "winter-snow",
+      "object": "crystal-prism",
+      "priority": 0
+    }
+  }
+}

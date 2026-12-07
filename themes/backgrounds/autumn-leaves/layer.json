@@ -1,0 +1,11 @@
+{
+  "id": "autumn-leaves",
+  "kind": "background",
+  "name": "Autumn Leaves",
+  "category": "season",
+  "tags": ["autumn", "fall", "leaves", "maple", "golden hour"],
+  "description": "Maple leaves tumble through a golden-hour forest of soft bokeh light; gusts follow the bass.",
+  "accent": "#ff8c2a",
+  "ui": { "text": "#ffffff", "scrim": 0.5 },
+  "cost": "medium"
+}

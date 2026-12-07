@@ -1,0 +1,9 @@
+{
+  "id": "cozy-fire",
+  "name": "Cozy Fire",
+  "category": "mood",
+  "description": "A record spinning by a crackling hearth.",
+  "background": "fireplace-glow",
+  "object": "vinyl-record",
+  "priority": 0
+}

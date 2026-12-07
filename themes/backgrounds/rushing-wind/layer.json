@@ -1,0 +1,11 @@
+{
+  "id": "rushing-wind",
+  "kind": "background",
+  "name": "Rushing Wind",
+  "category": "faith",
+  "tags": ["christian", "pentecost", "holy spirit", "wind", "fire"],
+  "description": "A mighty rushing wind from heaven: ribbons of gold and flame-red stream around the centre, carrying embers, gusting with the music.",
+  "accent": "#ff7a2e",
+  "ui": { "text": "#fff1e6", "scrim": 0.5 },
+  "cost": "medium"
+}

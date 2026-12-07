@@ -1,0 +1,11 @@
+{
+  "id": "memorial-dusk",
+  "kind": "background",
+  "name": "Memorial Dusk",
+  "category": "holiday",
+  "tags": ["memorial", "veterans", "remembrance", "dusk", "solemn"],
+  "description": "Quiet rows of white headstones catch the last ember light of dusk beneath a flag; the sky breathes gently with the music.",
+  "accent": "#d9a46a",
+  "ui": { "text": "#f2e6da", "scrim": 0.5 },
+  "cost": "medium"
+}

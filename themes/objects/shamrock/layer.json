@@ -1,0 +1,10 @@
+{
+  "id": "shamrock",
+  "kind": "object",
+  "name": "Shamrock",
+  "category": "holiday",
+  "tags": ["st-patricks", "irish", "clover", "green"],
+  "description": "A lush three-leaf clover with veined emerald leaflets and a gold sheen, swaying amid gold sparkles.",
+  "accent": "#2fd46b",
+  "cost": "medium"
+}

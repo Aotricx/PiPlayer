@@ -1,0 +1,10 @@
+{
+  "id": "harvest-wreath",
+  "kind": "object",
+  "name": "Harvest Wreath",
+  "category": "holiday",
+  "tags": ["thanksgiving", "autumn", "leaves", "harvest", "wreath"],
+  "description": "An autumn wreath of maple, oak and beech leaves with wheat, little gourds and berries; the leaves rustle with the music and a golden glow swells on the beat.",
+  "accent": "#e0782a",
+  "cost": "medium"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "calvary",
+  "name": "Calvary",
+  "category": "faith",
+  "description": "Three crosses on a hill against a crimson dusk.",
+  "background": "calvary-dusk",
+  "object": "none",
+  "priority": 0
+}

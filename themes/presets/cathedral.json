@@ -1,0 +1,9 @@
+{
+  "id": "cathedral",
+  "name": "Cathedral",
+  "category": "faith",
+  "description": "A stained-glass rose window glowing above golden shafts of cathedral light.",
+  "background": "cathedral-light",
+  "object": "rose-window",
+  "priority": 0
+}

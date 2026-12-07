@@ -1,0 +1,11 @@
+{
+  "id": "summer-sunset",
+  "kind": "background",
+  "name": "Summer Sunset",
+  "category": "season",
+  "tags": ["summer", "sunset", "ocean", "palms", "beach"],
+  "description": "A golden sun melting into the sea between palm silhouettes; the glitter path dances with the music.",
+  "accent": "#ff8a4c",
+  "ui": { "text": "#ffffff", "scrim": 0.45 },
+  "cost": "medium"
+}

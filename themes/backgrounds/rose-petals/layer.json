@@ -1,0 +1,11 @@
+{
+  "id": "rose-petals",
+  "kind": "background",
+  "name": "Rose Petals",
+  "category": "holiday",
+  "tags": ["valentines", "love", "roses", "romantic"],
+  "description": "Velvety rose petals tumbling through a candlelit wine-dark haze of soft bokeh hearts.",
+  "accent": "#ff5a7a",
+  "ui": { "text": "#fff1f3", "scrim": 0.5 },
+  "cost": "medium"
+}

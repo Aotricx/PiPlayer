@@ -1,0 +1,10 @@
+{
+  "id": "star-of-bethlehem",
+  "kind": "object",
+  "name": "Star of Bethlehem",
+  "category": "faith",
+  "tags": ["christian", "christmas", "epiphany", "star", "light"],
+  "description": "A faceted, radiant eight-pointed star whose long lower ray points down to the manger; rays grow with the bass and glints run along them with the highs.",
+  "accent": "#ffd27a",
+  "cost": "low"
+}

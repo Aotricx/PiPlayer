@@ -1,0 +1,15 @@
+{
+  "id": "epiphany",
+  "name": "Epiphany",
+  "category": "faith-holiday",
+  "description": "The Magi follow the star across the desert to worship the newborn King.",
+  "background": "magi-desert",
+  "object": "star-of-bethlehem",
+  "when": [
+    {
+      "from": "01-06",
+      "to": "01-06"
+    }
+  ],
+  "priority": 0
+}

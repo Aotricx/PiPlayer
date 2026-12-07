@@ -1,0 +1,10 @@
+{
+  "id": "celtic-cross",
+  "kind": "object",
+  "name": "Celtic Cross",
+  "category": "faith",
+  "tags": ["christian", "cross", "celtic", "irish", "knotwork", "gold"],
+  "description": "A gold Celtic cross with emerald-inlaid interlace knotwork; light runs along the knots to the music.",
+  "accent": "#2fbf71",
+  "cost": "medium"
+}

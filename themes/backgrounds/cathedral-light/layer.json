@@ -1,0 +1,11 @@
+{
+  "id": "cathedral-light",
+  "kind": "background",
+  "name": "Cathedral Light",
+  "category": "faith",
+  "tags": ["christian", "cathedral", "church", "god rays", "gothic", "light"],
+  "description": "Golden shafts of light pour through tall gothic windows into a quiet stone nave; dust motes catch the light on every beat.",
+  "accent": "#ffc874",
+  "ui": { "text": "#fff6e8", "scrim": 0.45 },
+  "cost": "medium"
+}

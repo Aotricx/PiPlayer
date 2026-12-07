@@ -1,0 +1,11 @@
+{
+  "id": "calvary-dusk",
+  "kind": "background",
+  "name": "Calvary at Dusk",
+  "category": "faith",
+  "tags": ["christian", "calvary", "golgotha", "three crosses", "sunset", "dusk"],
+  "description": "Three small crosses on a hill against a crimson dusk, rays fanning up through streaked cloud; the afterglow swells with the music.",
+  "accent": "#ff6a3d",
+  "ui": { "text": "#ffffff", "scrim": 0.45 },
+  "cost": "medium"
+}

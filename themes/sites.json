@@ -1,0 +1,13 @@
+[
+  {"id":"ytmusic","label":"YouTube Music","url":"https://music.youtube.com","color":"#ff0033"},
+  {"id":"spotify","label":"Spotify","url":"https://open.spotify.com","color":"#1ed760"},
+  {"id":"apple-music","label":"Apple Music","url":"https://music.apple.com","color":"#fa243c"},
+  {"id":"amazon-music","label":"Amazon Music","url":"https://music.amazon.com","color":"#25d1da"},
+  {"id":"soundcloud","label":"SoundCloud","url":"https://soundcloud.com","color":"#ff5500"},
+  {"id":"pandora","label":"Pandora","url":"https://www.pandora.com","color":"#3668ff"},
+  {"id":"tidal","label":"Tidal","url":"https://listen.tidal.com","color":"#ffffff"},
+  {"id":"deezer","label":"Deezer","url":"https://www.deezer.com","color":"#a238ff"},
+  {"id":"youtube","label":"YouTube","url":"https://www.youtube.com","color":"#ff0033"},
+  {"id":"bandcamp","label":"Bandcamp","url":"https://bandcamp.com","color":"#1da0c3"},
+  {"id":"radio-garden","label":"Radio Garden","url":"https://radio.garden","color":"#0ac05d"}
+]

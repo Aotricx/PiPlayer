@@ -1,0 +1,11 @@
+{
+  "id": "nebula-orb",
+  "kind": "object",
+  "name": "Nebula Orb",
+  "category": "classic",
+  "tags": ["space", "nebula"],
+  "description": "A violet and blue nebula that swells with the music.",
+  "accent": "#8866ff",
+  "cost": "medium",
+  "builtin": true
+}

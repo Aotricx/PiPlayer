@@ -1,0 +1,11 @@
+{
+  "id": "rain-window",
+  "kind": "background",
+  "name": "Rain Window",
+  "category": "mood",
+  "tags": ["rain", "window", "bokeh", "city", "lofi", "night"],
+  "description": "Raindrops slide down a window over the blurred lights of a city at night; the lights breathe with the music.",
+  "accent": "#ffb36b",
+  "ui": { "text": "#ffffff", "scrim": 0.45 },
+  "cost": "medium"
+}

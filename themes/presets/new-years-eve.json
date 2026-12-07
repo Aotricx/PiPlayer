@@ -1,0 +1,15 @@
+{
+  "id": "new-years-eve",
+  "name": "New Year's Eve",
+  "category": "holiday",
+  "description": "Fireworks over the city as the clock sweeps toward midnight.",
+  "background": "fireworks-night",
+  "object": "clock-countdown",
+  "when": [
+    {
+      "from": "12-31",
+      "to": "12-31"
+    }
+  ],
+  "priority": 0
+}

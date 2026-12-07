@@ -1,0 +1,15 @@
+{
+  "id": "juneteenth",
+  "name": "Juneteenth",
+  "category": "holiday",
+  "description": "A radiant star of freedom with celebration fireworks.",
+  "background": "fireworks-night",
+  "object": "freedom-star",
+  "when": [
+    {
+      "from": "06-19",
+      "to": "06-19"
+    }
+  ],
+  "priority": 0
+}

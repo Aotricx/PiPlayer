@@ -1,0 +1,10 @@
+{
+  "id": "eastertide",
+  "name": "Eastertide",
+  "category": "faith-holiday",
+  "description": "The fifty days of Easter joy: white lilies in golden glory.",
+  "background": "golden-glory",
+  "object": "easter-lilies",
+  "when": [ { "from": "easter+7", "to": "easter+38" } ],
+  "priority": 0
+}

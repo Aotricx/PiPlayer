@@ -1,0 +1,11 @@
+{
+  "id": "sealed-tomb",
+  "kind": "background",
+  "name": "Sealed Tomb",
+  "category": "faith",
+  "tags": ["christian", "holy saturday", "tomb", "night", "moon", "vigil"],
+  "description": "Holy Saturday night: the garden tomb sealed with its great stone and a Roman seal, under the Passover moon; a guard's torch flickers in the stillness.",
+  "accent": "#8fa6d6",
+  "ui": { "text": "#e9eef8", "scrim": 0.5 },
+  "cost": "medium"
+}

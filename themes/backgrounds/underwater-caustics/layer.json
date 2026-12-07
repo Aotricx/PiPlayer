@@ -1,0 +1,11 @@
+{
+  "id": "underwater-caustics",
+  "kind": "background",
+  "name": "Underwater Caustics",
+  "category": "nature",
+  "tags": ["water", "caustics", "lagoon", "tropical", "sand"],
+  "description": "Looking down into a turquoise lagoon: dancing caustic light over rippled sand, brightening with the bass.",
+  "accent": "#3fe0d0",
+  "ui": { "text": "#ffffff", "scrim": 0.5 },
+  "cost": "medium"
+}

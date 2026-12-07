@@ -1,0 +1,10 @@
+{
+  "id": "lotus-bloom",
+  "kind": "object",
+  "name": "Lotus Bloom",
+  "category": "abstract",
+  "tags": ["lotus", "flower", "bloom", "calm", "zen"],
+  "description": "A glowing lotus floating on still water; its petals open with the music and ripples spread on the beat.",
+  "accent": "#ff7fb0",
+  "cost": "medium"
+}

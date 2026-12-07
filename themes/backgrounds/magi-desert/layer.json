@@ -1,0 +1,11 @@
+{
+  "id": "magi-desert",
+  "kind": "background",
+  "name": "Magi Desert",
+  "category": "faith",
+  "tags": ["christian", "epiphany", "magi", "desert", "camels", "star"],
+  "description": "The Wise Men's caravan crossing the dunes at dusk beneath the star, three crowned riders on camels silhouetted against a rose and amber horizon.",
+  "accent": "#f0a868",
+  "ui": { "text": "#fff2e6", "scrim": 0.45 },
+  "cost": "medium"
+}

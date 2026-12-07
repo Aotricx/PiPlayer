@@ -1,0 +1,11 @@
+{
+  "id": "lava-lamp",
+  "kind": "background",
+  "name": "Lava Lamp",
+  "category": "mood",
+  "tags": ["lava lamp", "retro", "blobs", "groovy", "warm"],
+  "description": "Glossy wax blobs rise, merge and sink through glowing liquid; they swell gently with the bass.",
+  "accent": "#ff5a8a",
+  "ui": { "text": "#ffffff", "scrim": 0.5 },
+  "cost": "medium"
+}

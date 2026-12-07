@@ -1,0 +1,15 @@
+{
+  "id": "christmas-eve",
+  "name": "Christmas Eve",
+  "category": "faith-holiday",
+  "description": "O little town of Bethlehem: the star shines over the sleeping town on the holy night.",
+  "background": "bethlehem-night",
+  "object": "star-of-bethlehem",
+  "when": [
+    {
+      "from": "12-24",
+      "to": "12-24"
+    }
+  ],
+  "priority": 0
+}

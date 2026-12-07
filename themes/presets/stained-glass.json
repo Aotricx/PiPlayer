@@ -1,0 +1,9 @@
+{
+  "id": "stained-glass",
+  "name": "Stained Glass",
+  "category": "faith",
+  "description": "The Chi-Rho before a wall of jewel-coloured stained glass that brightens with the music.",
+  "background": "stained-glass-wall",
+  "object": "chi-rho",
+  "priority": 0
+}

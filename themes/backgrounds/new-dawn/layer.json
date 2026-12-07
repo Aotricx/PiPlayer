@@ -1,0 +1,11 @@
+{
+  "id": "new-dawn",
+  "kind": "background",
+  "name": "New Dawn",
+  "category": "holiday",
+  "tags": ["dawn", "sunrise", "hope", "mlk", "juneteenth", "light"],
+  "description": "A hopeful sunrise over layered misty hills; soft rays of light reach upward and shimmer with the music.",
+  "accent": "#ffc46b",
+  "ui": { "text": "#fff4e6", "scrim": 0.5 },
+  "cost": "medium"
+}

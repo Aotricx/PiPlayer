@@ -1,0 +1,15 @@
+{
+  "id": "veterans-day",
+  "name": "Veterans Day",
+  "category": "holiday",
+  "description": "The liberty torch held high over a solemn dusk of remembrance.",
+  "background": "memorial-dusk",
+  "object": "liberty-torch",
+  "when": [
+    {
+      "from": "11-11",
+      "to": "11-11"
+    }
+  ],
+  "priority": 0
+}

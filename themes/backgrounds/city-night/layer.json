@@ -1,0 +1,11 @@
+{
+  "id": "city-night",
+  "kind": "background",
+  "name": "City Night",
+  "category": "mood",
+  "tags": ["city", "skyline", "night", "urban", "lights"],
+  "description": "A skyline at blue hour: windows glow on and off, rooftop beacons blink and crown lights pulse with the spectrum.",
+  "accent": "#ffc35a",
+  "ui": { "text": "#ffffff", "scrim": 0.45 },
+  "cost": "medium"
+}

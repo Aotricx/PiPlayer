@@ -1,0 +1,9 @@
+{
+  "id": "synthwave",
+  "name": "Synthwave",
+  "category": "mood",
+  "description": "A neon spectrum ring rising over an 80s grid and striped sun.",
+  "background": "synthwave-grid",
+  "object": "spectrum-ring",
+  "priority": 0
+}

@@ -1,0 +1,11 @@
+{
+  "id": "candlelit-church",
+  "kind": "background",
+  "name": "Candlelit Church",
+  "category": "faith",
+  "tags": ["christian", "church", "candles", "advent", "night"],
+  "description": "A quiet nave at night: a golden apse, moonlit stained glass, banks of votive candles blooming into bokeh and a moonbeam full of drifting dust.",
+  "accent": "#e0a050",
+  "ui": { "text": "#fff4e0", "scrim": 0.5 },
+  "cost": "medium"
+}

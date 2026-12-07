@@ -1,0 +1,11 @@
+{
+  "id": "upper-room",
+  "kind": "background",
+  "name": "Upper Room",
+  "category": "faith",
+  "tags": ["christian", "holy thursday", "last supper", "lamplight", "night"],
+  "description": "The upper room on the night of the Last Supper: lamplit plaster walls under dark beams, the Passover moon in an arched window, a long table set below.",
+  "accent": "#f0a85a",
+  "ui": { "text": "#fff2e2", "scrim": 0.5 },
+  "cost": "medium"
+}

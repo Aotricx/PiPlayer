@@ -1,0 +1,11 @@
+{
+  "id": "aurora-night",
+  "kind": "background",
+  "name": "Aurora Night",
+  "category": "nature",
+  "tags": ["aurora", "northern lights", "night", "stars", "lake", "pines", "celtic"],
+  "description": "Green and violet curtains of the northern lights ripple over a starry sky, pine-fringed hills and a still mirroring lake.",
+  "accent": "#3dffa0",
+  "ui": { "text": "#ffffff", "scrim": 0.45 },
+  "cost": "medium"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "flower-meadow",
+  "kind": "background",
+  "name": "Flower Meadow",
+  "category": "holiday",
+  "tags": ["mothers-day", "spring", "flowers", "meadow", "butterflies"],
+  "description": "A spring meadow in soft morning light: hazy hills, poppies, daisies and cosmos swaying in a breeze that follows the music, with drifting pollen and butterflies.",
+  "accent": "#f08aa8",
+  "ui": { "text": "#ffffff", "scrim": 0.5 },
+  "cost": "medium"
+}

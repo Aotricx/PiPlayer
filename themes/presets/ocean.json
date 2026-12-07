@@ -1,0 +1,9 @@
+{
+  "id": "ocean",
+  "name": "Ocean",
+  "category": "mood",
+  "description": "A glowing plasma sphere drifting in the deep blue among sunbeams and bioluminescence.",
+  "background": "ocean-depths",
+  "object": "plasma-sphere",
+  "priority": 0
+}

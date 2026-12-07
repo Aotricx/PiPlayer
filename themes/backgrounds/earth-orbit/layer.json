@@ -1,0 +1,11 @@
+{
+  "id": "earth-orbit",
+  "kind": "background",
+  "name": "Earth Orbit",
+  "category": "holiday",
+  "tags": ["earth-day", "space", "moon", "earthrise", "stars"],
+  "description": "Earthrise from lunar orbit: a cratered lunar horizon under the Milky Way, the sun cresting the limb, stars that twinkle with the music.",
+  "accent": "#6fb6ff",
+  "ui": { "text": "#ffffff", "scrim": 0.5 },
+  "cost": "medium"
+}

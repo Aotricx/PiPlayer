@@ -1,0 +1,10 @@
+{
+  "id": "rose-window",
+  "kind": "object",
+  "name": "Rose Window",
+  "category": "faith",
+  "tags": ["christian", "cathedral", "stained glass", "rose window", "light"],
+  "description": "A twelve-fold Gothic rose window of jewel-toned stained glass; its petals and lancets glow with the music.",
+  "accent": "#3d6bff",
+  "cost": "medium"
+}

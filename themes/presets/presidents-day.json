@@ -1,0 +1,15 @@
+{
+  "id": "presidents-day",
+  "name": "Presidents' Day",
+  "category": "holiday",
+  "description": "A gilded liberty torch before a softly waving flag.",
+  "background": "stars-and-stripes",
+  "object": "liberty-torch",
+  "when": [
+    {
+      "from": "nth:3:mon:02",
+      "to": "nth:3:mon:02"
+    }
+  ],
+  "priority": 0
+}

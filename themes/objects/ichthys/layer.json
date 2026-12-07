@@ -1,0 +1,10 @@
+{
+  "id": "ichthys",
+  "kind": "object",
+  "name": "Ichthys",
+  "category": "faith",
+  "tags": ["christian", "ichthys", "fish", "water", "gold"],
+  "description": "The ancient sign of the fish drawn in luminous gold, filled with shimmering water caustics and rising bubbles of light; ripples spread on the beat.",
+  "accent": "#3fd0e0",
+  "cost": "medium"
+}

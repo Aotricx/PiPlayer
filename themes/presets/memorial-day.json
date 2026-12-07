@@ -1,0 +1,15 @@
+{
+  "id": "memorial-day",
+  "name": "Memorial Day",
+  "category": "holiday",
+  "description": "A quiet gold star over a field of remembrance at dusk.",
+  "background": "memorial-dusk",
+  "object": "freedom-star",
+  "when": [
+    {
+      "from": "nth:-1:mon:05",
+      "to": "nth:-1:mon:05"
+    }
+  ],
+  "priority": 0
+}

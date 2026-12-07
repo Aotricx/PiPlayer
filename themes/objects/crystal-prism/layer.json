@@ -1,0 +1,10 @@
+{
+  "id": "crystal-prism",
+  "kind": "object",
+  "name": "Crystal Prism",
+  "category": "abstract",
+  "tags": ["prism", "rainbow", "light", "crystal", "glass"],
+  "description": "A glass prism splits a beam of white light into a rainbow whose colours pulse with the spectrum.",
+  "accent": "#9fd8ff",
+  "cost": "low"
+}

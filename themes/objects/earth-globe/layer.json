@@ -1,0 +1,10 @@
+{
+  "id": "earth-globe",
+  "kind": "object",
+  "name": "Earth Globe",
+  "category": "holiday",
+  "tags": ["earth-day", "earth", "planet", "space", "nature"],
+  "description": "Our blue planet turning slowly in sunlight: oceans that glint, drifting clouds, city lights on the night side and an atmosphere that breathes with the bass.",
+  "accent": "#4fa8ff",
+  "cost": "medium"
+}

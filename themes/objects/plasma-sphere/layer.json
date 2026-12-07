@@ -1,0 +1,10 @@
+{
+  "id": "plasma-sphere",
+  "kind": "object",
+  "name": "Plasma Sphere",
+  "category": "abstract",
+  "tags": ["plasma", "lightning", "electric", "globe", "neon"],
+  "description": "A glass plasma globe whose electric filaments crackle to the glass with the music.",
+  "accent": "#e05bff",
+  "cost": "medium"
+}

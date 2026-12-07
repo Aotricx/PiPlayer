@@ -1,0 +1,9 @@
+{
+  "id": "galaxy",
+  "name": "Galaxy",
+  "category": "space",
+  "description": "The classic nebula orb at the heart of a turning spiral galaxy.",
+  "background": "galaxy-spiral",
+  "object": "nebula-orb",
+  "priority": 0
+}

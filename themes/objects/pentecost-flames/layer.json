@@ -1,0 +1,10 @@
+{
+  "id": "pentecost-flames",
+  "kind": "object",
+  "name": "Pentecost Flames",
+  "category": "faith",
+  "tags": ["christian", "pentecost", "holy spirit", "dove", "fire"],
+  "description": "The Holy Spirit descends as a radiant dove; seven tongues of fire dance beneath it, each leaping with its own band of the music.",
+  "accent": "#ff6a2a",
+  "cost": "medium"
+}

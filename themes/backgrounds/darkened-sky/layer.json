@@ -1,0 +1,11 @@
+{
+  "id": "darkened-sky",
+  "kind": "background",
+  "name": "Darkened Sky",
+  "category": "faith",
+  "tags": ["christian", "good friday", "storm", "eclipse", "solemn", "lent"],
+  "description": "Darkness over all the land: a slow storm churns around an eclipsed sun, distant lightning answering the beat.",
+  "accent": "#9aa7c7",
+  "ui": { "text": "#e6e9f2", "scrim": 0.5 },
+  "cost": "medium"
+}

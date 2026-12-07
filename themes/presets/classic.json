@@ -1,0 +1,8 @@
+{
+  "id": "classic",
+  "name": "Classic",
+  "category": "classic",
+  "description": "The original PiPlayer nebula orb against a twinkling starfield.",
+  "background": "starfield",
+  "object": "nebula-orb"
+}

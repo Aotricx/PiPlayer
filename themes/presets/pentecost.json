@@ -1,0 +1,10 @@
+{
+  "id": "pentecost",
+  "name": "Pentecost",
+  "category": "faith-holiday",
+  "description": "The Spirit descends as a dove with tongues of fire, in a mighty rushing wind.",
+  "background": "rushing-wind",
+  "object": "pentecost-flames",
+  "when": [ { "from": "easter+49", "to": "easter+50" } ],
+  "priority": 0
+}

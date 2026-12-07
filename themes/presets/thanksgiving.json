@@ -1,0 +1,15 @@
+{
+  "id": "thanksgiving",
+  "name": "Thanksgiving",
+  "category": "holiday",
+  "description": "An autumn harvest wreath over golden fields at sunset.",
+  "background": "harvest-field",
+  "object": "harvest-wreath",
+  "when": [
+    {
+      "from": "nth:4:thu:11",
+      "to": "nth:4:thu:11+1"
+    }
+  ],
+  "priority": 0
+}

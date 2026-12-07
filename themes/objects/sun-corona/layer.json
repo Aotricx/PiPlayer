@@ -1,0 +1,10 @@
+{
+  "id": "sun-corona",
+  "kind": "object",
+  "name": "Sun Corona",
+  "category": "space",
+  "tags": ["sun", "solar", "corona", "flare", "fire"],
+  "description": "A boiling sun whose corona streams with the spectrum and throws looping prominences on the beat.",
+  "accent": "#ffb03a",
+  "cost": "medium"
+}

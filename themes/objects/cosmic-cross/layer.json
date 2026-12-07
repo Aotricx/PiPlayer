@@ -1,0 +1,10 @@
+{
+  "id": "cosmic-cross",
+  "kind": "object",
+  "name": "Cosmic Cross",
+  "category": "faith",
+  "tags": ["christian", "cross", "space", "stars", "nebula", "light"],
+  "description": "A cross of starlight and nebular gas radiating soft rays, circled by orbiting points of light that pulse with the music.",
+  "accent": "#9db8ff",
+  "cost": "medium"
+}

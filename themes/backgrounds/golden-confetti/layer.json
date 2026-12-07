@@ -1,0 +1,11 @@
+{
+  "id": "golden-confetti",
+  "kind": "background",
+  "name": "Golden Confetti",
+  "category": "holiday",
+  "tags": ["confetti", "gold", "celebration", "new-year", "party", "bokeh"],
+  "description": "Gold, champagne and silver foil confetti tumbling through warm bokeh light; it flutters faster and glints brighter with the music.",
+  "accent": "#f0c46a",
+  "ui": { "text": "#fff6e6", "scrim": 0.5 },
+  "cost": "medium"
+}

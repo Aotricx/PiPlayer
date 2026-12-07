@@ -1,0 +1,11 @@
+{
+  "id": "desert-wilderness",
+  "kind": "background",
+  "name": "Desert Wilderness",
+  "category": "faith",
+  "tags": ["christian", "lent", "wilderness", "desert", "dusk", "solemn"],
+  "description": "Forty days in the wilderness: barren violet ridges at dusk, a pale sinking sun, drifting dust and the first stars.",
+  "accent": "#a48bb8",
+  "ui": { "text": "#efe8f4", "scrim": 0.5 },
+  "cost": "medium"
+}

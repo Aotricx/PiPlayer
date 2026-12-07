@@ -10,15 +10,15 @@ apt-cache show "$GLES_DEV" >/dev/null 2>&1 || GLES_DEV=libgles2-mesa-dev
 command -v systemctl >/dev/null || apt-get install -y --no-install-recommends systemd
 apt-get install -y --no-install-recommends \
     build-essential pkg-config \
-    libsdl2-dev libsdl2-ttf-dev libsdl2-image-dev "$GLES_DEV" libegl-dev libgbm-dev \
+    libsdl2-dev libsdl2-ttf-dev libsdl2-image-dev libjson-c-dev "$GLES_DEV" libegl-dev libgbm-dev \
     libgl1-mesa-dri libegl1 libgles2 libgbm1 libdrm2 \
     libwayland-egl1 libwayland-client0 libwayland-cursor0 libxkbcommon0 libdecor-0-0 \
     pulseaudio-utils fonts-inter fonts-dejavu-core fonts-droid-fallback
 
 install -d -m 0755 /opt/piplayer/orb
 read -rd "" -a SDL <<<"$(sdl2-config --cflags --libs)" || true
-gcc -O2 -Wall -Wextra -o /opt/piplayer/orb/piplayer-orb.new "$HERE/orb.c" \
-    "${SDL[@]}" -lSDL2_ttf -lSDL2_image -lGLESv2 -lm
+gcc -O2 -Wall -Wextra -o /opt/piplayer/orb/piplayer-orb.new "$HERE/orb.c" "$HERE/themes.c" "$HERE/holidays.c" \
+    "${SDL[@]}" -lSDL2_ttf -lSDL2_image -lGLESv2 -lEGL -ljson-c -lm
 mv -f /opt/piplayer/orb/piplayer-orb.new /opt/piplayer/orb/piplayer-orb
 chmod 0755 /opt/piplayer/orb/piplayer-orb
 

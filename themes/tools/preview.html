@@ -1,0 +1,130 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Theme Preview</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Inter,system-ui,sans-serif}
+  canvas{display:block;width:100vw;height:100vh}
+  #np{position:fixed;left:0;right:0;bottom:0;height:15vh;display:flex;align-items:center;gap:2vh;padding:0 4vw;box-sizing:border-box}
+  #np .art{width:10vh;height:10vh;border-radius:1vh;background:linear-gradient(135deg,#556,#223)}
+  #np .t{font-size:3.2vh;font-weight:500}
+  #np .a{font-size:2.4vh;opacity:.75}
+  #status{position:fixed;top:8px;left:8px;font:12px ui-monospace,monospace;color:#f66;white-space:pre-wrap;max-width:90vw}
+  #status.ok{color:#6f6;opacity:.6}
+</style></head>
+<body>
+<canvas id="c"></canvas>
+<div id="np"><div class="art"></div><div><div class="t">Song Title Here</div><div class="a">Artist Name — Album</div></div></div>
+<div id="status">loading…</div>
+<script src="preview-shader.js"></script>
+<script>
+/* PiPlayer theme preview (WebGL1 == GLES2 GLSL ES 1.00). Query params:
+   bg=<background id>  obj=<object id or none>  preset=<preset id>  t=<seconds: freeze time at t>   level=0..1 (fake music loudness, default .9)
+   playing=0|1      ui=0 (hide mock now-playing row)   date=YYYY-MM-DD   season=d,len   scale=0.2..1
+   Served from file:// (Chrome needs --allow-file-access-from-files) or any static server rooted at themes. */
+const Q = new URLSearchParams(location.search);
+const freeze = Q.has('t') ? parseFloat(Q.get('t')) : null;
+const level = Q.has('level') ? parseFloat(Q.get('level')) : 0.9;
+const playing = Q.has('playing') ? parseFloat(Q.get('playing')) : (level > 0 ? 1 : 0);
+const scale = Q.has('scale') ? parseFloat(Q.get('scale')) : 0.7;
+const statusEl = document.getElementById('status');
+if (Q.get('ui') === '0') document.getElementById('np').style.display = 'none';
+function fail(msg){ statusEl.className=''; statusEl.textContent = 'ERROR ' + msg; document.title = 'ERROR'; console.error(msg); }
+
+const cv = document.getElementById('c');
+const gl = cv.getContext('webgl', {antialias:false, preserveDrawingBuffer:true});
+
+function sh(type, src){ const s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){ const log=gl.getShaderInfoLog(s)||'';
+    throw new Error('compile failed (line numbers are in YOUR file):\n' + log.replace(/0:(\d+)/g,(m,n)=>'line '+(n-HEADER_LINES))); } return s; }
+
+async function getJSON(u){ const r = await fetch(u); if(!r.ok) throw new Error(u+' '+r.status); return r.json(); }
+async function loadLayer(kind, id){
+  if (!id || id==='none') return null;
+  const dir = `../${kind}s/${id}/`;
+  const meta = await getJSON(dir+'layer.json').catch(e=>{ throw new Error(kind+' '+id+': layer.json unreadable: '+e.message); });
+  if (meta.id !== id || meta.kind !== kind) throw new Error(`${kind} ${id}: layer.json id/kind mismatch`);
+  const url = meta.builtin ? `builtin/${id}.frag` : dir+'layer.frag';
+  const src = await fetch(url).then(response => {
+    if (!response.ok) throw new Error(response.status);
+    return response.text();
+  }).catch(() => { throw new Error(`${kind} ${id}: ${url} unreadable`); });
+  if (/^\s*#version|^\s*precision\s/m.test(src)) throw new Error(`${kind} ${id}: must not contain #version/precision (the engine adds them)`);
+  let prog;
+  try {
+    const vs = sh(gl.VERTEX_SHADER, 'attribute vec2 p; void main(){ gl_Position=vec4(p,0.,1.); }');
+    const fs = sh(gl.FRAGMENT_SHADER, HEADER + src);
+    prog = gl.createProgram(); gl.attachShader(prog,vs); gl.attachShader(prog,fs); gl.bindAttribLocation(prog,0,'p'); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('link: '+gl.getProgramInfoLog(prog));
+  } catch(e) { throw new Error(`${kind} ${id}: ${e.message}`); }
+  return {meta, prog};
+}
+async function main(){
+  let bgId = Q.get('bg'), objId = Q.get('obj'), preset = null;
+  try {
+    if (Q.get('preset')) { preset = await getJSON(`../presets/${Q.get('preset')}.json`); bgId = bgId || preset.background; objId = objId || preset.object; }
+    bgId = bgId || 'starfield'; objId = objId || 'none';
+    var bg = await loadLayer('background', bgId), obj = await loadLayer('object', objId);
+  } catch(e) { fail(e.message); return; }
+  const ui = (bg && bg.meta.ui) || {}; const np = document.getElementById('np');
+  np.style.color = ui.text || '#fff';
+  np.style.background = `linear-gradient(to top, rgba(0,0,0,${ui.scrim ?? 0.45}), rgba(0,0,0,0))`;
+  const accent = (obj && obj.meta.accent) || (bg && bg.meta.accent) || '#8866ff';
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  loadNoise(gl);
+  const spec = new Uint8Array(64*4), tex = gl.createTexture();
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  const d = Q.get('date') ? new Date(Q.get('date')+'T12:00:00') : new Date();
+  const se = (Q.get('season')||'-1,0').split(',').map(Number);
+  const hex = accent.replace('#',''); const ac=[0,2,4].map(i=>parseInt(hex.substr(i,2),16)/255);
+  const env = [0,0,0,0]; let beat = 0, last = null; const peak = new Float32Array(64);
+  const t0 = performance.now();
+  function setU(prog, W, H, t, cx, cy, sc){
+    gl.useProgram(prog); const U = n => gl.getUniformLocation(prog, n);
+    gl.uniform1i(U('uSpectrum'), 0); gl.uniform1i(U('uNoise'), 1);
+    gl.uniform4f(U('uDate'), d.getFullYear(), d.getMonth()+1, d.getDate(), d.getDay());
+    gl.uniform2f(U('uSeason'), se[0], se[1]||0); gl.uniform3f(U('uArtColor'), ac[0], ac[1], ac[2]);
+    gl.uniform2f(U('uRes'), W, H); gl.uniform2f(U('uCenter'), cx, cy); gl.uniform1f(U('uScale'), sc);
+    gl.uniform1f(U('uTime'), t % 3600);
+    gl.uniform1f(U('uBass'), env[0]); gl.uniform1f(U('uMid'), env[1]); gl.uniform1f(U('uHigh'), env[2]); gl.uniform1f(U('uEnergy'), env[3]);
+    gl.uniform1f(U('uBeat'), beat); gl.uniform1f(U('uBeatStrength'), beat > 0.005 ? level : 0); gl.uniform1f(U('uPlaying'), playing); gl.uniform1f(U('uDim'), Q.get('paused')==='1'?0.55:1.0);
+  }
+  function frame(now){
+    const W = Math.max(64, Math.round(innerWidth*devicePixelRatio*scale)), H = Math.max(64, Math.round(innerHeight*devicePixelRatio*scale));
+    if (cv.width!==W || cv.height!==H){ cv.width=W; cv.height=H; }
+    gl.viewport(0,0,W,H);
+    const t = freeze!==null ? freeze : (now-t0)/1000;
+    if (freeze!==null) { env.fill(0); beat=0; peak.fill(0); }
+    const steps = (freeze!==null || last===null) ? 120 : 1;
+    for (let s=steps-1; s>=0; s--) {
+      const tt = t - s/60, dt = 1/60, a = level>0 ? fakeSong(tt, level) : {bass:0,mid:0,high:0,kick:0};
+      const tg=[a.bass,a.mid,a.high,0.5*a.bass+0.3*a.mid+0.2*a.high], att=[.035,.05,.04,.10], rel=[.32,.28,.20,.60];
+      for (let i=0;i<4;i++){ const tc = tg[i]>env[i]?att[i]:rel[i]; env[i]+= (tg[i]-env[i])*(1-Math.exp(-dt/tc)); }
+      beat = Math.max(beat*Math.exp(-dt/0.19), a.kick>0.95?level:0);
+      for (let k=0;k<64;k++){ const x=k/63; const v = Math.min(1, (a.bass*Math.exp(-x*x*18) + a.mid*Math.exp(-(x-0.45)*(x-0.45)*14) + a.high*Math.exp(-(x-0.85)*(x-0.85)*20))*(0.85+0.15*Math.sin(k*1.7+tt*3)));
+        peak[k] = Math.max(v, peak[k]-dt*0.5); spec[k*4]=v*255; spec[k*4+1]=peak[k]*255; }
+    }
+    last = now;
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,64,1,0,gl.RGBA,gl.UNSIGNED_BYTE,spec);
+    gl.disable(gl.BLEND); gl.disable(gl.SCISSOR_TEST); gl.clearColor(0.01,0.01,0.03,1); gl.clear(gl.COLOR_BUFFER_BIT);
+    if (bg && bg.prog) { setU(bg.prog, W, H, t, 0, 0, 0); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); }
+    if (obj && obj.prog) {
+      const sc = 0.80*Math.min(W,H), cx = W/2, cy = 0.575*H;
+      gl.enable(gl.SCISSOR_TEST); gl.scissor(Math.floor(cx-sc/2), Math.floor(cy-sc/2), Math.ceil(sc), Math.ceil(sc));
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      setU(obj.prog, W, H, t, cx, cy, sc); gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+      if (Q.get('box')==='1') { gl.disable(gl.BLEND); gl.clearColor(1,0,0,1); [[0,0,1,sc],[sc-1,0,1,sc],[0,0,sc,1],[0,sc-1,sc,1]].forEach(([x,y,w,h])=>{ gl.scissor(Math.floor(cx-sc/2)+x, Math.floor(cy-sc/2)+y, w, h); gl.clear(gl.COLOR_BUFFER_BIT); }); }
+    }
+    const err = gl.getError(); if (err) { fail('GL error '+err); return; }
+    if (!statusEl.dataset.ok) { statusEl.dataset.ok=1; statusEl.className='ok'; statusEl.textContent = `OK bg=${bgId} obj=${objId}`; document.title='OK'; if (Q.get('ui')==='0') statusEl.style.display='none'; }
+    if (freeze === null) requestAnimationFrame(frame);
+  }
+  if (freeze !== null) addEventListener('resize', () => requestAnimationFrame(frame));
+  requestAnimationFrame(frame);
+}
+if (gl) main();
+else fail('no WebGL');
+</script>
+</body></html>

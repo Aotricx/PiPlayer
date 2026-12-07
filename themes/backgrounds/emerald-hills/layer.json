@@ -1,0 +1,11 @@
+{
+  "id": "emerald-hills",
+  "kind": "background",
+  "name": "Emerald Hills",
+  "category": "holiday",
+  "tags": ["st-patricks", "irish", "hills", "green", "summer", "landscape"],
+  "description": "Rolling patchwork hills at golden hour with mist in the valleys and grass that shimmers to the music (a rainbow appears in March).",
+  "accent": "#3fcf6e",
+  "ui": { "text": "#ffffff", "scrim": 0.5 },
+  "cost": "medium"
+}

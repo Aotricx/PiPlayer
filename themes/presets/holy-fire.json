@@ -1,0 +1,9 @@
+{
+  "id": "holy-fire",
+  "name": "Holy Fire",
+  "category": "faith",
+  "description": "The wooden cross wrapped in leaping red flame, blazing against the darkness of deep space.",
+  "background": "deep-space",
+  "object": "holy-fire-cross",
+  "priority": 0
+}

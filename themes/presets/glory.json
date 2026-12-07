@@ -1,0 +1,9 @@
+{
+  "id": "glory",
+  "name": "Glory",
+  "category": "faith",
+  "description": "The dove of the Holy Spirit descending through golden clouds and rays of glory.",
+  "background": "golden-glory",
+  "object": "holy-spirit-dove",
+  "priority": 0
+}

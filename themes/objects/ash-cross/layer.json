@@ -1,0 +1,10 @@
+{
+  "id": "ash-cross",
+  "kind": "object",
+  "name": "Ash Cross",
+  "category": "faith",
+  "tags": ["christian", "ash wednesday", "lent", "cross", "ashes", "embers"],
+  "description": "Remember that you are dust: a cross of charred wood and grey ash, its cracks smouldering, embers and ash flakes drifting up with the music.",
+  "accent": "#d0743a",
+  "cost": "medium"
+}

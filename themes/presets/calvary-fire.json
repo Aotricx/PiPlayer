@@ -1,0 +1,9 @@
+{
+  "id": "calvary-fire",
+  "name": "Calvary Fire",
+  "category": "faith",
+  "description": "The flaming cross rising over the hill of Calvary and its three crosses at dusk.",
+  "background": "calvary-dusk",
+  "object": "holy-fire-cross",
+  "priority": 0
+}

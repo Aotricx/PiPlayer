@@ -1,0 +1,10 @@
+{
+  "id": "beating-heart",
+  "kind": "object",
+  "name": "Beating Heart",
+  "category": "holiday",
+  "tags": ["valentines", "love", "heart"],
+  "description": "A glossy ruby heart with clear-coat highlights that beats lub-dub with the kick drum.",
+  "accent": "#ff3b5c",
+  "cost": "low"
+}

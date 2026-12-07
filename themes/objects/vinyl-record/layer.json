@@ -1,0 +1,10 @@
+{
+  "id": "vinyl-record",
+  "kind": "object",
+  "name": "Vinyl Record",
+  "category": "abstract",
+  "tags": ["vinyl", "record", "turntable", "retro", "lofi"],
+  "description": "A spinning record whose grooves catch the light, a tonearm that drops when music plays, and a label tinted by the album art.",
+  "accent": "#e8b46a",
+  "cost": "medium"
+}

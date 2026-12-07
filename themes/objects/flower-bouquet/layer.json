@@ -1,0 +1,10 @@
+{
+  "id": "flower-bouquet",
+  "kind": "object",
+  "name": "Flower Bouquet",
+  "category": "holiday",
+  "tags": ["mothers-day", "flowers", "roses", "spring", "love"],
+  "description": "A hand-tied bouquet of roses, peonies and tulips with a satin bow; blooms sway and breathe with the music and glow softly on the beat.",
+  "accent": "#f2859e",
+  "cost": "medium"
+}

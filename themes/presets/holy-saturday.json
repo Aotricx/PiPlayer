@@ -1,0 +1,10 @@
+{
+  "id": "holy-saturday",
+  "name": "Holy Saturday",
+  "category": "faith-holiday",
+  "description": "The vigil: candles keep watch before the sealed tomb under the Passover moon.",
+  "background": "sealed-tomb",
+  "object": "votive-candles",
+  "when": [ { "from": "easter-1", "to": "easter-1" } ],
+  "priority": 0
+}

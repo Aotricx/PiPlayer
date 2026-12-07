@@ -1,0 +1,11 @@
+{
+  "id": "deep-space",
+  "kind": "background",
+  "name": "Deep Space",
+  "category": "space",
+  "tags": ["space", "nebula", "stars", "christian", "heavens"],
+  "description": "Rich magenta and teal nebula clouds, drifting parallax stars and a soft light behind the centre; the gas breathes with the music.",
+  "accent": "#c06cff",
+  "ui": { "text": "#ffffff", "scrim": 0.45 },
+  "cost": "high"
+}

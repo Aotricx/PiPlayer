@@ -1,0 +1,15 @@
+{
+  "id": "earth-day",
+  "name": "Earth Day",
+  "category": "holiday",
+  "description": "Our blue planet turning, seen from orbit.",
+  "background": "earth-orbit",
+  "object": "earth-globe",
+  "when": [
+    {
+      "from": "04-22",
+      "to": "04-22"
+    }
+  ],
+  "priority": 0
+}

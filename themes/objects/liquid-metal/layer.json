@@ -1,0 +1,10 @@
+{
+  "id": "liquid-metal",
+  "kind": "object",
+  "name": "Liquid Metal",
+  "category": "abstract",
+  "tags": ["chrome", "metal", "liquid", "blob", "3d"],
+  "description": "A floating chrome droplet that ripples and bulges with the bass, reflecting a softly lit studio.",
+  "accent": "#c8d6ff",
+  "cost": "high"
+}

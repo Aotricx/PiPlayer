@@ -1,0 +1,10 @@
+{
+  "id": "trinity-sunday",
+  "name": "Trinity Sunday",
+  "category": "faith-holiday",
+  "description": "Three in one: the trinity knot in light among the clouds of heaven.",
+  "background": "ascension-clouds",
+  "object": "trinity-knot",
+  "when": [ { "from": "easter+56", "to": "easter+56" } ],
+  "priority": 0
+}

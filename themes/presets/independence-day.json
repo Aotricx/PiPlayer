@@ -1,0 +1,15 @@
+{
+  "id": "independence-day",
+  "name": "Independence Day",
+  "category": "holiday",
+  "description": "The liberty torch blazing amid red, white and blue fireworks.",
+  "background": "fireworks-night",
+  "object": "liberty-torch",
+  "when": [
+    {
+      "from": "07-03",
+      "to": "07-04"
+    }
+  ],
+  "priority": 0
+}

@@ -3,7 +3,7 @@
 set -e
 cd /tmp || exit 1
 read -rd "" -a SDL <<<"$(sdl2-config --cflags --libs)" || true
-gcc -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer -o orb_asan /src/orb.c "${SDL[@]}" -lSDL2_ttf -lSDL2_image -lGLESv2 -lm
+gcc -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer -o orb_asan /src/orb.c /src/themes.c /src/holidays.c "${SDL[@]}" -lSDL2_ttf -lSDL2_image -lGLESv2 -lEGL -ljson-c -lm
 export ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1
 rm -rf fz && mkdir -p fz
 python3 - <<'PY'

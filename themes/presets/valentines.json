@@ -1,0 +1,15 @@
+{
+  "id": "valentines",
+  "name": "Valentine's Day",
+  "category": "holiday",
+  "description": "A glossy beating heart amid drifting rose petals.",
+  "background": "rose-petals",
+  "object": "beating-heart",
+  "when": [
+    {
+      "from": "02-14",
+      "to": "02-14"
+    }
+  ],
+  "priority": 0
+}

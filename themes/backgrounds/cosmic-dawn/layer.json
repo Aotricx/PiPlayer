@@ -1,0 +1,11 @@
+{
+  "id": "cosmic-dawn",
+  "kind": "background",
+  "name": "Cosmic Dawn",
+  "category": "space",
+  "tags": ["space", "sunrise", "planet", "orbit", "dawn", "light", "christian"],
+  "description": "Sunrise from orbit: a star breaks over a dark world's limb and ignites its thin atmosphere, beneath a faint nebula; the light swells with the music.",
+  "accent": "#ffb45c",
+  "ui": { "text": "#ffffff", "scrim": 0.45 },
+  "cost": "medium"
+}

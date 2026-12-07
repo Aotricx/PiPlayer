@@ -1,0 +1,12 @@
+{
+  "id": "starfield",
+  "kind": "background",
+  "name": "Starfield",
+  "category": "classic",
+  "tags": ["space", "stars"],
+  "description": "Fine twinkling stars with occasional shooting stars.",
+  "accent": "#91b8ff",
+  "ui": {"text": "#ffffff", "scrim": 0.45},
+  "cost": "low",
+  "builtin": true
+}

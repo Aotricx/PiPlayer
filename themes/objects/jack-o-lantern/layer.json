@@ -1,0 +1,10 @@
+{
+  "id": "jack-o-lantern",
+  "kind": "object",
+  "name": "Jack-o'-Lantern",
+  "category": "holiday",
+  "tags": ["halloween", "pumpkin", "candle", "autumn"],
+  "description": "A friendly carved pumpkin lit from inside by a candle that flickers and swells with the bass.",
+  "accent": "#ff8a1e",
+  "cost": "medium"
+}

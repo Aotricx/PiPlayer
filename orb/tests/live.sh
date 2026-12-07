@@ -2,7 +2,7 @@
 # Inside orbdev: run the real loop (offscreen driver) with a fake parec; verify audio path, retry, SIGTERM.
 cd /tmp || exit 1
 read -rd "" -a SDL <<<"$(sdl2-config --cflags --libs)" || true
-gcc -O2 -o orb /src/orb.c "${SDL[@]}" -lSDL2_ttf -lSDL2_image -lGLESv2 -lm
+gcc -O2 -o orb /src/orb.c /src/themes.c /src/holidays.c "${SDL[@]}" -lSDL2_ttf -lSDL2_image -lGLESv2 -lEGL -ljson-c -lm
 mkdir -p fakebin && cat > fakebin/parec <<'PY'
 #!/usr/bin/python3
 import sys, struct, math, time

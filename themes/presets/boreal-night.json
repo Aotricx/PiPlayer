@@ -1,0 +1,9 @@
+{
+  "id": "boreal-night",
+  "name": "Boreal Night",
+  "category": "space",
+  "description": "A spiral galaxy of particles rising over misty northern pines and a faint aurora.",
+  "background": "northern-forest",
+  "object": "particle-galaxy",
+  "priority": 0
+}

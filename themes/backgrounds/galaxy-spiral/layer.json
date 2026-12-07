@@ -1,0 +1,11 @@
+{
+  "id": "galaxy-spiral",
+  "kind": "background",
+  "name": "Spiral Galaxy",
+  "category": "space",
+  "tags": ["space", "galaxy", "spiral", "stars", "cosmos"],
+  "description": "A grand spiral galaxy turns slowly around the centre: blue arms, pink star-forming nebulae, dark dust lanes and a golden core that pulses with the bass.",
+  "accent": "#8fb0ff",
+  "ui": { "text": "#ffffff", "scrim": 0.45 },
+  "cost": "medium"
+}

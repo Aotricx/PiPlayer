@@ -1,0 +1,9 @@
+{
+  "id": "black-hole",
+  "name": "Black Hole",
+  "category": "space",
+  "description": "A black hole and its blazing accretion disk among the stars.",
+  "background": "deep-space",
+  "object": "black-hole",
+  "priority": 0
+}

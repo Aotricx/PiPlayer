@@ -1,0 +1,10 @@
+{
+  "id": "easter-lilies",
+  "kind": "object",
+  "name": "Easter Lilies",
+  "category": "faith",
+  "tags": ["christian", "easter", "lily", "flowers", "resurrection"],
+  "description": "A bouquet of white trumpet lilies with golden stamens in a warm halo; the blooms breathe with the bass and pollen-light rises with the highs.",
+  "accent": "#ffd27a",
+  "cost": "medium"
+}

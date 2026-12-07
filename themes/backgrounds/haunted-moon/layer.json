@@ -1,0 +1,11 @@
+{
+  "id": "haunted-moon",
+  "kind": "background",
+  "name": "Haunted Moon",
+  "category": "holiday",
+  "tags": ["halloween", "moon", "bats", "spooky", "autumn"],
+  "description": "A huge harvest moon behind drifting clouds, a hilltop haunted house with flickering windows, twisted trees, bats and low violet fog.",
+  "accent": "#ff8a1e",
+  "ui": { "text": "#ffe9d0", "scrim": 0.5 },
+  "cost": "medium"
+}

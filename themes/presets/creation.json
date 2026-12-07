@@ -1,0 +1,9 @@
+{
+  "id": "creation",
+  "name": "Creation",
+  "category": "faith",
+  "description": "“Let there be light”: light breaking through the storm over the dark waters.",
+  "background": "creation",
+  "object": "none",
+  "priority": 0
+}

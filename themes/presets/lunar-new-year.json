@@ -1,0 +1,15 @@
+{
+  "id": "lunar-new-year",
+  "name": "Lunar New Year",
+  "category": "holiday",
+  "description": "A glowing red paper lantern among strings of festival lanterns.",
+  "background": "red-lanterns",
+  "object": "paper-lantern",
+  "when": [
+    {
+      "from": "lunarny",
+      "to": "lunarny+2"
+    }
+  ],
+  "priority": 0
+}

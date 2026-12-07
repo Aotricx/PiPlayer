@@ -1,0 +1,10 @@
+{
+  "id": "trinity-knot",
+  "kind": "object",
+  "name": "Trinity Knot",
+  "category": "faith",
+  "tags": ["christian", "trinity", "triquetra", "celtic", "light"],
+  "description": "Three in one: a triquetra interwoven with a circle, drawn in ribbons of living light that flow and brighten with the music.",
+  "accent": "#ffe08a",
+  "cost": "medium"
+}

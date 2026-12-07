@@ -1,0 +1,10 @@
+{
+  "id": "holy-thursday",
+  "name": "Holy Thursday",
+  "category": "faith-holiday",
+  "description": "The Last Supper: the cup and the broken bread by candlelight in the upper room.",
+  "background": "upper-room",
+  "object": "chalice",
+  "when": [ { "from": "easter-3", "to": "easter-3" } ],
+  "priority": 0
+}

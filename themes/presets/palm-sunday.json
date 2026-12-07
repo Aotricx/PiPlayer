@@ -1,0 +1,10 @@
+{
+  "id": "palm-sunday",
+  "name": "Palm Sunday",
+  "category": "faith-holiday",
+  "description": "Hosanna! Palm branches before the golden gate of Jerusalem.",
+  "background": "jerusalem-gate",
+  "object": "palm-fronds",
+  "when": [ { "from": "easter-7", "to": "easter-7" } ],
+  "priority": 0
+}

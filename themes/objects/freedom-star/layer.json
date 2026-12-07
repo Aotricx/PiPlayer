@@ -1,0 +1,10 @@
+{
+  "id": "freedom-star",
+  "kind": "object",
+  "name": "Freedom Star",
+  "category": "holiday",
+  "tags": ["star", "freedom", "juneteenth", "memorial", "mlk", "honor"],
+  "description": "A faceted white-gold star inside a slowly turning nova burst; its fine rays reach out with the music.",
+  "accent": "#f3d79a",
+  "cost": "low"
+}
