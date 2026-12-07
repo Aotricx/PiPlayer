@@ -93,11 +93,23 @@ echo "global user wants:"; ls etc/systemd/user/*.wants 2>/dev/null | sed 's/^/  
 chk "units: orb enabled" test -L etc/systemd/system/multi-user.target.wants/piplayer-orb.service
 chk "units: AirPlay enabled" test -L etc/systemd/user/default.target.wants/piplayer-shairport.service
 echo "components: $(cat /stage/components)"
-for c in cast browser connect; do
+for c in cast themes control browser connect; do
   has $c || chk "$c: left out of COMPONENTS, so not installed" bash -c "! test -e opt/piplayer/$c"
 done
 if has cast; then
   chk "cast: unit enabled" test -L etc/systemd/user/default.target.wants/piplayer-cast.service
+fi
+if has themes; then
+  echo "== looks (themes)"
+  chk "themes: installed theme tree validates" chroot . python3 -B /opt/piplayer/themes/tools/validate.py --no-index
+  chk "themes: look helper installed" test -r opt/piplayer/themes/tools/lookctl.py
+  chk "themes: player owns look settings" bash -c '
+    for path in home/player/.config/piplayer home/player/.config/piplayer/look.json; do
+      [ "$(stat -c "%u:%g" "$path")" = "1000:1000" ] || exit 1
+    done'
+fi
+if has control; then
+  chk "control: piplayer-control installed + executable" test -x opt/piplayer/control/bin/piplayer-control
 fi
 if has connect; then
   echo "== connect (Spotify Connect + UPnP)"
@@ -111,7 +123,7 @@ if has connect; then
 fi
 if has browser; then
   echo "== browser mode"
-  chk "browser: scripts installed + executable" bash -c 'for f in piplayer-browser-session piplayer-browser-stop piplayer-session-apps piplayer-orb-overlay piplayer-mode piplayer-input piplayer-mpris-bridge piplayer-orb-host; do test -x opt/piplayer/browser/bin/$f || exit 1; done'
+  chk "browser: scripts installed + executable" bash -c 'for f in piplayer-browser-session piplayer-browser-stop piplayer-session-apps piplayer-orb-overlay piplayer-mode piplayer-input piplayer-mpris-bridge piplayer-orb-host piplayer-browser-diag; do test -x opt/piplayer/browser/bin/$f || exit 1; done'
   chk "browser: bash scripts parse" bash -c 'for f in piplayer-browser-session piplayer-browser-stop piplayer-session-apps piplayer-orb-overlay piplayer-mode; do bash -n opt/piplayer/browser/bin/$f || exit 1; done'
   chk "browser: python scripts compile" bash -c 'for f in piplayer-input piplayer-mpris-bridge piplayer-orb-host; do chroot . python3 -c "import sys; compile(open(sys.argv[1]).read(), sys.argv[1], \"exec\")" /opt/piplayer/browser/bin/$f || exit 1; done'
   chk "browser: chromium, labwc, swayidle, wayland-info, wlrctl, wtype installed" bash -c 'for b in chromium labwc swayidle wayland-info wlrctl wtype; do test -x usr/bin/$b || exit 1; done'
@@ -121,7 +133,7 @@ if has browser; then
   chk "browser: SDL2 can load Wayland (libwayland-egl, libxkbcommon)" bash -c 'chroot . ldconfig -p | grep -q libwayland-egl && chroot . ldconfig -p | grep -q libxkbcommon'
   chk "browser: orb binary installed" test -x opt/piplayer/orb/piplayer-orb
   chk "browser: chromium policy is valid JSON" jq -e . etc/chromium/policies/managed/piplayer.json
-  chk "browser: Orb button extension installed (manifest, scripts, icons)" bash -c 'cd opt/piplayer/browser/extension && jq -e ".manifest_version==3 and (.key|length>100)" manifest.json >/dev/null && test -s background.js && test -s content.js && test -s icons/16.png && test -s icons/128.png'
+  chk "browser: Menu extension installed (manifest, scripts, icons)" bash -c 'cd opt/piplayer/browser/extension && jq -e ".manifest_version==3 and (.key|length>100)" manifest.json >/dev/null && test -s service-worker.js && test -s content.js && test -s icons/16.png && test -s icons/128.png'
   chk "browser: native messaging host manifest for the extension's fixed ID" bash -c 'jq -e ".name==\"com.piplayer.orb\" and .path==\"/opt/piplayer/browser/bin/piplayer-orb-host\" and (.allowed_origins==[\"chrome-extension://kckafbaeffkpobofheokajphiaplkfof/\"])" etc/chromium/native-messaging-hosts/com.piplayer.orb.json'
   chk "browser: policy pins the extension to the toolbar" jq -e '.ExtensionSettings["kckafbaeffkpobofheokajphiaplkfof"].toolbar_pin=="force_pinned"' etc/chromium/policies/managed/piplayer.json
   chk "browser: session loads the extension (--load-extension)" grep -q -- '--load-extension=/opt/piplayer/browser/extension' opt/piplayer/browser/bin/piplayer-session-apps

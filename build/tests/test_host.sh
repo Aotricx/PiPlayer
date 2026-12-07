@@ -25,7 +25,7 @@ config() { # config <file> [extra line...]
 lib() { # lib <config> -> validates and prints the resulting component list
   bash -c '. "$1/build/lib.sh"; pp_load_config "$2"; pp_validate >/dev/null 2>&1 || exit 1; echo "$PP_COMPONENTS"' _ "$REPO" "$1"
 }
-ALL="audio cast orb browser connect"
+ALL="audio cast orb themes control browser connect"
 config "$T/default.env"
 [ "$(lib "$T/default.env")" = "$ALL" ] && pass "COMPONENTS defaults to everything" || fail "COMPONENTS default (got '$(lib "$T/default.env")')"
 config "$T/empty.env" "COMPONENTS="

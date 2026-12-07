@@ -28,6 +28,7 @@ jobs:
           shellcheck -x -P SCRIPTDIR --severity=warning \
             piplayer build/*.sh build/tests/*.sh .github/scripts/*.sh \
             audio/install.sh cast/install.sh cast/bin/*.sh orb/install.sh audio/bin/piplayer-* \
+            themes/install.sh themes/tools/*.sh control/install.sh \
             connect/install.sh connect/bin/piplayer-* \
             browser/install.sh browser/bin/piplayer-{browser-session,browser-stop,mode,orb-overlay,session-apps}
       - name: shellcheck (test and media scripts)
@@ -46,7 +47,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        component: [audio, cast, orb, browser, connect]
+        component: [audio, cast, orb, themes, control, browser, connect]
     steps:
       - name: Bootstrap container
         run: apt-get update && apt-get install -y --no-install-recommends ca-certificates git
@@ -54,7 +55,11 @@ jobs:
       - name: Base setup (user, groups, piplayer.env)
         run: bash .github/scripts/prep-container.sh
       - name: Run installer
-        run: cd ${{ matrix.component }} && bash install.sh
+        # themes builds the renderer's thumbnail baker from ../orb when no orb is installed yet,
+        # so it gets the orb installer first (the image builder installs orb before themes too).
+        run: |
+          if [ "${{ matrix.component }}" = themes ]; then (cd orb && bash install.sh); fi
+          cd ${{ matrix.component }} && bash install.sh
       - name: audio tests (unit)
         if: matrix.component == 'audio'
         run: python3 -m unittest discover -v -s audio/tests -p 'test_*.py'
@@ -69,6 +74,19 @@ jobs:
           for f in src/*.js; do node --check "$f"; done
           node -e "import('yt-cast-receiver').then(m => { if (!m.Constants) process.exit(1); console.log('yt-cast-receiver loads'); })"
           which mpv
+      - name: cast control tests
+        if: matrix.component == 'cast'
+        run: |
+          cp -r cast/test /opt/piplayer/cast/test
+          cd /opt/piplayer/cast && node --test test/control.mjs
+      - name: themes tests (validator + look settings)
+        if: matrix.component == 'themes'
+        run: |
+          python3 -B themes/tools/validate.py --no-index
+          python3 -B -m unittest discover -v -s themes/tools -p 'test_*.py'
+      - name: control tests (unit)
+        if: matrix.component == 'control'
+        run: python3 -m unittest discover -v -s control/tests -p 'test_*.py'
       - name: connect tests (unit)
         if: matrix.component == 'connect'
         # connect/tests/container-stack.sh is a manual rig (PipeWire + real receivers on a network).
@@ -82,7 +100,7 @@ jobs:
         # browser-e2e job below.
         run: |
           cd browser/tests
-          dbus-run-session -- python3 -m unittest -v test_input test_mpris test_orb_host
+          dbus-run-session -- python3 -m unittest -v test_input test_mode test_mpris test_orb_host
       - name: orb tests (ASan/UBSan fuzz + snapshots)
         if: matrix.component == 'orb'
         run: |
@@ -90,12 +108,13 @@ jobs:
           ln -s "$GITHUB_WORKSPACE/orb" /src
           bash orb/tests/fuzz.sh
           bash orb/tests/snap.sh
+          make -C orb test
 
   browser-e2e:
     # Browser mode against the real units in a privileged systemd container (headless labwc +
     # Chromium): display hand-over, hotkeys, crash/hang fallbacks, screensaver, audio, now-playing
-    # and the profile surviving a restart, plus the Orb button extension (loaded, button on the page,
-    # a click and the toolbar icon reach the overlay through the native messaging host). About 7 minutes.
+    # and the profile surviving a restart, plus the Menu extension (loaded, button on the page,
+    # a click and the toolbar icon reach the menu through the native messaging host), URL launch and tab reuse. About 7 minutes.
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 20
     steps:

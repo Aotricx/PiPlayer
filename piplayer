@@ -7,9 +7,18 @@
 #   code      show the YouTube "Link with TV code" codes
 #   ssh       open a shell on the Pi
 #   reboot    reboot the Pi
+#   look      show the selected look, effective layers and today's Auto preset
+#   look bg=<id> obj=<id|none> auto=on|off   update one or more look settings
+#   look preset=<id>   set the preset's layers (add auto=off to pin them)
+#   looks     list background, visualizer and preset ids
+#   prev|next control the active source (prev restarts a track past 2 seconds)
 #   browser   switch the Pi to browser mode (Chromium + YouTube Music on the Pi's own screen)
+#   browser-diag  capture Pi browser GPU and system diagnostics
 #   orb       switch the Pi back to the plain orb
-#   deploy-browser  install/update browser mode and the matching orb on a running Pi, no reflash
+#   deploy-themes   install the theme library on a running Pi, no reflash
+#   deploy-control  install transport controls + the cast receiver's control socket, no reflash
+#   deploy-orb      install themes, rebuild the orb and restart it, no reflash
+#   deploy-browser  install/update themes, the matching orb and browser mode on a running Pi, no reflash
 #   build     build out/piplayer.img from config.env   (extra args: --config file)
 #   verify    check the built image against config.env
 #   flash     write out/piplayer.img to an SD card (macOS/Linux; or use Raspberry Pi Imager)
@@ -29,6 +38,23 @@ USER_UNITS='piplayer-cast piplayer-shairport piplayer-airplay-meta piplayer-bt-a
 # switch_to <unit>: hand the display over, wait up to 30 s, fail if the unit never became active
 switch_to() {
   "${SSH[@]}" "sudo systemctl start --no-block $1; for i in \$(seq 1 30); do s=\$(systemctl is-active $1); [ \"\$s\" = active ] && break; sleep 1; done; echo \"$1: \$s\"; [ \"\$s\" = active ]"
+}
+
+# [POST='cmd'] deploy_components <component>...: ship the component directories and run their installers
+# in order on the Pi (installers run as root there), then POST, all in one ssh session. themes builds its thumbnails with the renderer,
+# so its source is shipped along when orb isn't being installed too.
+deploy_components() {
+  local c ship=("$@") install=""
+  for c in "$@"; do
+    [ -f "$c/install.sh" ] || { echo "Missing $c/install.sh" >&2; return 1; }
+    if [ -z "$install" ]; then install="cd /tmp/piplayer-src/$c"; else install="$install && cd ../$c"; fi
+    install="$install && sudo bash install.sh"
+  done
+  case " $* " in *" themes "*) case " $* " in *" orb "*) ;; *) ship+=(orb);; esac;; esac
+  # COPYFILE_DISABLE / --no-xattrs: keep macOS metadata out of the archive
+  COPYFILE_DISABLE=1 tar --no-xattrs --exclude orb/tests --exclude orb/orb --exclude cast/node_modules \
+    --exclude __pycache__ --exclude .DS_Store -czf - "${ship[@]}" | "${SSH[@]}" \
+    "sudo rm -rf /tmp/piplayer-src && mkdir -p /tmp/piplayer-src && tar -C /tmp/piplayer-src -xzf - && $install${POST:+ && $POST}"
 }
 
 cmd="${1:-status}"; [ $# -gt 0 ] && shift
@@ -52,15 +78,27 @@ case "$cmd" in
   reboot)  "${SSH[@]}" "sudo reboot" || true ;;
   browser) switch_to piplayer-browser ;;
   orb)     switch_to piplayer-orb ;;
+  look|looks)
+    request="$cmd"
+    for arg in "$@"; do
+      [[ "$arg" =~ ^(bg|obj|auto|preset)=[a-z0-9-]+$ ]] || { printf 'Invalid look option: %s\n' "$arg" >&2; exit 2; }
+      request="$request $arg"
+    done
+    exec "${SSH[@]}" "python3 -B /opt/piplayer/themes/tools/lookctl.py $request" ;;
+  prev|next) exec "${SSH[@]}" "XDG_RUNTIME_DIR=/run/user/1000 /opt/piplayer/control/bin/piplayer-control $cmd" ;;
+  browser-diag) exec "${SSH[@]}" /opt/piplayer/browser/bin/piplayer-browser-diag ;;
+  deploy-themes) deploy_components themes ;;
+  deploy-control)
+    # the previous/next arrows need the control CLI and the cast receiver's control socket
+    POST="$U daemon-reload && $U restart piplayer-cast && $U is-active piplayer-cast" deploy_components cast control ;;
+  deploy-orb)
+    POST="sudo systemctl restart piplayer-orb && systemctl is-active piplayer-orb" deploy_components orb themes ;;
   deploy-browser)
-    # COPYFILE_DISABLE / --no-xattrs: keep macOS metadata out of the archive
-    COPYFILE_DISABLE=1 tar --no-xattrs --exclude orb/tests --exclude orb/orb --exclude __pycache__ -czf - orb browser | "${SSH[@]}" \
-      "sudo rm -rf /tmp/piplayer-src && mkdir -p /tmp/piplayer-src && tar -C /tmp/piplayer-src -xzf - && \
-       cd /tmp/piplayer-src/orb && sudo bash install.sh && cd ../browser && sudo bash install.sh && \
-       sudo systemctl daemon-reload && sudo systemctl start seatd && sudo systemctl restart piplayer-input && \
-       sudo systemctl restart piplayer-orb && systemctl is-active seatd piplayer-orb piplayer-input" ;;
+    POST="sudo systemctl daemon-reload && sudo systemctl start seatd && sudo systemctl restart piplayer-input && \
+       sudo systemctl restart piplayer-orb && systemctl is-active seatd piplayer-orb piplayer-input" \
+      deploy_components orb themes browser ;;
   build)   exec build/build.sh "$@" ;;
   verify)  exec build/verify-image.sh "$@" ;;
   flash)   exec build/flash.sh "$@" ;;
-  *)       sed -n '2,16p' "$0"; exit 1 ;;
+  *)       awk 'NR == 1 {next} /^#/ {print; next} {exit}' "$0"; exit 1 ;;
 esac

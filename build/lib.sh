@@ -28,7 +28,7 @@ pp_expand_tilde() { # leading ~ -> $HOME
 }
 
 # Every component, in install order. audio (the sound system) and orb (the screen) are required.
-PP_ALL_COMPONENTS="audio cast orb browser connect"
+PP_ALL_COMPONENTS="audio cast orb themes control browser connect"
 pp_has_component() { case " $PP_COMPONENTS " in *" $1 "*) return 0;; esac; return 1; }
 
 # pp_load_config <file>   -> sets PP_* variables (defaults applied). Missing file = all defaults.

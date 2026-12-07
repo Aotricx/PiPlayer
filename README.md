@@ -53,9 +53,12 @@ the Pi can switch to a real browser on its own screen.
   *Cast to device* and friends (audio only).
 - 🍏 **AirPlay** and 🔵 **Bluetooth speaker** modes, with now-playing metadata from both, so
   *any* app works too.
-- 🌐 **[Browser mode](#browser-mode).** Press any key on a USB keyboard and Chromium opens on the
-  Pi's screen at music.youtube.com. **F9** flips between the browser and the orb while the music
-  keeps playing, and if the browser ever crashes or hangs the orb comes back by itself.
+- 🎨 **[Looks, menu and controls](#looks-menu-and-controls).** Pick the visualizer and background
+  independently, or a preset. Holidays apply their own preset automatically. Strong beats give the
+  orb a short pulse, and on-screen arrows skip tracks.
+- 🌐 **[Browser mode](#browser-mode).** Choose a site from the orb's menu and Chromium opens on the
+  Pi's screen. **F9** or the **Menu** key opens the menu over the browser while the music keeps
+  playing, and if the browser ever crashes or hangs the orb comes back by itself.
 - 🔌 **Idle connection screen.** When nothing is playing, the orb lists every way to connect that is
   available right now, each with an icon, under the device name, host name and IP address.
 - ☝️ **One source at a time.** When Spotify, UPnP or YouTube casting starts, the other ones are
@@ -101,11 +104,49 @@ first boot (it expands the filesystem). Then:
 | **iPhone / iPad / Mac** | Choose **PiPlayer** as the AirPlay speaker |
 | **UPnP / DLNA apps** | Select the **PiPlayer** renderer and play audio to it |
 | **Anything else** | Pair with **PiPlayer** over Bluetooth (no PIN) |
-| **A keyboard on the Pi** | Press any key while the orb is showing to open [browser mode](#browser-mode) |
+| **A keyboard on the Pi** | Press any key while the orb is showing to open the menu, then pick a site to open [browser mode](#browser-mode) |
 
 > **Note:** TV codes only work from the phone apps; YouTube doesn't support them on computers.
 > Casting, Spotify and UPnP discovery need the phone and the Pi on the same network, and some
 > office or guest Wi-Fi networks block devices from seeing each other.
+
+## Looks, menu and controls
+
+Choose the **Visualizer** and **Background** independently. Pick **None** to show just the
+background, or choose a **Preset** to apply a pairing. **Auto holidays** starts enabled and applies
+the day's holiday preset when one is scheduled. Your own choices return outside those dates.
+
+On the main orb screen, press any key or click to open the menu. **YouTube Music** is first and
+already selected in **Listen**. Choose a site to open it in Chromium, or use the **Presets**,
+**Visualizer** and **Background** rows to change the look. The same menu opens over Chromium with
+**F9**, the keyboard **Menu** key, or the floating **Menu** button.
+
+The orb's look cards show still images. Select a card to open its live preview. Use **← / →** or
+the scroll wheel to browse the section, then choose **Apply** to save the look or **Back** to keep
+your current look.
+
+Quiet music keeps the orb mostly calm. The orb listens for kick onsets and gives strong beats a
+short pulse, while the continuous audio bands drive gentler movement. Text, cards and detailed look
+artwork render at the display's native resolution; fully live effects use a bilinearly upscaled
+half-resolution target. The V3D shader budget is checked for every stock pairing at 1680×1050 and
+1920×1080 (`make -C orb test`).
+
+While playing or paused, move the mouse to show **‹** and **›** for supported sources. **›** skips
+to the next track. **‹** restarts the track when it is more than two seconds in and goes to the
+previous track within the first two seconds. The arrows fade after three seconds without movement.
+
+| Command | What it does |
+|---|---|
+| `./piplayer look` | Show the saved look, active layers and today's Auto preset. |
+| `./piplayer looks` | List installed background, visualizer and preset IDs. |
+| `./piplayer look bg=starfield obj=none auto=off` | Change any of the named settings. Use `auto=on` to re-enable holiday switching. |
+| `./piplayer look preset=classic` | Save the preset's layers. Add `auto=off` to keep them through holidays. |
+| `./piplayer prev` / `./piplayer next` | Control the active source with the same behavior as the arrows. |
+| `./piplayer deploy-themes` / `./piplayer deploy-control` / `./piplayer deploy-orb` | Update the theme library, the controls or the orb on a running Pi without reflashing. |
+
+The shader, theme metadata and selection state are specified in [`themes/THEMES.md`](themes/THEMES.md).
+`python3 themes/tools/validate.py` checks the theme tree and regenerates the catalog for
+`themes/tools/gallery.html`.
 
 ## Browser mode
 
@@ -114,17 +155,18 @@ A real Chromium on the Pi's own screen, used with a USB keyboard and mouse and o
 
 | Do this | What happens |
 |---|---|
-| Press **any key** (or click) while the orb is showing | Browser mode starts (a few seconds). The idle screen offers it whenever a keyboard is plugged in. |
-| Click the **Orb** button (a small pill at the bottom-right of the page) or the orb icon in the toolbar | Same as F9, with the mouse: the orb appears over the browser and the music keeps playing. |
-| **F9** in the browser | The orb appears over the browser and the music keeps playing. Press **any key, click or move the mouse** to go back (**F9** again also works). After an Orb click it ignores input for about a second and a half, so your hand can move away. |
-| Leave the Pi alone for 5 minutes in the browser | The orb appears on its own as a screensaver. Any input returns to the browser. |
-| **Ctrl+F9**, **Ctrl+Alt+Backspace**, or close the window (**Alt+F4** or the ✕) | Leave browser mode, back to the plain orb. |
+| Choose a site from **Listen** in the orb menu | Opens the site in Chromium. If Chromium is already open, PiPlayer reuses a tab. |
+| Click the **Menu** pill or pinned toolbar icon, or press **F9** or the keyboard **Menu** key | Opens the native menu over the website while music keeps playing. |
+| Press **Esc**, click **Back to website**, or click outside the menu | Closes the menu and returns to the website. |
+| Leave the Pi alone for 5 minutes in the browser | The orb appears as a screensaver. Ordinary input returns to the website. F9 or the Menu key opens the menu. |
+| Choose **Exit browser**, press **Ctrl+F9** or **Ctrl+Alt+Backspace**, or close Chromium | Leave browser mode, back to the plain orb. |
 
 Browser mode is a second display session: the Pi still boots into the plain orb, and if the browser
 crashes or hangs it falls back to the orb by itself. Casting, AirPlay and Bluetooth keep working in
 browser mode, and the orb overlay shows what is playing. The browser tab is yours to control, so it
 isn't covered by [one source at a time](#spotify-upnp-and-one-source-at-a-time): pause a cast before
-playing something in the browser. `./piplayer browser` and `./piplayer orb` switch modes over SSH.
+playing something in the browser. `./piplayer browser` and `./piplayer orb` switch modes over SSH,
+and `./piplayer browser-diag` captures Chromium GPU status and Pi resource use.
 
 Optional settings in `/etc/piplayer/piplayer.env` on the Pi:
 
@@ -169,7 +211,7 @@ and the browser can't be paused this way and mix with whatever else is playing. 
 | `SSH_PUBKEY` | `~/.ssh/id_ed25519.pub` | Key-only SSH login for user `player` |
 | `PLAYER_PASSWORD` | *(empty = locked)* | Optional local password |
 | `EXTRA_CA_FILE` | — | Extra CA bundle trusted **only during the build**, for networks that inspect HTTPS |
-| `COMPONENTS` | *(everything)* | `audio cast orb browser connect`. `audio` and `orb` are required; leave out `cast` (YouTube), `browser` (browser mode) or `connect` (Spotify + UPnP) for a smaller image. |
+| `COMPONENTS` | *(everything)* | `audio cast orb themes control browser connect`. `audio` and `orb` are required; leave out `cast` (YouTube), `themes` (looks), `control` (skip arrows), `browser` (browser mode) or `connect` (Spotify + UPnP) for a smaller image. |
 
 To rename the device after flashing, edit `/etc/piplayer/piplayer.env` on the Pi and reboot.
 
@@ -181,9 +223,13 @@ To rename the device after flashing, edit `/etc/piplayer/piplayer.env` on the Pi
 ./piplayer restart   # restart the orb and the receivers (leaves a browser session alone)
 ./piplayer update    # update yt-dlp now (if YouTube playback suddenly breaks)
 ./piplayer code      # show the TV codes
+./piplayer look      # show the saved look (looks lists ids; look bg=... obj=... preset=... changes it)
+./piplayer prev      # previous track on the active source (next skips forward)
 ./piplayer browser   # switch the screen to browser mode
+./piplayer browser-diag     # capture Chromium GPU status and Pi resource use
 ./piplayer orb       # switch back to the plain orb
 ./piplayer deploy-browser   # install/update browser mode + the orb on a running Pi, no reflash
+./piplayer deploy-orb       # same for the orb and the themes (deploy-themes, deploy-control)
 ./piplayer ssh       # shell on the Pi
 ```
 
@@ -209,6 +255,8 @@ reasons behind each choice.
 
 ```
 orb/     C + SDL2 + GLES2 renderer, systemd unit, snapshot/fuzz tests
+themes/  backgrounds, visualizers, presets, holiday calendar and Listen sites, validator and gallery
+control/ transport command (prev/next/toggle) for the active source
 cast/    YouTube / YouTube Music cast receiver (Node), mpv player, yt-dlp updater
 audio/   PipeWire/WirePlumber config, AirPlay, Bluetooth sink + agent, metadata writers
 connect/ Spotify Connect (go-librespot) + UPnP/DLNA renderer (gmediarender), metadata writers, one-source arbiter
@@ -218,6 +266,10 @@ docs/    media and render script
 ```
 
 ## Development
+
+Run the unit tests from the repository root (`python3 -m unittest discover -s <component>/tests -p 'test_*.py'`
+for `audio`, `browser`, `connect`, `control` and `themes`; `node cast/test/control.mjs`; `make -C orb test` for the
+orb's resolver, beat and shader-budget tests).
 
 Each component has an idempotent `install.sh` that runs inside a plain `debian:trixie` arm64
 container, which is how CI tests them:
