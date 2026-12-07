@@ -14,6 +14,28 @@ chrome.runtime.onMessage.addListener((msg, sender, respond) => {
   return true;
 });
 
+// The start page can finish loading before the browser has registered this extension (a fast or cached
+// page right at launch, or a slow machine); declared content scripts only reach pages loaded afterwards,
+// and a tab list taken at worker start can still miss a page that is mid-navigation. So put the Menu pill
+// into the open tabs at worker start and into every page that finishes loading without it. content.js
+// ignores a second injection.
+const hasButton = () => !!document.getElementById('piplayer-orb-button');
+async function ensureButton(tabId) {
+  try {
+    const [res] = await chrome.scripting.executeScript({ target: { tabId }, func: hasButton });
+    if (!res?.result) await chrome.scripting.executeScript({ target: { tabId }, files: ['content.js'] });
+  } catch { /* not an injectable page, or the tab is gone */ }
+}
+chrome.tabs.onUpdated.addListener((tabId, info, tab) => {
+  if (info.status === 'complete' && /^https?:/.test(tab.url || '')) ensureButton(tabId);
+});
+const ensureAll = () => chrome.tabs.query({ url: ['http://*/*', 'https://*/*'] })
+  .then((tabs) => tabs.forEach((t) => ensureButton(t.id))).catch(() => {});
+// At launch the window and its first tab can appear a moment after the worker starts, and the page's
+// own load event can come before any listener exists, so look again a few times.
+ensureAll();
+for (const ms of [1000, 3000, 6000, 12000]) setTimeout(ensureAll, ms);
+
 async function openSite(url) {
   const destination = new URL(url);
   if (destination.protocol !== 'https:') throw new Error('Expected an HTTPS URL');
@@ -56,7 +78,7 @@ function connect() {
     if (chrome.runtime.lastError) console.warn('PiPlayer Listen:', chrome.runtime.lastError.message);
     setTimeout(connect, 3000);
   });
-  port.postMessage({ cmd: 'open', listen: true });
+  try { port.postMessage({ cmd: 'open', listen: true }); } catch { /* disconnected at once: onDisconnect retries */ }
 }
 chrome.runtime.onStartup.addListener(connect);
 connect();
