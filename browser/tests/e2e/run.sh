@@ -89,6 +89,18 @@ shot 03-back-to-browser
 key -k Menu; wait_for "Menu key opens the overlay" 25 menu_active
 click_at 15 15
 wait_for "clicking outside returns to Chromium" 10 overlay_down
+# Show orb: the orb over the still-running browser, dismissed only by Esc / Back
+stay_up() { pgrep -x piplayer-orb -a | grep -q -- "--overlay --stay"; }
+key -k F9; wait_for "F9 opens the menu again" 25 menu_active
+key -M shift -k Tab -k Tab -m shift; sleep 0.3; key -k Return   # first Listen site -> Exit -> Show orb
+wait_for "Show orb puts the orb over the browser" 15 stay_up
+menu_up && fail "menu left behind after Show orb" || pass "menu replaced by the orb"
+active piplayer-browser && pgrep -x chromium >/dev/null && pass "browser keeps running under Show orb" || fail "Show orb stopped the browser"
+sleep 2; key -k a; wl wlrctl pointer move 60 40; sleep 1
+stay_up && pass "ordinary input keeps Show orb up" || fail "Show orb dismissed by ordinary input"
+shot 03b-show-orb
+key -k Escape
+wait_for "Escape returns from Show orb to Chromium" 10 overlay_down
 kill "$keyboard_pid" 2>/dev/null
 
 fi

@@ -146,7 +146,8 @@ with the orb as a second Wayland client (`piplayer-orb --overlay`) started and s
   in browser mode, reacts to Ctrl+Alt+Backspace in case the compositor is unresponsive.
 - **Menu and screensaver.** labwc binds **F9** and the keyboard **Menu** key to the native overlay
   menu (`piplayer-orb-overlay menu`). Esc, *Back to website* or a click outside returns to the site;
-  *Exit browser* starts the direct orb. Ctrl+F9, Ctrl+Alt+Backspace, Alt+F4 and closing Chromium also
+  *Show orb* puts the orb over the browser (the site keeps playing; Esc returns to it);
+  *Exit browser* closes Chromium and starts the direct orb. Ctrl+F9, Ctrl+Alt+Backspace, Alt+F4 and closing Chromium also
   leave browser mode. `swayidle` shows the plain overlay as a screensaver after
   `PIPLAYER_BROWSER_IDLE_MIN` minutes, and ordinary input dismisses it.
 - **Menu extension.** A small Manifest V3 extension (`browser/extension/`, fixed ID

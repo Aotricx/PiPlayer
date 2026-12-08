@@ -61,6 +61,7 @@ typedef struct {
     const char *np_dir;
     const char *themes_dir, *background, *object, *resolve_date, *bake_thumbs, *menu_preview;
     int menu, arrows, check_layers;
+    int stay;          /* overlay without --menu: only Esc / Back dismisses it (Show orb), not any input */
     float fixed_scale; /* >0 disables adaptation */
 } opts_t;
 
@@ -2716,7 +2717,7 @@ static void shape(int W, int H, float x, float y, float w, float h, float radius
     draw_quad();
 }
 
-enum { CARD_SITE, CARD_BACK, CARD_EXIT, CARD_AUTO, CARD_PRESET, CARD_OBJECT, CARD_BACKGROUND };
+enum { CARD_SITE, CARD_BACK, CARD_ORB, CARD_EXIT, CARD_AUTO, CARD_PRESET, CARD_OBJECT, CARD_BACKGROUND };
 enum { MAX_CARDS = MAX_SITES + MAX_PRESETS + LAYER_KINDS * MAX_LAYERS + 4 };
 
 typedef struct {
@@ -2947,9 +2948,11 @@ static void menu_build(int W, int H) {
     int section = (int)fmaxf(18.f, s * 0.046f), subheading = (int)fmaxf(13.f, s * 0.032f);
     int y = 0;
     if (O.overlay) {
-        int w = (int)fminf(menu.width * 0.46f, s * 0.185f);
+        int w = (int)fminf((menu.width - 2 * menu.gap) / 3.f, s * 0.185f);
         int h = (int)fmaxf(menu.grid_hint.h + 12, s * 0.043f);
         add_card(CARD_BACK, 0, "Back to website", (SDL_Rect){menu.x, y, w, h});
+        /* The orb over the browser: the site keeps playing underneath. */
+        add_card(CARD_ORB, 0, "Show orb", (SDL_Rect){menu.x + (menu.width - w) / 2, y, w, h});
         add_card(CARD_EXIT, 0, "Exit browser", (SDL_Rect){menu.x + menu.width - w, y, w, h});
         y += h + menu.gap;
     }
@@ -3007,7 +3010,7 @@ static void menu_open(int W, int H, double now, int mouse) {
     menu.preview_after = now + 0.08;
     menu.modal = 0;
     menu.scroll = 0;
-    menu.focus = O.overlay ? 2 : 0;
+    menu.focus = O.overlay ? 3 : 0;   /* the first Listen site, after Back / Show orb / Exit */
     menu.hover = -1;
     menu.pointer = mouse;
 }
@@ -3064,6 +3067,14 @@ static int menu_select(int index, frame_t *f, double now) {
     const card_t *c = &menu.cards[index];
     look_t look = themes.look;
     if (c->kind == CARD_BACK) { g_quit = 1; return 1; }
+    if (c->kind == CARD_ORB) {
+        if (overlay_command) return 0;
+        /* Replaces this menu with the orb overlay; Chromium (and its audio) keeps running. */
+        pid_t pid = command_start("/opt/piplayer/browser/bin/piplayer-orb-overlay", "orb", NULL);
+        if (!pid) menu.error_until = now + 4.;
+        else overlay_command = pid;
+        return pid != 0;
+    }
     if (c->kind == CARD_SITE || c->kind == CARD_EXIT) {
         if (overlay_command) return 0;
         int exit_browser = c->kind == CARD_EXIT;
@@ -3489,7 +3500,7 @@ static void menu_prepare(void) {
         card_t *c = &menu.cards[i];
         if (c->kind == CARD_AUTO) continue;
         int inner = c->rect.w - 2 * (int)pad;
-        TTF_Font *font = c->kind == CARD_BACK || c->kind == CARD_EXIT ? f_small : f_label;
+        TTF_Font *font = c->kind == CARD_BACK || c->kind == CARD_ORB || c->kind == CARD_EXIT ? f_small : f_label;
         if (c->kind == CARD_SITE) {
             int hero = c->index == 0;
             inner -= (int)(site_icon_size(c, s) + pad * (hero ? 1.25f : 0.6f));
@@ -3583,7 +3594,7 @@ static int menu_draw(const frame_t *f, double now, GLuint output) {
             shape(W, H, ax, ay, 2.f * d, d, d * 0.5f, active ? accent : CARD_EDGE, 1.f, 0);
             shape(W, H, ax + (active ? d + 2 : 2), ay + 2, d - 4, d - 4, d * 0.5f - 2, WHITE, 0.98f, 0);
             ui_label(&menu.auto_sub, W, H, ax - pad - menu.auto_sub.w, r.y + (r.h - menu.auto_sub.h) * 0.5f);
-        } else if (c->kind == CARD_BACK || c->kind == CARD_EXIT) {
+        } else if (c->kind == CARD_BACK || c->kind == CARD_ORB || c->kind == CARD_EXIT) {
             tx = r.x + (r.w - c->title.w) * 0.5f;
         } else {
             int inset = card_inset();
@@ -3850,7 +3861,7 @@ static uint64_t drm_outputs(void) {
 
 static void usage(void) {
     fprintf(stderr, "usage: piplayer-orb [--windowed WxH] [--snapshot out.png --frames N] [--fake-audio [LEVEL|song|pad|kick|mix]]\n"
-                    "                    [--no-audio] [--nowplaying-dir DIR] [--scale S] [--overlay] [--menu]\n"
+                    "                    [--no-audio] [--nowplaying-dir DIR] [--scale S] [--overlay] [--menu] [--stay]\n"
                     "                    [--menu-preview preset:ID|object:ID|background:ID]\n"
                     "                    [--bake-thumbs DIR] [--record DIR [--fps N] [--seconds S]]\n");
 }
@@ -4099,6 +4110,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--object") && i + 1 < argc) O.object = argv[++i];
         else if (!strcmp(argv[i], "--resolve-date") && i + 1 < argc) O.resolve_date = argv[++i];
         else if (!strcmp(argv[i], "--menu")) O.menu = 1;
+        else if (!strcmp(argv[i], "--stay")) O.stay = 1;
         else if (!strcmp(argv[i], "--menu-preview") && i + 1 < argc) { O.menu = 1; O.menu_preview = argv[++i]; }
         else if (!strcmp(argv[i], "--bake-thumbs") && i + 1 < argc) O.bake_thumbs = argv[++i];
         else if (!strcmp(argv[i], "--arrows")) O.arrows = 1;
@@ -4394,7 +4406,10 @@ int main(int argc, char **argv) {
                 output_check = 0;
             }
             if (!pending) break;
-            if (O.overlay && !O.menu && !snap && now - t0 > ov_grace) {   /* screensaver mode: any real input closes it */
+            if (O.overlay && !O.menu && O.stay && ev.type == SDL_KEYDOWN && !ev.key.repeat) {   /* Show orb: Esc / Back only */
+                SDL_Keycode k = ev.key.keysym.sym;
+                if (k == SDLK_ESCAPE || k == SDLK_AC_BACK || k == SDLK_BACKSPACE) g_quit = 1;
+            } else if (O.overlay && !O.menu && !O.stay && !snap && now - t0 > ov_grace) {   /* screensaver mode: any real input closes it */
                 if (ev.type == SDL_KEYDOWN || ev.type == SDL_MOUSEBUTTONDOWN || ev.type == SDL_MOUSEWHEEL || ev.type == SDL_FINGERDOWN) g_quit = 1;
                 if (ev.type == SDL_MOUSEMOTION) { ov_input_px += abs(ev.motion.xrel) + abs(ev.motion.yrel); if (ov_input_px > 10) g_quit = 1; }
             }
@@ -4592,7 +4607,8 @@ int main(int argc, char **argv) {
             if (O.overlay && !O.menu && have_fonts) {
                 if (!t_ret.tex) {
                     SDL_Color c = {150, 165, 205, 255};
-                    t_ret = render_line("Press F9 or Menu for the menu", f_small, NULL, (int)(W * 0.8f), c);
+                    t_ret = render_line(O.stay ? "Esc returns to the website  ·  F9 or Menu for the menu"
+                                                       : "Press F9 or Menu for the menu", f_small, NULL, (int)(W * 0.8f), c);
                 }
                 float k = (float)tsim;
                 float a = clampf((k - 0.5f) / 0.8f, 0.f, 1.f);

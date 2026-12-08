@@ -1,5 +1,8 @@
 #!/bin/bash
 # Run inside labwc. Only an idle screensaver dismisses on arbitrary input.
+#   menu  the native menu          show  the idle screensaver (any input dismisses it)
+#   orb   the orb over the browser until Esc / Back (the menu's "Show orb"; the site keeps playing)
+#   hide  remove whichever is up
 set -u
 ORB=/opt/piplayer/orb/piplayer-orb
 PAT="^$ORB --overlay( |$)"
@@ -26,6 +29,9 @@ case "${1:-}" in
       show --menu
     fi ;;
   show) running || show ;;
+  orb)
+    hide
+    show --stay ;;
   hide) hide ;;
-  *) echo "usage: $0 menu|show|hide" >&2; exit 2 ;;
+  *) echo "usage: $0 menu|show|orb|hide" >&2; exit 2 ;;
 esac
