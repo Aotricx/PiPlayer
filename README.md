@@ -159,7 +159,7 @@ A real Chromium on the Pi's own screen, used with a USB keyboard and mouse and o
 | Click the **Menu** pill or pinned toolbar icon, or press **F9** or the keyboard **Menu** key | Opens the native menu over the website while music keeps playing. |
 | Press **Esc**, click **Back to website**, or click outside the menu | Closes the menu and returns to the website. |
 | Leave the Pi alone for 5 minutes in the browser | The orb appears as a screensaver. Ordinary input returns to the website. F9 or the Menu key opens the menu. |
-| Choose **Show orb** in the menu | Shows the orb full screen over the website. The music keeps playing. Esc returns to the website; F9 or the Menu key opens the menu. |
+| Choose **Show orb** in the menu | Shows the orb full screen over the website. The music keeps playing. Moving the mouse doesn't dismiss it: click for the menu; right-click (or Esc) returns to the website. |
 | Choose **Exit browser**, press **Ctrl+F9** or **Ctrl+Alt+Backspace**, or close Chromium | Close Chromium (the music stops) and go back to the plain orb. |
 
 Browser mode is a second display session: the Pi still boots into the plain orb, and if the browser

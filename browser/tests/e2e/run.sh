@@ -101,6 +101,19 @@ stay_up && pass "ordinary input keeps Show orb up" || fail "Show orb dismissed b
 shot 03b-show-orb
 key -k Escape
 wait_for "Escape returns from Show orb to Chromium" 10 overlay_down
+# mouse only (no keyboard on the Pi): Show orb from the pill-style menu, click -> menu, right-click -> site
+key -k F9; wait_for "menu up for the mouse-only path" 25 menu_active
+key -M shift -k Tab -k Tab -m shift; sleep 0.3; key -k Return
+wait_for "Show orb up again" 15 stay_up
+sleep 1.5; wl wlrctl pointer click left
+wait_for "a left click on Show orb opens the menu" 15 menu_up
+click_at 15 15
+wait_for "clicking outside the menu returns to Chromium" 10 overlay_down
+key -k F9; wait_for "menu up" 25 menu_active
+key -M shift -k Tab -k Tab -m shift; sleep 0.3; key -k Return
+wait_for "Show orb up (right-click check)" 15 stay_up
+sleep 1.5; wl wlrctl pointer click right
+wait_for "a right click on Show orb returns to Chromium" 10 overlay_down
 kill "$keyboard_pid" 2>/dev/null
 
 fi

@@ -9,8 +9,9 @@ icon to open the native menu over the website. The browser keeps playing audio u
 - **Listen** focuses a matching tab or navigates the active tab. Root shortcuts keep a playing
   subpage on the same origin. Presets, Visualizer and Background use the same native preview and
   **Apply** flow as the direct orb.
-- **Show orb** shows the orb over the site while it keeps playing; only Esc or Back returns to the
-  site (F9 or the Menu key opens the menu).
+- **Show orb** shows the orb over the site while it keeps playing. Pointer movement and ordinary keys
+  leave it up; a click opens the menu, and right-click, the mouse Back button or Esc returns to the
+  site. Everything in browser mode works with a mouse alone (the Menu pill opens the menu).
 - **Exit browser** closes Chromium and returns to the full-screen orb. Ctrl+F9, Ctrl+Alt+Backspace or closing the Chromium
   window also leaves browser mode.
 - After five idle minutes, PiPlayer shows the screensaver. Any ordinary key, click, scroll or real

@@ -4406,9 +4406,18 @@ int main(int argc, char **argv) {
                 output_check = 0;
             }
             if (!pending) break;
-            if (O.overlay && !O.menu && O.stay && ev.type == SDL_KEYDOWN && !ev.key.repeat) {   /* Show orb: Esc / Back only */
-                SDL_Keycode k = ev.key.keysym.sym;
-                if (k == SDLK_ESCAPE || k == SDLK_AC_BACK || k == SDLK_BACKSPACE) g_quit = 1;
+            if (O.overlay && !O.menu && O.stay) {   /* Show orb: works with a mouse alone, ignores stray input */
+                if (ev.type == SDL_KEYDOWN && !ev.key.repeat) {
+                    SDL_Keycode k = ev.key.keysym.sym;
+                    if (k == SDLK_ESCAPE || k == SDLK_AC_BACK || k == SDLK_BACKSPACE) g_quit = 1;
+                } else if (ev.type == SDL_MOUSEBUTTONDOWN && !snap && now - t0 > ov_grace) {
+                    Uint8 b = ev.button.button;
+                    if (b == SDL_BUTTON_RIGHT || b == SDL_BUTTON_X1) g_quit = 1;   /* back to the website */
+                    else if (b == SDL_BUTTON_LEFT && !overlay_command) {
+                        /* the menu replaces this orb, as F9 / the Menu key do */
+                        overlay_command = command_start("/opt/piplayer/browser/bin/piplayer-orb-overlay", "menu", NULL);
+                    }
+                }
             } else if (O.overlay && !O.menu && !O.stay && !snap && now - t0 > ov_grace) {   /* screensaver mode: any real input closes it */
                 if (ev.type == SDL_KEYDOWN || ev.type == SDL_MOUSEBUTTONDOWN || ev.type == SDL_MOUSEWHEEL || ev.type == SDL_FINGERDOWN) g_quit = 1;
                 if (ev.type == SDL_MOUSEMOTION) { ov_input_px += abs(ev.motion.xrel) + abs(ev.motion.yrel); if (ov_input_px > 10) g_quit = 1; }
@@ -4607,7 +4616,7 @@ int main(int argc, char **argv) {
             if (O.overlay && !O.menu && have_fonts) {
                 if (!t_ret.tex) {
                     SDL_Color c = {150, 165, 205, 255};
-                    t_ret = render_line(O.stay ? "Esc returns to the website  ·  F9 or Menu for the menu"
+                    t_ret = render_line(O.stay ? "Click for the menu  ·  Right-click or Esc returns to the website"
                                                        : "Press F9 or Menu for the menu", f_small, NULL, (int)(W * 0.8f), c);
                 }
                 float k = (float)tsim;
