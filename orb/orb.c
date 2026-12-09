@@ -4313,6 +4313,8 @@ int main(int argc, char **argv) {
     double net_next = 0;
     float hint_a = 0;
     tex_t t_ret = {0, 0, 0};          /* screensaver menu hint */
+    double ret_shown = t0;            /* hint: last time it was asked for (start, or mouse motion in Show orb) */
+    float ret_a = 0;
     double ov_input_px = 0, overlay_unfocused = 0;           /* overlay: accumulated pointer travel */
     /* Ignore the synthetic motion generated when the idle window first takes focus. */
     const double ov_grace = 0.8;
@@ -4407,6 +4409,7 @@ int main(int argc, char **argv) {
             }
             if (!pending) break;
             if (O.overlay && !O.menu && O.stay) {   /* Show orb: works with a mouse alone, ignores stray input */
+                if (ev.type == SDL_MOUSEMOTION && !snap && now - t0 > ov_grace) ret_shown = now;   /* re-show the hint briefly */
                 if (ev.type == SDL_KEYDOWN && !ev.key.repeat) {
                     SDL_Keycode k = ev.key.keysym.sym;
                     if (k == SDLK_ESCAPE || k == SDLK_AC_BACK || k == SDLK_BACKSPACE) g_quit = 1;
@@ -4619,8 +4622,12 @@ int main(int argc, char **argv) {
                     t_ret = render_line(O.stay ? "Click for the menu  ·  Right-click or Esc returns to the website"
                                                        : "Press F9 or Menu for the menu", f_small, NULL, (int)(W * 0.8f), c);
                 }
-                float k = (float)tsim;
-                float a = clampf((k - 0.5f) / 0.8f, 0.f, 1.f);
+                /* Visible for a few seconds after start (or the last mouse motion), then fades away
+                 * so the visualizer is left clean. */
+                double since = now - ret_shown;
+                float tgt = (now - t0 > 0.5 && since < 4.5) ? 1.f : 0.f;
+                ret_a += (tgt - ret_a) * (1.f - expf(-dt * (tgt > ret_a ? 3.0f : 1.2f)));
+                float a = ret_a;
                 if (a > 0.004f && t_ret.tex) {
                     glEnable(GL_BLEND);
                     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
