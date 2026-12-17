@@ -39,8 +39,8 @@ playback from your phone.
 ### 2. Configure the image
 
 ```sh
-git clone https://github.com/Aotricx/Raspberry-Pi-Music-Visualizer.git piplayer
-cd piplayer
+git clone https://github.com/Aotricx/PiPlayer.git
+cd PiPlayer
 cp config.example.env config.env
 ```
 
@@ -123,7 +123,7 @@ and controls across services.
 | For contributors | Where to start |
 | --- | --- |
 | Add a look | [Shader and preset format](themes/THEMES.md) · [Theme tools](themes/tools/) |
-| Test a change | [CI workflow](.github/workflows/ci.yml) · [![CI on main](https://github.com/Aotricx/Raspberry-Pi-Music-Visualizer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Aotricx/Raspberry-Pi-Music-Visualizer/actions/workflows/ci.yml) |
+| Test a change | [CI workflow](.github/workflows/ci.yml) · [![CI on main](https://github.com/Aotricx/PiPlayer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Aotricx/PiPlayer/actions/workflows/ci.yml) |
 | Refresh the gallery | Run [`docs/media/render.sh gallery`](docs/media/render.sh) with Docker. It builds the renderer and regenerates the banner, menu and preset previews. |
 
 <details>
