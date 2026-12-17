@@ -2,7 +2,7 @@
 
 <h1><img src="docs/media/banner.webp" width="100%" alt="PiPlayer — Music player and visualizer for Raspberry Pi 5. A spectrum ring pulses over a neon sunset."></h1>
 
-**[Quick start](#quick-start) · [Preset gallery](docs/GALLERY.md) · [Controls and settings](docs/GUIDE.md) · [Architecture](ARCHITECTURE.md)**
+**[Quick start](#quick-start) · [Preset gallery](docs/GALLERY.md) · [User guide](docs/GUIDE.md) · [Architecture](ARCHITECTURE.md)**
 
 </div>
 

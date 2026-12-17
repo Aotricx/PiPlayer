@@ -45,7 +45,7 @@ for name, categories in groups.items():
                         "-quality", "88", output / f"{key}.webp"], check=True)
         cards.append(
             f'<td width="50%"><img src="media/presets/{key}.webp" alt="{alt}"><br>\n'
-            f'<a href="../themes/presets/{key}.json"><b>{title}</b></a> · <code>{key}</code></td>'
+            f'<a href="../themes/presets/{key}.json"><b>{title}</b></a><br><code>{key}</code></td>'
         )
     for i in range(0, len(cards), 2):
         lines.extend(["<tr>", *cards[i:i+2], "</tr>"])
