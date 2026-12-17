@@ -2,7 +2,8 @@
 # Regenerates every image in docs/media from the real renderer (orb/orb.c), run headless
 # (SDL offscreen + Mesa llvmpipe) in a debian:trixie container, then encodes with host ffmpeg.
 #
-#   docs/media/render.sh            # stills + display.png + animation
+#   docs/media/render.sh            # gallery + stills + animation
+#   docs/media/render.sh gallery    # banner, menu and preset gallery only
 #   docs/media/render.sh stills     # PNG stills + display.png only
 #   docs/media/render.sh anim       # orb.webp + orb.mp4 only
 #
@@ -43,6 +44,33 @@ gcc -O2 -Wall -Wextra -Werror -o orb /src/orb/orb.c /src/orb/themes.c /src/orb/h
     -lSDL2_ttf -lSDL2_image -lGLESv2 -lEGL -ljson-c -lm
 M=/src/docs/media
 mkdir -p /out/raw /tmp/empty
+
+if [ "$WHAT" = gallery ] || [ "$WHAT" = all ]; then
+  # Stage themes so preview cards have the same artwork as on the Pi.
+  cp -R /src/themes /tmp/themes
+  export PIPLAYER_THEMES_DIR=/tmp/themes PIPLAYER_LOOK_FILE=/tmp/look.json
+  echo '{"auto":false}' > "$PIPLAYER_LOOK_FILE"
+  ./orb --bake-thumbs /tmp/themes/thumbs
+  python3 "$M/gallery.py" /tmp/themes/thumbs
+  ./orb --snapshot menu.png --menu --frames 40 --nowplaying-dir "$M/src/np_idle" --no-audio
+  convert menu.png -resize 1440x -strip -quality 94 "$M/menu.webp"
+
+  # Keep the spectrum ring on the right and fade the left edge under the title.
+  ./orb --background synthwave-grid --object spectrum-ring --windowed 2400x1200 \
+    --snapshot synthwave.png --frames 120 --fake-audio 0.85 --nowplaying-dir /tmp/empty
+  font=/usr/share/fonts/opentype/inter
+  convert synthwave.png -crop 1640x800+0+68 +repage \
+    \( -size 800x980 gradient:'#0a031a00-#090320fc' -rotate 90 \) -composite \
+    -fill '#6cf7ff' -draw 'roundrectangle 100,180 111,208 6,6 roundrectangle 121,164 132,224 6,6' \
+    -fill '#b1a3ff' -draw 'roundrectangle 142,174 153,202 6,6 roundrectangle 163,155 174,233 6,6' \
+    -fill '#ff89db' -draw 'roundrectangle 184,182 195,206 6,6' \
+    -font "$font/Inter-Bold.otf" -kerning 7 -pointsize 32 -fill '#f2eafa' -annotate +226+206 'RASPBERRY PI 5' \
+    -font "$font/InterDisplay-Bold.otf" -kerning -7 -pointsize 202 -fill white -annotate +81+435 PiPlayer \
+    -font "$font/Inter-Medium.otf" -kerning 0 -pointsize 51 -fill '#efe3ff' -annotate +96+570 'Music player & visualizer' \
+    -strip -quality 94 $M/banner.webp
+  if [ "$WHAT" = gallery ]; then exit 0; fi
+  unset PIPLAYER_THEMES_DIR PIPLAYER_LOOK_FILE
+fi
 
 if [ "$WHAT" != anim ]; then
   # made-up abstract album art: sunset over layered waves
@@ -91,6 +119,7 @@ if [ "$WHAT" != stills ]; then
 fi
 INNER
 
+if [ "$WHAT" = gallery ]; then exit 0; fi
 if [ "$WHAT" != anim ]; then
   for f in now-playing loud idle display; do ls "$HERE/$f.png" >/dev/null; done
 fi

@@ -1,309 +1,157 @@
 <div align="center">
 
-# PiPlayer
+<h1><img src="docs/media/banner.webp" width="100%" alt="PiPlayer — Music player and visualizer for Raspberry Pi 5. A spectrum ring pulses over a neon sunset."></h1>
 
-**A Raspberry Pi 5 that turns any screen into a living, audio-reactive nebula and plays your music.**<br>
-Cast from YouTube Music or Spotify, or use AirPlay, Bluetooth or UPnP. Boots straight into the orb, nothing to babysit.
-
-<img src="docs/media/orb.webp" alt="The PiPlayer orb: a swirling blue-violet nebula pulsing to music, with stars and shooting stars" width="960">
-
-<sub>▶ <a href="docs/media/orb.mp4">Watch in full quality (1920×1200 MP4)</a></sub>
-
-[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
-![Raspberry Pi 5](https://img.shields.io/badge/Raspberry%20Pi-5-c51a4a?logo=raspberrypi&logoColor=white)
-![Raspberry Pi OS Trixie](https://img.shields.io/badge/Pi%20OS-Lite%20Trixie%2064--bit-2f2f6f)
-![License: MIT](https://img.shields.io/badge/license-MIT-6b5bd6)
+**[Quick start](#quick-start) · [Preset gallery](docs/GALLERY.md) · [User guide](docs/GUIDE.md) · [Architecture](ARCHITECTURE.md)**
 
 </div>
 
----
+**PiPlayer turns a Raspberry Pi 5, a screen and a speaker into a music player with live visuals.**
+Cast from your phone or open a music site on the Pi. In the Classic preset, bass notes swell
+the nebula and each kick sends a pulse through its core. The track title and album art fade in
+when the song changes.
 
-## What it is
+<p align="center">
+  <a href="docs/GALLERY.md"><img src="docs/media/presets/black-hole.webp" width="32%" alt="Black Hole — a bright accretion disk in deep space"></a>
+  <a href="docs/GALLERY.md"><img src="docs/media/presets/cozy-fire.webp" width="32%" alt="Cozy Fire — a record spinning above a fireplace"></a>
+  <a href="docs/GALLERY.md"><img src="docs/media/presets/winter.webp" width="32%" alt="Winter — a prism over snowy pines"></a><br>
+  <a href="docs/GALLERY.md"><img src="docs/media/presets/city-lights.webp" width="32%" alt="City Lights — an equalizer over the skyline"></a>
+  <a href="docs/GALLERY.md"><img src="docs/media/presets/lagoon.webp" width="32%" alt="Lagoon — a lotus on turquoise water"></a>
+  <a href="docs/GALLERY.md"><img src="docs/media/presets/calvary-fire.webp" width="32%" alt="Calvary Fire — a glowing cross at sunset"></a><br>
+  <a href="docs/GALLERY.md"><b>Explore all 66 presets →</b></a>
+</p>
 
-Plug a Raspberry Pi 5 into a display and a USB speaker and power it on. Seconds later the screen
-fills with a slowly swirling nebula. Hit **Cast** in the YouTube Music app on your phone, pick
-**PiPlayer**, and the music plays from the Pi while the orb breathes with it: the bass swells the
-core and the highs stir the gas. Song, artist and album art fade in at the bottom of the screen.
-Spotify, AirPlay, Bluetooth and UPnP/DLNA work too, and with a USB keyboard and mouse plugged in
-the Pi can switch to a real browser on its own screen.
-
-<p align="center"><img src="docs/media/display.png" alt="PiPlayer running on a monitor, showing the orb and the current track" width="760"></p>
-
-<table>
-<tr>
-<td width="50%"><img src="docs/media/now-playing.png" alt="Orb with now-playing title, artist and album art"><br><sub><b>Now playing:</b> title, artist and art fade in on each track change, then settle down.</sub></td>
-<td width="50%"><img src="docs/media/idle.png" alt="Idle orb with the device name and address on top and a column for each way to connect: YouTube Music with its TV code, Spotify, AirPlay, Bluetooth, UPnP / DLNA and Browser"><br><sub><b>Idle:</b> the device name and address, plus every way to connect that is available, including the TV code for linking the YouTube Music app.</sub></td>
-</tr>
-</table>
-
-## Features
-
-- 🌌 **The orb.** A native C + OpenGL ES 2 renderer drawing straight to the display through
-  DRM/KMS, with no X or Wayland in the way (browser mode runs it as a Wayland overlay). It has a domain-warped nebula, 1,500 tinted, twinkling stars
-  (some with soft halos) and glowing shooting stars, and adapts its internal resolution to hold 60 fps on the Pi 5's GPU.
-- 🎵 **Audio-reactive.** It reads PipeWire's output monitor, runs an FFT and splits it into
-  bass, mid and high envelopes with auto-gain, so quiet acoustic tracks and loud electronic ones
-  both look good.
-- 📱 **YouTube Music casting.** The Pi appears in the YouTube Music (and YouTube) app's Cast menu
-  and streams the audio itself. Lock your phone or walk away and it keeps playing. TV-code linking
-  is supported when discovery doesn't work.
-- 🟢 **Spotify Connect** (Spotify **Premium** required). Pick PiPlayer in the Spotify app's device
-  list and the Pi streams from Spotify itself at up to 320 kbps.
-- 📻 **UPnP / DLNA renderer** for BubbleUPnP, Plex, mconnect, foobar2000, VLC, Windows
-  *Cast to device* and friends (audio only).
-- 🍏 **AirPlay** and 🔵 **Bluetooth speaker** modes, with now-playing metadata from both, so
-  *any* app works too.
-- 🎨 **[Looks, menu and controls](#looks-menu-and-controls).** Pick the visualizer and background
-  independently, or a preset. Holidays apply their own preset automatically. Strong beats give the
-  orb a short pulse, and on-screen arrows skip tracks.
-- 🌐 **[Browser mode](#browser-mode).** Choose a site from the orb's menu and Chromium opens on the
-  Pi's screen. **F9** or the **Menu** key opens the menu over the browser while the music keeps
-  playing, and if the browser ever crashes or hangs the orb comes back by itself.
-- 🔌 **Idle connection screen.** When nothing is playing, the orb lists every way to connect that is
-  available right now, each with an icon, under the device name, host name and IP address.
-- ☝️ **One source at a time.** When Spotify, UPnP or YouTube casting starts, the other ones are
-  paused so they don't play over each other.
-- 🔊 **Plug-and-play audio.** A USB speaker is preferred and HDMI is the fallback, with
-  hot-plug, no pops and no idle suspend.
-- 🛡️ **Self-healing.** Every service restarts itself, a hardware watchdog reboots a hung Pi,
-  the journal is kept in RAM to protect the SD card, and yt-dlp updates itself daily.
-- 📦 **Baked image.** You build one ready-to-flash image with your Wi-Fi and SSH key. First boot
-  goes straight to the orb, with no setup wizard and no 30-minute install.
-
-## What you need
-
-| | |
-|---|---|
-| **Raspberry Pi 5** | Any RAM size |
-| **microSD card** | 8 GB or larger |
-| **Display** | Any HDMI or DVI monitor or TV, on micro-HDMI port 0 (next to USB-C power). It runs at the monitor's own preferred resolution. |
-| **Speaker** | USB speaker or USB DAC (recommended), or HDMI audio. The Pi 5 has no headphone jack. |
-| **Keyboard + mouse** | Optional, USB. Only needed for browser mode. |
-| **Power** | Official 27 W USB-C supply recommended |
-| **To build** | macOS or Linux with Docker. Apple Silicon and arm64 Linux build natively; x86_64 uses QEMU via binfmt. |
+Mix **45 visualizers** with **48 backgrounds**, or let the scenery fill the screen on its own.
+PiPlayer boots straight into the visualizer. You can leave the keyboard unplugged and control
+playback from your phone.
 
 ## Quick start
 
-```sh
-git clone <this repo> piplayer && cd piplayer
-ssh-keygen -t ed25519                 # if you don't have an SSH key yet
-cp config.example.env config.env      # set your Wi-Fi, name, timezone
-./piplayer build                      # ~2–5 min: download Pi OS, bake image → out/piplayer.img
-./piplayer verify                     # optional: 90+ offline checks of the image
-./piplayer flash                      # or Raspberry Pi Imager → "Use custom" → out/piplayer.img
-```
+### 1. Gather the hardware
 
-Put the card in the Pi, connect the display, speaker and power, and wait about a minute for
-first boot (it expands the filesystem). Then:
+| Part | What to use |
+| --- | --- |
+| Raspberry Pi 5 | Any RAM size, a microSD card of at least 8 GB and a USB-C power supply. The official 27 W supply is recommended. |
+| Display | Connect a TV or monitor to micro-HDMI port 0, next to USB-C power. The Pi uses the display's preferred resolution. |
+| Sound | Plug in a USB speaker or DAC, or use HDMI audio. PiPlayer prefers USB when both are connected. |
+| Build computer | macOS or Linux with Docker running, Git, Python 3, `curl` and `xz`. ARM64 builds natively. x86-64 uses QEMU. |
 
-| To play from… | Do this |
-|---|---|
-| **YouTube Music app** | Tap **Cast** → **PiPlayer** |
-| …if PiPlayer isn't listed | YouTube Music → Settings → *Link with TV code* → enter the code shown on the orb |
-| **Spotify app** (Premium) | Tap the *Connect to a device* icon → **PiPlayer**. The first account that connects is remembered. |
-| **iPhone / iPad / Mac** | Choose **PiPlayer** as the AirPlay speaker |
-| **UPnP / DLNA apps** | Select the **PiPlayer** renderer and play audio to it |
-| **Anything else** | Pair with **PiPlayer** over Bluetooth (no PIN) |
-| **A keyboard on the Pi** | Press any key while the orb is showing to open the menu, then pick a site to open [browser mode](#browser-mode) |
-
-> **Note:** TV codes only work from the phone apps; YouTube doesn't support them on computers.
-> Casting, Spotify and UPnP discovery need the phone and the Pi on the same network, and some
-> office or guest Wi-Fi networks block devices from seeing each other.
-
-## Looks, menu and controls
-
-Choose the **Visualizer** and **Background** independently. Pick **None** to show just the
-background, or choose a **Preset** to apply a pairing. **Auto holidays** starts enabled and applies
-the day's holiday preset when one is scheduled. Your own choices return outside those dates.
-
-On the main orb screen, press any key or click to open the menu. **YouTube Music** is first and
-already selected in **Listen**. Choose a site to open it in Chromium, or use the **Presets**,
-**Visualizer** and **Background** rows to change the look. The same menu opens over Chromium with
-**F9**, the keyboard **Menu** key, or the floating **Menu** button.
-
-The orb's look cards show still images. Select a card to open its live preview. Use **← / →** or
-the scroll wheel to browse the section, then choose **Apply** to save the look or **Back** to keep
-your current look.
-
-Quiet music keeps the orb mostly calm. The orb listens for kick onsets and gives strong beats a
-short pulse, while the continuous audio bands drive gentler movement. Text, cards and detailed look
-artwork render at the display's native resolution; fully live effects use a bilinearly upscaled
-half-resolution target. The V3D shader budget is checked for every stock pairing at 1680×1050 and
-1920×1080 (`make -C orb test`).
-
-While playing or paused, move the mouse to show **‹** and **›** for supported sources. **›** skips
-to the next track. **‹** restarts the track when it is more than two seconds in and goes to the
-previous track within the first two seconds. The arrows fade after three seconds without movement.
-
-| Command | What it does |
-|---|---|
-| `./piplayer look` | Show the saved look, active layers and today's Auto preset. |
-| `./piplayer looks` | List installed background, visualizer and preset IDs. |
-| `./piplayer look bg=starfield obj=none auto=off` | Change any of the named settings. Use `auto=on` to re-enable holiday switching. |
-| `./piplayer look preset=classic` | Save the preset's layers. Add `auto=off` to keep them through holidays. |
-| `./piplayer prev` / `./piplayer next` | Control the active source with the same behavior as the arrows. |
-| `./piplayer deploy-themes` / `./piplayer deploy-control` / `./piplayer deploy-orb` | Update the theme library, the controls or the orb on a running Pi without reflashing. |
-
-The shader, theme metadata and selection state are specified in [`themes/THEMES.md`](themes/THEMES.md).
-`python3 themes/tools/validate.py` checks the theme tree and regenerates the catalog for
-`themes/tools/gallery.html`.
-
-## Browser mode
-
-A real Chromium on the Pi's own screen, used with a USB keyboard and mouse and opened on
-**music.youtube.com**. Sign in to Google once; the sign-in is kept on the Pi across reboots.
-
-| Do this | What happens |
-|---|---|
-| Choose a site from **Listen** in the orb menu | Opens the site in Chromium. If Chromium is already open, PiPlayer reuses a tab. |
-| Click the **Menu** pill or pinned toolbar icon, or press **F9** or the keyboard **Menu** key | Opens the native menu over the website while music keeps playing. |
-| Press **Esc**, click **Back to website**, or click outside the menu | Closes the menu and returns to the website. |
-| Leave the Pi alone for 5 minutes in the browser | The orb appears as a screensaver. Ordinary input returns to the website. F9 or the Menu key opens the menu. |
-| Choose **Show orb** in the menu | Shows the orb full screen over the website. The music keeps playing. Moving the mouse doesn't dismiss it: click for the menu; right-click (or Esc) returns to the website. |
-| Choose **Exit browser**, press **Ctrl+F9** or **Ctrl+Alt+Backspace**, or close Chromium | Close Chromium (the music stops) and go back to the plain orb. |
-
-Browser mode is a second display session: the Pi still boots into the plain orb, and if the browser
-crashes or hangs it falls back to the orb by itself. Casting, AirPlay and Bluetooth keep working in
-browser mode, and the orb overlay shows what is playing. The browser tab is yours to control, so it
-isn't covered by [one source at a time](#spotify-upnp-and-one-source-at-a-time): pause a cast before
-playing something in the browser. `./piplayer browser` and `./piplayer orb` switch modes over SSH,
-and `./piplayer browser-diag` captures Chromium GPU status and Pi resource use.
-
-Optional settings in `/etc/piplayer/piplayer.env` on the Pi:
-
-| Key | Default | Meaning |
-|---|---|---|
-| `PIPLAYER_BROWSER_URL` | `https://music.youtube.com` | Start page |
-| `PIPLAYER_BROWSER_IDLE_MIN` | `5` | Minutes of no input before the orb screensaver; `0` = never |
-| `PIPLAYER_BROWSER_MODE` | `window` | `window`, `fullscreen`, or `kiosk` (no address bar) |
-| `PIPLAYER_BROWSER_FLAGS` | — | Extra Chromium flags, e.g. `--disable-gpu` |
-
-No ad blocker is installed, so the free YouTube Music tier plays ads as it does anywhere.
-
-## Spotify, UPnP and one source at a time
-
-Spotify Connect ([go-librespot](https://github.com/devgianlu/go-librespot)) and the UPnP/DLNA
-renderer ([gmrender-resurrect](https://github.com/hzeller/gmrender-resurrect)) are both found by
-multicast (mDNS and SSDP). Each is listed on the idle screen only while it is actually running.
-
-PipeWire would happily mix every source, so when one starts, PiPlayer pauses a playing Spotify,
-UPnP or YouTube cast session (tap Play on the phone to resume a paused cast). AirPlay, Bluetooth
-and the browser can't be paused this way and mix with whatever else is playing. Optional settings in
-`/etc/piplayer/piplayer.env`:
-
-| Key | Default | Meaning |
-|---|---|---|
-| `PIPLAYER_EXCLUSIVE` | `1` | `0` lets sources mix |
-| `PIPLAYER_SPOTIFY_BITRATE` | `320` | `96`, `160` or `320` kbps |
-| `PIPLAYER_SPOTIFY_INITIAL_VOLUME` | `70` | `0`–`100` |
-| `PIPLAYER_UPNP_IFACE` | *(automatic)* | Pin the UPnP renderer to one network interface |
-
-## Configuration
-
-`config.env` (copied from [`config.example.env`](config.example.env), and never committed):
-
-| Key | Default | Meaning |
-|---|---|---|
-| `WIFI_SSID` / `WIFI_PSK` | — | Wi-Fi network. Leave empty for Ethernet only. |
-| `WIFI_COUNTRY` | `US` | Two-letter regulatory domain |
-| `TIMEZONE` | `Etc/UTC` | e.g. `Europe/Berlin` |
-| `HOSTNAME` | `piplayer` | Reachable as `<hostname>.local` |
-| `DEVICE_NAME` | `PiPlayer` | Name shown in Cast, Spotify, AirPlay, UPnP and Bluetooth menus |
-| `SSH_PUBKEY` | `~/.ssh/id_ed25519.pub` | Key-only SSH login for user `player` |
-| `PLAYER_PASSWORD` | *(empty = locked)* | Optional local password |
-| `EXTRA_CA_FILE` | — | Extra CA bundle trusted **only during the build**, for networks that inspect HTTPS |
-| `COMPONENTS` | *(everything)* | `audio cast orb themes control browser connect`. `audio` and `orb` are required; leave out `cast` (YouTube), `themes` (looks), `control` (skip arrows), `browser` (browser mode) or `connect` (Spotify + UPnP) for a smaller image. |
-
-To rename the device after flashing, edit `/etc/piplayer/piplayer.env` on the Pi and reboot.
-
-## Managing it
+### 2. Configure the image
 
 ```sh
-./piplayer status    # services + what's playing
-./piplayer logs      # live logs
-./piplayer restart   # restart the orb and the receivers (leaves a browser session alone)
-./piplayer update    # update yt-dlp now (if YouTube playback suddenly breaks)
-./piplayer code      # show the TV codes
-./piplayer look      # show the saved look (looks lists ids; look bg=... obj=... preset=... changes it)
-./piplayer prev      # previous track on the active source (next skips forward)
-./piplayer browser   # switch the screen to browser mode
-./piplayer browser-diag     # capture Chromium GPU status and Pi resource use
-./piplayer orb       # switch back to the plain orb
-./piplayer deploy-browser   # install/update browser mode + the orb on a running Pi, no reflash
-./piplayer deploy-orb       # same for the orb and the themes (deploy-themes, deploy-control)
-./piplayer ssh       # shell on the Pi
+git clone https://github.com/Aotricx/Raspberry-Pi-Music-Visualizer.git piplayer
+cd piplayer
+cp config.example.env config.env
 ```
 
-## How it works
+Edit `config.env` to set your Wi-Fi name, password, country and time zone. Leave `WIFI_SSID`
+empty for Ethernet. The builder looks for `~/.ssh/id_ed25519.pub` or `~/.ssh/id_rsa.pub`.
+If you don't have an SSH key, run `ssh-keygen -t ed25519`. For a different public key path,
+set `SSH_PUBKEY`. See [all build options](docs/GUIDE.md#configuration).
 
-```
- phone ──cast──▶ piplayer-cast (yt-cast-receiver → mpv ← yt-dlp) ─┐
- phone ─Spotify▶ piplayer-spotify (go-librespot) ──────────────────┤
- app ───UPnP───▶ piplayer-upnp (gmediarender) ─────────────────────┤
- phone ─AirPlay▶ shairport-sync ───────────────────────────────────┼─▶ PipeWire ─▶ USB speaker
- phone ───BT───▶ BlueZ A2DP sink ──────────────────────────────────┤      │
- keyboard ─────▶ piplayer-browser (labwc + Chromium, on demand) ───┘    monitor
-                                                                          │
-        now-playing JSON (one file per source) ──────▶ piplayer-orb ◀─────┘
-                                                            │
-                                      DRM/KMS (or Wayland overlay) ──▶ display
-```
-
-Every daemon is an independent systemd unit with `Restart=always`, and the browser session falls
-back to the orb. See
-**[ARCHITECTURE.md](ARCHITECTURE.md)** for the full design, the runtime contract and the
-reasons behind each choice.
-
-```
-orb/     C + SDL2 + GLES2 renderer, systemd unit, snapshot/fuzz tests
-themes/  backgrounds, visualizers, presets, holiday calendar and Listen sites, validator and gallery
-control/ transport command (prev/next/toggle) for the active source
-cast/    YouTube / YouTube Music cast receiver (Node), mpv player, yt-dlp updater
-audio/   PipeWire/WirePlumber config, AirPlay, Bluetooth sink + agent, metadata writers
-connect/ Spotify Connect (go-librespot) + UPnP/DLNA renderer (gmediarender), metadata writers, one-source arbiter
-browser/ browser mode: labwc + Chromium + orb overlay, key listener, now-playing bridge, e2e test
-build/   image baker (Docker arm64 chroot), flash + verify helpers
-docs/    media and render script
-```
-
-## Development
-
-Run the unit tests from the repository root (`python3 -m unittest discover -s <component>/tests -p 'test_*.py'`
-for `audio`, `browser`, `connect`, `control` and `themes`; `node cast/test/control.mjs`; `make -C orb test` for the
-orb's resolver, beat and shader-budget tests).
-
-Each component has an idempotent `install.sh` that runs inside a plain `debian:trixie` arm64
-container, which is how CI tests them:
+### 3. Build, verify and flash
 
 ```sh
-docker run --rm -it -v "$PWD:/src" debian:trixie bash
-# inside: create user 'player' (uid 1000) + /etc/piplayer/piplayer.env, then
-cd /src/orb && bash install.sh
+./piplayer build
+./piplayer verify
 ```
 
-`bash build/tests/test_host.sh` tests the config handling and the `./piplayer` helper without Docker
-or a Pi. The component unit tests are listed in [CI](.github/workflows/ci.yml); browser mode also has
-an end-to-end test ([`browser/tests/e2e/ci.sh`](browser/tests/e2e/ci.sh)).
+The builder downloads Raspberry Pi OS Lite (64-bit Trixie) and creates `out/piplayer.img`
+with your settings. Keep the image private if it includes your Wi-Fi password.
 
-The orb renders headless for screenshots and recordings (`--snapshot`, `--record`) using Mesa's
-software renderer. [`docs/media/render.sh`](docs/media/render.sh) regenerates every image in
-this README.
+**Flashing erases the selected card.** Check the target, then run `./piplayer flash`.
+You can also select **Use custom** in Raspberry Pi Imager, choose `out/piplayer.img`
+and skip OS customization. Insert the card in the Pi and power it on. Allow about a minute
+for the first boot while the filesystem expands.
 
-## Status and caveats
+## Play music
 
-- Built for and tested on a **Raspberry Pi 5** with Raspberry Pi OS Lite (Trixie). Other Pis may
-  work, but they're untested.
-- YouTube casting relies on unofficial protocols and yt-dlp. YouTube changes break this from time
-  to time, and the daily yt-dlp update usually fixes it. Spotify, UPnP, AirPlay and Bluetooth
-  don't depend on that extractor.
-- Spotify Connect goes through go-librespot, an unofficial client, and needs a Premium account.
-  It can break when Spotify changes things.
-- Browser mode's automated tests run headless, so they can't cover the display hand-over between
-  the orb and the compositor, GPU acceleration in Chromium, or real keyboards and mice.
-- Not affiliated with or endorsed by Google, YouTube, Spotify, Apple or Raspberry Pi Ltd. Use it in
-  line with the terms of the services you play from.
+The idle screen shows the device name, network address and available receivers.
+On the same network, start a song and choose **PiPlayer** (or your configured name).
 
-## License
+| Source | How to connect |
+| --- | --- |
+| YouTube Music or YouTube | Tap **Cast**. If the Pi is missing, open **Settings → Link with TV code** in the mobile app and enter the code on the screen. |
+| Spotify Premium | Open **Connect to a device**. The Pi remembers the first account that connects. |
+| iPhone, iPad or Mac | Choose the Pi as your **AirPlay** speaker. |
+| UPnP / DLNA | Select the Pi as an audio renderer in an app such as BubbleUPnP or VLC. |
+| Bluetooth | Pair with the Pi in your device's Bluetooth settings. No PIN is required. |
+| Browser on the Pi | Click or press a key, then choose a site under **Listen** to open Chromium. |
 
-[MIT](LICENSE). Third-party components installed at build time keep their own licenses; see
-[THIRD_PARTY.md](THIRD_PARTY.md).
+<p align="center">
+  <img src="docs/media/idle.png" width="49%" alt="Idle screen with the device address, TV code and connection options">
+  <img src="docs/media/orb.webp" width="49%" alt="The animated Classic nebula with album art, track title and artist"><br>
+  <sub>Idle and playing in Classic · <a href="docs/media/orb.mp4">Full-resolution recording (MP4)</a></sub>
+</p>
+
+YouTube casting and Spotify Connect stream directly on the Pi, so you can lock your phone.
+Starting a new YouTube cast, Spotify or UPnP session pauses the others. AirPlay, Bluetooth
+and browser audio can overlap, so pause them before switching. Guest Wi-Fi may block discovery.
+
+## Make it yours
+
+<img src="docs/media/menu.webp" width="100%" alt="PiPlayer menu with Listen shortcuts, the Auto holidays switch and preset previews">
+
+- **Preview a look.** Open the menu with a click or keypress. Pick a preset, visualizer or
+  background, then use the arrow keys or scroll wheel to browse. Choose **Apply** to save
+  or **Back** to cancel. Set the visualizer to **None** for scenery alone.
+- **Follow the calendar.** Auto holidays is on by default. On a scheduled date it temporarily
+  replaces your look. Switch it off to keep your selection year-round.
+- **Keep a website playing.** In Chromium, press **F9** or click **Menu**, then choose
+  **Show orb**. Press **Esc** to return to the site. **Exit browser** closes Chromium.
+- **Skip tracks.** Move the mouse to reveal the arrows on supported sources.
+  The left arrow restarts the current track after two seconds of playback.
+
+You can also change the display over SSH from the checkout on your computer.
+
+```sh
+./piplayer look preset=synthwave auto=off
+./piplayer look bg=northern-forest obj=vinyl-record
+./piplayer look auto=on
+```
+
+[Browse presets and IDs](docs/GALLERY.md) · [Manage your Pi](docs/GUIDE.md#managing-it) · [Browser controls](docs/GUIDE.md#browser-mode)
+
+## Under the hood
+
+PipeWire sends the same audio to the speakers and the [native renderer](orb/).
+An FFT separates bass, mids and highs, and a kick detector drives short pulses.
+The C renderer draws with OpenGL ES directly on the display or as a Wayland overlay
+above Chromium. The [architecture diagram](ARCHITECTURE.md) traces the audio, metadata
+and controls across services.
+
+| For contributors | Where to start |
+| --- | --- |
+| Add a look | [Shader and preset format](themes/THEMES.md) · [Theme tools](themes/tools/) |
+| Test a change | [CI workflow](.github/workflows/ci.yml) · [![CI on main](https://github.com/Aotricx/Raspberry-Pi-Music-Visualizer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Aotricx/Raspberry-Pi-Music-Visualizer/actions/workflows/ci.yml) |
+| Refresh the gallery | Run [`docs/media/render.sh gallery`](docs/media/render.sh) with Docker. It builds the renderer and regenerates the banner, menu and preset previews. |
+
+<details>
+<summary>Local test commands</summary>
+
+```sh
+bash build/tests/test_host.sh
+for dir in audio/tests connect/tests control/tests themes/tools; do
+  python3 -B -m unittest discover -s "$dir" -p 'test_*.py'
+done
+python3 -B themes/tools/validate.py --no-index
+(cd browser/tests && dbus-run-session -- python3 -B -m unittest test_input test_mode test_mpris test_orb_host)
+node --test cast/test/control.mjs
+make -C orb test
+```
+
+The [CI setup](.github/scripts/prep-container.sh) and component installers prepare a Debian
+Trixie ARM64 environment for the native tests. The [browser end-to-end tests](browser/tests/e2e/ci.sh)
+run headless. They cannot verify physical display handover, GPU acceleration or real input devices.
+
+</details>
+
+## Compatibility and license
+
+PiPlayer targets the Raspberry Pi 5. Other models are untested. YouTube casting uses
+unofficial protocols and yt-dlp, which updates daily. Run `./piplayer update` to try an
+update immediately. Spotify Connect uses [go-librespot](https://github.com/devgianlu/go-librespot).
+Changes to either service can interrupt playback.
+
+[MIT license](LICENSE) · [Third-party licenses](THIRD_PARTY.md). PiPlayer is independent of
+Google, YouTube, Spotify, Apple and Raspberry Pi Ltd. Follow the terms of the services you use.
