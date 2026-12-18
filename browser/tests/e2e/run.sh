@@ -30,6 +30,9 @@ BTN_GEOM='(()=>{const r='"$BTN"'.shadowRoot.querySelector("button").getBoundingC
 btn_present() { [ "$(cdp eval "$1" "!!$BTN && $BTN.shadowRoot.querySelector('button').textContent.trim() === 'Menu'")" = true ]; }
 # move the pointer to absolute screen coordinates and left-click (a real wlroots pointer, like a mouse)
 click_at() { wl wlrctl pointer move -6000 -6000; wl wlrctl pointer move "$1" "$2"; sleep 0.6; wl wlrctl pointer click left; }
+# click where the pointer is, after a small nudge: a surface mapped under a still pointer only gets
+# pointer focus (wl_pointer.enter) on the next motion, as with any real mouse
+click_here() { wl wlrctl pointer move 4 4; sleep 0.3; wl wlrctl pointer click "$1"; }
 # the pinned toolbar icon: the orb-coloured pixels in the toolbar strip of a screenshot -> "x y"
 toolbar_icon_xy() { convert "$1" -crop 500x34+1180+46 +repage txt:- | python3 -c '
 import re, sys
@@ -105,14 +108,14 @@ wait_for "Escape returns from Show orb to Chromium" 10 overlay_down
 key -k F9; wait_for "menu up for the mouse-only path" 25 menu_active
 key -M shift -k Tab -k Tab -m shift; sleep 0.3; key -k Return
 wait_for "Show orb up again" 15 stay_up
-sleep 1.5; wl wlrctl pointer click left
+sleep 1.5; click_here left
 wait_for "a left click on Show orb opens the menu" 15 menu_up
 click_at 15 15
 wait_for "clicking outside the menu returns to Chromium" 10 overlay_down
 key -k F9; wait_for "menu up" 25 menu_active
 key -M shift -k Tab -k Tab -m shift; sleep 0.3; key -k Return
 wait_for "Show orb up (right-click check)" 15 stay_up
-sleep 1.5; wl wlrctl pointer click right
+sleep 1.5; click_here right
 wait_for "a right click on Show orb returns to Chromium" 10 overlay_down
 kill "$keyboard_pid" 2>/dev/null
 
